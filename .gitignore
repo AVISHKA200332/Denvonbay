@@ -5,6 +5,7 @@
 # Database credentials and environment settings
 /config/config.php
 /config/db_config.php
+/config/mail_config.php
 .env
 
 # Runtime logs

@@ -546,7 +546,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label for="adminEmail" class="custom-form-label">Administrator Email</label>
                     <div class="input-wrapper">
                         <input type="email" id="adminEmail" name="email" class="custom-input" required 
-                               placeholder="e.g. admin@denvonbay.com" 
+                               placeholder="e.g. admin@denonbay.com" 
                                value="<?= e($_POST['email'] ?? '') ?>"
                                autocomplete="username" autofocus>
                         <i class="bi bi-envelope-at input-icon"></i>

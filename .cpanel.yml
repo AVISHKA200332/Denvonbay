@@ -5,4 +5,4 @@ deployment:
     - /bin/mkdir -p "$DEPLOYPATH"
     - /bin/mkdir -p "$DEPLOYPATH/uploads/rooms"
     - /bin/mkdir -p "$DEPLOYPATH/logs"
-    - /usr/bin/rsync -av --exclude='.git/' --exclude='.github/' --exclude='.env' --exclude='config/db_config.php' --exclude='*.sql' --exclude='database/' --exclude='tests/' --exclude='logs/' --exclude='.cpanel.yml' ./ "$DEPLOYPATH"
+    - /usr/bin/rsync -av --exclude='.git/' --exclude='.github/' --exclude='.env' --exclude='config/db_config.php' --exclude='config/mail_config.php' --exclude='*.sql' --exclude='database/' --exclude='tests/' --exclude='logs/' --exclude='.cpanel.yml' ./ "$DEPLOYPATH"

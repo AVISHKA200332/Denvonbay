@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'hotel_name' => trim($_POST['hotel_name'] ?? 'Denvonbay Surf & Stay'),
         'hotel_tagline' => trim($_POST['hotel_tagline'] ?? ''),
         'contact_phone' => trim($_POST['contact_phone'] ?? ''),
-        'contact_email' => trim($_POST['contact_email'] ?? ''),
+        'contact_email' => trim($_POST['contact_email'] ?? '') ?: 'hello@denonbay.com',
         'whatsapp_number' => trim($_POST['whatsapp_number'] ?? ''),
         'hotel_address' => trim($_POST['hotel_address'] ?? '') ?: 'Hiriketiya, Dickwella, Sri Lanka',
         'contact_location' => trim($_POST['hotel_address'] ?? '') ?: 'Hiriketiya, Dickwella, Sri Lanka',
@@ -91,7 +91,7 @@ require_once __DIR__ . '/admin-header.php';
                         <label class="form-label fw-semibold">Contact Email</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                            <input type="email" name="contact_email" class="form-control" value="<?= htmlspecialchars($settings['contact_email'] ?? 'hello@denonbay.com') ?>" placeholder="hello@denonbay.com">
+                            <input type="email" name="contact_email" class="form-control" value="<?= htmlspecialchars((!empty($settings['contact_email']) && $settings['contact_email'] !== 'hello@denvonbay.com') ? $settings['contact_email'] : 'hello@denonbay.com') ?>" placeholder="hello@denonbay.com">
                         </div>
                     </div>
                 </div>

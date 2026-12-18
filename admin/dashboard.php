@@ -24,9 +24,14 @@ $totalRevenue      = 0.0;
 $averageRating     = 5.0;
 $recentBookings    = [];
 $recentMessages    = [];
+$dashboardEmail    = 'hello@denonbay.com';
 
 if ($pdo instanceof PDO) {
     try {
+        $dbEmail = get_setting($pdo, 'contact_email', 'hello@denonbay.com');
+        if (!empty($dbEmail) && $dbEmail !== 'hello@denvonbay.com') {
+            $dashboardEmail = $dbEmail;
+        }
         $totalRooms        = (int)$pdo->query("SELECT COUNT(*) FROM rooms WHERE is_available = 1")->fetchColumn();
         $pendingBookings   = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
         $confirmedBookings = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'confirmed'")->fetchColumn();
@@ -62,7 +67,11 @@ if ($pdo instanceof PDO) {
 <div class="admin-page-header flex-wrap gap-3">
     <div>
         <h2 class="admin-page-title">Welcome back, <?= e($adminUsername) ?></h2>
-        <p class="admin-page-desc">Operational overview for Denvonbay Hiriketiya, Sri Lanka.</p>
+        <p class="admin-page-desc">
+            Operational overview for Denvonbay Hiriketiya, Sri Lanka
+            &bull; Alerts &amp; inquiries routed to <a href="mailto:<?= e($dashboardEmail) ?>" class="text-primary fw-semibold text-decoration-none"><?= e($dashboardEmail) ?></a>
+            (<a href="settings.php" class="text-muted text-decoration-underline small">change</a>)
+        </p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
         <a href="bookings.php" class="admin-btn admin-btn-primary">

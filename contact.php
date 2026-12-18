@@ -15,7 +15,7 @@ $flash = get_flash();
 $settings = get_site_settings($pdo);
 $c_phone = $settings['contact_phone'] ?? '+9477 301 1436';
 $c_wa = $settings['whatsapp_number'] ?? '94773011436';
-$c_email = $settings['contact_email'] ?? 'hello@denonbay.com';
+$c_email = (!empty($settings['contact_email']) && $settings['contact_email'] !== 'hello@denvonbay.com') ? $settings['contact_email'] : 'hello@denonbay.com';
 $c_address = (!empty($settings['hotel_address'])) ? $settings['hotel_address'] : ((!empty($settings['contact_location'])) ? $settings['contact_location'] : 'Hiriketiya, Dickwella, Sri Lanka');
 $c_insta = $settings['instagram_url'] ?? 'https://instagram.com';
 $c_wa_digits = preg_replace('/[^0-9]/', '', $c_wa);

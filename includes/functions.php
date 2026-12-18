@@ -258,37 +258,143 @@ function upload_image_file($file, $targetDir, $allowedTypes = ['image/jpeg', 'im
 }
 
 /**
+ * Lightweight authenticated SMTP mailer (zero dependencies, works on XAMPP localhost & cPanel).
+ */
+function smtp_send_raw($host, $port, $secure, $user, $pass, $fromEmail, $fromName, $to, $subject, $htmlBody, $replyTo = null, $replyToName = null) {
+    $readResponse = function ($fp) {
+        $data = '';
+        while ($str = fgets($fp, 515)) {
+            $data .= $str;
+            if (substr($str, 3, 1) === ' ') break;
+        }
+        return $data;
+    };
+    $sendCmd = function ($fp, $cmd, $expectedCode) use ($readResponse) {
+        fwrite($fp, $cmd . "\r\n");
+        $resp = $readResponse($fp);
+        if (substr($resp, 0, 3) !== (string)$expectedCode) {
+            throw new \RuntimeException("SMTP error after [{$cmd}]: {$resp}");
+        }
+        return $resp;
+    };
+
+    $target = ($secure === 'ssl' ? 'ssl://' : '') . $host;
+    $fp = @stream_socket_client("{$target}:{$port}", $errno, $errstr, 12, STREAM_CLIENT_CONNECT);
+    if (!$fp) {
+        throw new \RuntimeException("SMTP connect failed ({$errno}): {$errstr}");
+    }
+    stream_set_timeout($fp, 12);
+
+    try {
+        $readResponse($fp);
+        $ehloHost = $_SERVER['SERVER_NAME'] ?? 'localhost';
+        $sendCmd($fp, "EHLO {$ehloHost}", 250);
+
+        if ($secure === 'tls') {
+            $sendCmd($fp, "STARTTLS", 220);
+            if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+                throw new \RuntimeException("SMTP STARTTLS negotiation failed.");
+            }
+            $sendCmd($fp, "EHLO {$ehloHost}", 250);
+        }
+
+        $sendCmd($fp, "AUTH LOGIN", 334);
+        $sendCmd($fp, base64_encode($user), 334);
+        $sendCmd($fp, base64_encode($pass), 235);
+
+        $sendCmd($fp, "MAIL FROM:<{$fromEmail}>", 250);
+        $sendCmd($fp, "RCPT TO:<{$to}>", 250);
+        $sendCmd($fp, "DATA", 354);
+
+        $headers = [
+            "Date: " . date('r'),
+            "From: \"{$fromName}\" <{$fromEmail}>",
+            "To: <{$to}>",
+            "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=",
+            "MIME-Version: 1.0",
+            "Content-Type: text/html; charset=UTF-8",
+            "Content-Transfer-Encoding: base64",
+        ];
+        if (!empty($replyTo)) {
+            $label = !empty($replyToName) ? addcslashes($replyToName, '"') : '';
+            $headers[] = $label ? "Reply-To: \"{$label}\" <{$replyTo}>" : "Reply-To: <{$replyTo}>";
+        }
+
+        $message = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($htmlBody)) . "\r\n.";
+        $sendCmd($fp, $message, 250);
+        fwrite($fp, "QUIT\r\n");
+        fclose($fp);
+        return true;
+    } catch (\Throwable $e) {
+        @fclose($fp);
+        throw $e;
+    }
+}
+
+/**
  * Send an email notification (e.g. for contact form inquiries or new bookings).
- * Dispatches to hello@denonbay.com via mail() and records in logs/mail.log for audit & local visibility.
+ * Dispatches to hello@denonbay.com via SMTP (if configured) or mail(), and records in logs/mail.log.
  */
 function send_system_email($to, $subject, $htmlBody, $replyTo = null, $replyToName = null) {
     if (empty($to) || $to === 'hello@denvonbay.com') {
         $to = 'hello@denonbay.com';
     }
 
-    $headers = [];
-    $headers[] = 'MIME-Version: 1.0';
-    $headers[] = 'Content-type: text/html; charset=UTF-8';
-    $headers[] = 'From: Denvonbay <no-reply@denonbay.com>';
+    $mailConfigPath = __DIR__ . '/../config/mail_config.php';
+    if (file_exists($mailConfigPath)) {
+        require_once $mailConfigPath;
+    }
 
-    if (!empty($replyTo)) {
-        $cleanReplyTo = filter_var($replyTo, FILTER_SANITIZE_EMAIL);
+    $fromEmail = (defined('SMTP_USER') && filter_var(SMTP_USER, FILTER_VALIDATE_EMAIL)) ? SMTP_USER : 'hello@denonbay.com';
+    $fromName  = defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'Denvonbay';
+
+    $cleanReplyTo = !empty($replyTo) ? filter_var($replyTo, FILTER_SANITIZE_EMAIL) : null;
+
+    $sent = false;
+    $method = 'mail()';
+
+    // 1. Prefer authenticated SMTP if config/mail_config.php is configured
+    if (defined('SMTP_HOST') && defined('SMTP_USER') && defined('SMTP_PASS') && SMTP_HOST && SMTP_PASS && SMTP_PASS !== 'YourEmailPassword') {
+        $method = 'SMTP';
+        try {
+            $sent = smtp_send_raw(
+                SMTP_HOST,
+                defined('SMTP_PORT') ? (int)SMTP_PORT : 465,
+                defined('SMTP_SECURE') ? SMTP_SECURE : 'ssl',
+                SMTP_USER,
+                SMTP_PASS,
+                $fromEmail,
+                $fromName,
+                $to,
+                $subject,
+                $htmlBody,
+                $cleanReplyTo,
+                $replyToName
+            );
+        } catch (\Throwable $e) {
+            error_log('SMTP send_system_email error: ' . $e->getMessage());
+        }
+    }
+
+    // 2. Fallback to PHP mail() if SMTP is not configured or failed
+    if (!$sent) {
+        $headers = [
+            'MIME-Version: 1.0',
+            'Content-type: text/html; charset=UTF-8',
+            "From: {$fromName} <{$fromEmail}>",
+        ];
         if ($cleanReplyTo) {
             $senderLabel = !empty($replyToName) ? addcslashes($replyToName, '"') : '';
             $headers[] = $senderLabel ? "Reply-To: \"{$senderLabel}\" <{$cleanReplyTo}>" : "Reply-To: <{$cleanReplyTo}>";
         }
-    }
+        $headers[] = 'X-Mailer: PHP/' . phpversion();
+        $headerStr = implode("\r\n", $headers);
 
-    $headers[] = 'X-Mailer: PHP/' . phpversion();
-
-    $headerStr = implode("\r\n", $headers);
-
-    // Attempt mail() delivery
-    $sent = false;
-    try {
-        $sent = @mail($to, $subject, $htmlBody, $headerStr);
-    } catch (\Throwable $e) {
-        error_log('send_system_email error: ' . $e->getMessage());
+        try {
+            $sent = @mail($to, $subject, $htmlBody, $headerStr, "-f{$fromEmail}");
+        } catch (\Throwable $e) {
+            error_log('send_system_email error: ' . $e->getMessage());
+        }
     }
 
     // Always log to logs/mail.log for local development audit and confirmation
@@ -298,11 +404,12 @@ function send_system_email($to, $subject, $htmlBody, $replyTo = null, $replyToNa
     }
     $logFile = $logDir . '/mail.log';
     $logEntry = sprintf(
-        "[%s] TO: %s | SUBJECT: %s | REPLY-TO: %s | STATUS: %s\n%s\n\n",
+        "[%s] TO: %s | SUBJECT: %s | REPLY-TO: %s | METHOD: %s | STATUS: %s\n%s\n\n",
         date('Y-m-d H:i:s'),
         $to,
         $subject,
         $replyTo ?? 'none',
+        $method,
         $sent ? 'SENT' : 'LOGGED_ONLY',
         strip_tags(str_replace(['<br>', '<br/>', '<br />', '</p>', '</div>'], "\n", $htmlBody))
     );
