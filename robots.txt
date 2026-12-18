@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /actions/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /logs/
+
+Sitemap: https://denonbay.com/sitemap.xml

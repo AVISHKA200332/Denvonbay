@@ -1,15 +1,16 @@
 <?php
 /**
- * Denvonbay - About Us
+ * Denonbay - About Us
  * --------------------
- * The story, philosophy, and hospitality of Denvonbay in Hiriketiya.
+ * The story, philosophy, and hospitality of Denonbay in Hiriketiya.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'About Us | Denvonbay Coastal Accommodation Hiriketiya';
-$pageDescription = 'Learn the story behind Denvonbay, our relaxed 5-room coastal retreat just minutes from Hiriketiya Beach, Sri Lanka.';
+$pageTitle = 'About Denonbay | Coastal Stay in Hiriketiya';
+$pageDescription = 'Meet Denonbay in Hiriketiya, Dickwella, Sri Lanka — a relaxed 5-room coastal accommodation and surf retreat a 5-minute walk from Hiriketiya Beach.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -17,8 +18,18 @@ $pageDescription = 'Learn the story behind Denvonbay, our relaxed 5-room coastal
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'Denonbay Hiriketiya, about Denonbay, Hiriketiya accommodation, Dickwella coastal stay, Sri Lanka surf retreat',
+        'canonical'   => 'about.php',
+        'robots'      => 'index',
+        'image'       => 'assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg',
+        'image_alt'   => 'Coastal life and surfing near Denonbay in Hiriketiya, Sri Lanka',
+        'schema'      => [seo_graph([seo_lodging_node($pdo), seo_breadcrumb_node([['Home', ''], ['About Us', 'about.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -49,8 +60,8 @@ $pageDescription = 'Learn the story behind Denvonbay, our relaxed 5-room coastal
             <div class="row align-items-center gy-5">
                 <div class="col-lg-6" data-reveal="left">
                     <div class="about-img-wrap">
-                        <img src="assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg"
-                             alt="Coastal life near Hiriketiya" class="about-img">
+                        <img src="assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg"<?= seo_img_size('assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg') ?>
+                             alt="Surfer enjoying coastal waves near Denonbay in Hiriketiya, Sri Lanka" class="about-img" loading="eager" fetchpriority="high">
                         <div class="about-badge">
                             <i class="bi bi-geo-alt-fill about-badge-icon"></i>
                             <div>
@@ -62,13 +73,13 @@ $pageDescription = 'Learn the story behind Denvonbay, our relaxed 5-room coastal
                 </div>
                 <div class="col-lg-6" data-reveal="right">
                     <div class="about-content">
-                        <span class="section-eyebrow-dark"><i class="bi bi-water me-1"></i>Our Story &middot; About Denvonbay</span>
+                        <span class="section-eyebrow-dark"><i class="bi bi-water me-1"></i>Our Story &middot; About Denonbay</span>
                         <h1 class="section-heading-dark">Born from a Love for Sri Lanka's South Coast.</h1>
                         <p class="about-lead">
-                            Denvonbay was created with one simple conviction: traveling should feel restful, personal, and grounded in its surroundings.
+                            Denonbay was created with one simple conviction: traveling should feel restful, personal, and grounded in its surroundings.
                         </p>
                         <p class="about-text">
-                            Tucked just a short walk away from the world-famous horseshoe curve of Hiriketiya Bay, Denvonbay offers a refuge from crowded mega-resorts. With only five thoughtfully appointed rooms, every guest receives genuine warmth and quiet comfort.
+                            Tucked just a short walk away from the world-famous horseshoe curve of Hiriketiya Bay, Denonbay offers a refuge from crowded mega-resorts. With only five thoughtfully appointed rooms, every guest receives genuine warmth and quiet comfort.
                         </p>
                         <p class="about-text">
                             Whether you start your morning catching early waves, enjoying a hot cup of Ceylon tea on your terrace, or reading under swaying palms, our home is designed to help you slow down.
@@ -89,7 +100,7 @@ $pageDescription = 'Learn the story behind Denvonbay, our relaxed 5-room coastal
             <div class="section-header text-center" data-reveal="up">
                 <span class="section-eyebrow-dark">What We Value</span>
                 <h2 class="section-heading-dark">Hospitality with Heart</h2>
-                <p class="section-subtext-dark">The guiding principles behind every stay at Denvonbay.</p>
+                <p class="section-subtext-dark">The guiding principles behind every stay at Denonbay.</p>
             </div>
             <div class="values-grid">
                 <div class="value-card" data-reveal="up" data-reveal-delay="0">

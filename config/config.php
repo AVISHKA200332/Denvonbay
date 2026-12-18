@@ -1,13 +1,13 @@
 <?php
 /**
- * Denvonbay - Application Configuration
+ * Denonbay - Application Configuration
  * --------------------------------------
  * Basic site constants and environment settings.
  * Does NOT control CSS, JavaScript, HTML or styling.
  */
 
 // Site Information
-define('SITE_NAME', 'Denvonbay');
+define('SITE_NAME', 'Denonbay');
 define('SITE_TAGLINE', 'Your Relaxed Stay in Hiriketiya, Sri Lanka');
 
 // Contact Details

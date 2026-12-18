@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Admin Messages & Company Mailbox
+ * Denonbay - Admin Messages & Company Mailbox
  * ---------------------------------------------
  * Manage customer inquiries from the website contact form AND
  * view/delete real emails in the company mailbox (hello@denonbay.com) via IMAP.
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             set_flash('danger', 'Please provide both a subject and message.');
         } else {
             $html = build_admin_email_html($subject, $messageBody);
-            $sent = send_system_email($toEmail, $subject, $html, 'hello@denonbay.com', 'Denvonbay');
+            $sent = send_system_email($toEmail, $subject, $html, 'hello@denonbay.com', 'Denonbay');
             if ($sent) {
                 set_flash('success', 'Email sent successfully to ' . $toEmail . '.');
             } else {
@@ -182,7 +182,7 @@ require_once __DIR__ . '/admin-header.php';
                 <div class="col-md-6">
                     <label for="composeSubject" class="form-label fw-semibold">Subject *</label>
                     <input type="text" id="composeSubject" name="subject" class="form-control" required
-                           placeholder="e.g. Your Stay at Denvonbay Hiriketiya" value="<?= e($prefillSubject) ?>">
+                           placeholder="e.g. Your Stay at Denonbay Hiriketiya" value="<?= e($prefillSubject) ?>">
                 </div>
                 <div class="col-12">
                     <label for="composeBody" class="form-label fw-semibold">Message *</label>
@@ -416,7 +416,7 @@ require_once __DIR__ . '/admin-header.php';
                                             <i class="bi bi-eye"></i> View
                                         </a>
 
-                                        <a href="messages.php?tab=compose&to=<?= urlencode($m['email']) ?>&subject=<?= urlencode('Re: ' . ($m['subject'] ?: 'Your inquiry to Denvonbay')) ?>" class="admin-btn admin-btn-primary admin-btn-sm" title="Reply via Admin Portal">
+                                        <a href="messages.php?tab=compose&to=<?= urlencode($m['email']) ?>&subject=<?= urlencode('Re: ' . ($m['subject'] ?: 'Your inquiry to Denonbay')) ?>" class="admin-btn admin-btn-primary admin-btn-sm" title="Reply via Admin Portal">
                                             <i class="bi bi-reply"></i>
                                         </a>
 

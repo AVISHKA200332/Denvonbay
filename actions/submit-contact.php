@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Submit Contact Action
+ * Denonbay - Submit Contact Action
  * ---------------------------------
  * Handles contact message POST submissions.
  */
@@ -77,7 +77,7 @@ try {
         <div class="card">
             <div class="header">
                 <h1>New Contact Form Message</h1>
-                <p>Received via Denvonbay Website</p>
+                <p>Received via Denonbay Website</p>
             </div>
             <div class="body">
                 <div class="meta-row">

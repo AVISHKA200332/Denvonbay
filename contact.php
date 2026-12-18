@@ -1,15 +1,16 @@
 <?php
 /**
- * Denvonbay - Contact Us
+ * Denonbay - Contact Us
  * ----------------------
  * Contact details, location, and inquiry form.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Contact Us | Denvonbay Hiriketiya';
-$pageDescription = 'Get in touch with Denvonbay. Located in Hiriketiya, Sri Lanka. Send an inquiry or reach us directly via WhatsApp or email.';
+$pageTitle = 'Contact Denonbay | Hiriketiya, Dickwella';
+$pageDescription = 'Contact Denonbay in Hiriketiya, Dickwella, Sri Lanka. Message us for room availability, airport pickups, surf lessons or WhatsApp +94 77 301 1436.';
 
 $flash = get_flash();
 $settings = get_site_settings($pdo);
@@ -26,8 +27,18 @@ $c_wa_digits = preg_replace('/[^0-9]/', '', $c_wa);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'contact Denonbay, Denonbay Hiriketiya, accommodation in Dickwella, Hiriketiya beach stay contact',
+        'canonical'   => 'contact.php',
+        'robots'      => 'index',
+        'image'       => SEO_DEFAULT_IMAGE,
+        'image_alt'   => 'Contact Denonbay coastal accommodation in Hiriketiya, Dickwella, Sri Lanka',
+        'schema'      => [seo_graph([seo_lodging_node($pdo), seo_breadcrumb_node([['Home', ''], ['Contact', 'contact.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -57,7 +68,7 @@ $c_wa_digits = preg_replace('/[^0-9]/', '', $c_wa);
 
             <div class="section-header text-center mb-5" data-reveal="up">
                 <span class="section-eyebrow-dark"><i class="bi bi-chat-dots me-1"></i>Get In Touch</span>
-                <h1 class="section-heading-dark">Contact Denvonbay</h1>
+                <h1 class="section-heading-dark">Contact Denonbay</h1>
                 <p class="section-subtext-dark">We are here to help make your stay in Hiriketiya seamless and memorable.</p>
             </div>
 

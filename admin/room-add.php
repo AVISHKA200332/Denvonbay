@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Add New Room
+ * Denonbay - Add New Room
  * ------------------------
  * Create a new room with image upload and live website synchronization.
  */
@@ -99,7 +99,7 @@ require_once __DIR__ . '/admin-header.php';
 <div class="admin-page-header">
     <div>
         <h2 class="admin-page-title">Create Room</h2>
-        <p class="admin-page-desc">Add a new coastal stay room to the Denvonbay property directory.</p>
+        <p class="admin-page-desc">Add a new coastal stay room to the Denonbay property directory.</p>
     </div>
     <div class="d-flex gap-2">
         <a href="rooms.php" class="admin-btn admin-btn-secondary">

@@ -157,7 +157,7 @@ CREATE TABLE IF NOT EXISTS `site_settings` (
 -- -----------------------------------------------------
 INSERT INTO `site_settings` (`setting_key`, `setting_value`)
 VALUES
-('site_name', 'Denvonbay'),
+('site_name', 'Denonbay'),
 ('site_tagline', 'Your Relaxed Stay in Hiriketiya, Sri Lanka'),
 ('contact_email', 'hello@denonbay.com'),
 ('contact_phone', '+9477 301 1436'),

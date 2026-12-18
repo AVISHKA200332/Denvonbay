@@ -8,7 +8,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 <!-- Theme Controller Script (Default is Light; persists user preference) -->
 <script>
   (function() {
-    window.setDenvonbayTheme = function(theme) {
+    window.setDenonbayTheme = function(theme) {
       try {
         var isDark = (theme === 'dark');
         var html = document.documentElement;
@@ -39,7 +39,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
     };
 
     var isThemeToggling = false;
-    window.toggleDenvonbayTheme = function(e) {
+    window.toggleDenonbayTheme = function(e) {
       if (e) {
         if (typeof e.preventDefault === 'function') e.preventDefault();
         if (typeof e.stopPropagation === 'function') e.stopPropagation();
@@ -52,7 +52,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 
       var current = document.documentElement.getAttribute('data-theme') || 'light';
       var next = (current === 'dark') ? 'light' : 'dark';
-      window.setDenvonbayTheme(next);
+      window.setDenonbayTheme(next);
       return false;
     };
 
@@ -72,14 +72,14 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
     document.addEventListener('DOMContentLoaded', function() {
       var btn = document.getElementById('themeToggleBtn');
       if (btn) {
-        btn.onclick = window.toggleDenvonbayTheme;
+        btn.onclick = window.toggleDenonbayTheme;
       }
       var mobBtn = document.getElementById('mobileThemeToggleBtn');
       if (mobBtn) {
-        mobBtn.onclick = window.toggleDenvonbayTheme;
+        mobBtn.onclick = window.toggleDenonbayTheme;
       }
       var cur = document.documentElement.getAttribute('data-theme') || 'light';
-      window.setDenvonbayTheme(cur);
+      window.setDenonbayTheme(cur);
     });
   })();
 </script>
@@ -88,8 +88,8 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
     <div class="header-container">
 
         <!-- Site Logo -->
-        <a href="index.php" class="site-logo" aria-label="Denvonbay Home">
-            <img src="assets/images/logo/PrimaryLogo.png" alt="Denvonbay" class="site-logo-img">
+        <a href="index.php" class="site-logo" aria-label="Denonbay Home">
+            <img src="assets/images/logo/PrimaryLogo.png"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/PrimaryLogo.png') : '' ?> alt="Denonbay Hiriketiya Logo" class="site-logo-img">
         </a>
 
         <!-- Desktop Navigation -->
@@ -155,8 +155,8 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 <!-- Mobile Navigation Drawer -->
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-nav-header">
-        <a href="index.php" class="mobile-nav-logo" aria-label="Denvonbay Home">
-            <img src="assets/images/logo/PrimaryLogo.png" alt="Denvonbay" class="mobile-logo-img">
+        <a href="index.php" class="mobile-nav-logo" aria-label="Denonbay Home">
+            <img src="assets/images/logo/PrimaryLogo.png"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/PrimaryLogo.png') : '' ?> alt="Denonbay Hiriketiya Logo" class="mobile-logo-img" loading="lazy">
         </a>
         <button class="mobile-close-btn" id="mobileCloseBtn" type="button" aria-label="Close navigation">
             <i class="bi bi-x-lg"></i>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Premium Admin Login
+ * Denonbay - Premium Admin Login
  * --------------------------------
  * Secure session authentication with modern luxury hospitality aesthetic.
  */
@@ -32,7 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Portal Authentication | Denvonbay Surf & Stay</title>
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Portal Authentication | Denonbay Surf & Stay</title>
 
     <script>
         (function() {
@@ -476,7 +477,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <h2 class="showcase-brand-title">
-                    Denvon<span>bay</span>
+                    Denon<span>bay</span>
                 </h2>
                 <p class="showcase-brand-desc">
                     Boutique coastal accommodation & hospitality control center in Hiriketiya, Sri Lanka.
@@ -509,10 +510,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="login-header">
                 <div class="login-logo-mobile text-center">
-                    <img src="../assets/images/logo/appicon.png" alt="Denvonbay Logo" width="56" height="56" style="border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <img src="../assets/images/logo/appicon.png" alt="Denonbay Logo" width="56" height="56" style="border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
                 </div>
                 <h1 class="login-title">Sign In</h1>
-                <p class="login-subtitle">Enter your verified credentials to access the Denvonbay management dashboard.</p>
+                <p class="login-subtitle">Enter your verified credentials to access the Denonbay management dashboard.</p>
             </div>
 
             <!-- Flash Notices -->

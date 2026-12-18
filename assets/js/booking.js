@@ -1,5 +1,5 @@
 /**
- * Denvonbay - Booking Form JavaScript
+ * Denonbay - Booking Form JavaScript
  * Calculates estimated nights and total price dynamically.
  */
 

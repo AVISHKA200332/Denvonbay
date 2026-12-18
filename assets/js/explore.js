@@ -1,5 +1,5 @@
 /**
- * Denvonbay - Explore Sri Lanka JavaScript
+ * Denonbay - Explore Sri Lanka JavaScript
  * -----------------------------------------
  * Destination category filters (Vanilla JS)
  * Destination detail modal with keyboard support
@@ -140,7 +140,7 @@
       category: 'Nature & Wildlife',
       image: 'assets/images/explore/dest-yala-national-park.jpg',
       imageAlt: 'Yala National Park — guided jeep safari through Sri Lanka\'s most celebrated wildlife reserve',
-      description: 'Yala National Park is Sri Lanka\'s most visited and celebrated wildlife reserve, covering an extraordinary area of diverse ecosystems in the southeastern corner of the island. The park is home to one of the highest densities of leopards in the world, as well as Sri Lankan elephants, saltwater crocodiles, sloth bears, abundant birdlife and a remarkable variety of other wildlife. A guided jeep safari through Yala\'s landscapes — from dense jungle and open grassland to coastal lagoons — is one of the most memorable natural experiences available in Sri Lanka. As a longer journey from Denvonbay on the southern coast, Yala is best approached as a dedicated full-day excursion or an overnight stay.',
+      description: 'Yala National Park is Sri Lanka\'s most visited and celebrated wildlife reserve, covering an extraordinary area of diverse ecosystems in the southeastern corner of the island. The park is home to one of the highest densities of leopards in the world, as well as Sri Lankan elephants, saltwater crocodiles, sloth bears, abundant birdlife and a remarkable variety of other wildlife. A guided jeep safari through Yala\'s landscapes — from dense jungle and open grassland to coastal lagoons — is one of the most memorable natural experiences available in Sri Lanka. As a longer journey from Denonbay on the southern coast, Yala is best approached as a dedicated full-day excursion or an overnight stay.',
       highlights: [
         'Guided jeep safari through diverse landscapes',
         'Sri Lankan leopard habitat',

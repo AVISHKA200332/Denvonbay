@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Production Database Configuration Template
+ * Denonbay - Production Database Configuration Template
  * --------------------------------------------------------
  * For Hostware / cPanel Hosting:
  * 1. Copy this file to 'config/db_config.php' on your server.

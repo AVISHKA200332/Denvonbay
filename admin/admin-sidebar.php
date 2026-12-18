@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Admin Sidebar Component
+ * Denonbay - Admin Sidebar Component
  * -----------------------------------
  * Reusable navigation sidebar for all admin views.
  */
@@ -12,8 +12,8 @@ $activePage = basename($_SERVER['PHP_SELF'], '.php');
 <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
     <!-- Brand Logo -->
     <a href="dashboard.php" class="admin-sidebar-brand">
-        <img src="../assets/images/logo/appicon.png" alt="Denvonbay Logo" width="34" height="34">
-        <span class="admin-sidebar-brand-text">Denvon<span>bay</span></span>
+        <img src="../assets/images/logo/appicon.png" alt="Denonbay Logo" width="34" height="34">
+        <span class="admin-sidebar-brand-text">Denon<span>bay</span></span>
         <span class="admin-sidebar-tag">Admin</span>
     </a>
 

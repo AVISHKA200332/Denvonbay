@@ -112,11 +112,11 @@ require_once __DIR__ . '/admin-header.php';
             </div>
 
             <div class="d-flex gap-2 pt-2 border-top">
-                <a href="messages.php?tab=compose&to=<?= urlencode($msg['email']) ?>&subject=<?= urlencode('Re: ' . ($msg['subject'] ?? 'Inquiry at Denvonbay')) ?>" class="btn btn-primary">
+                <a href="messages.php?tab=compose&to=<?= urlencode($msg['email']) ?>&subject=<?= urlencode('Re: ' . ($msg['subject'] ?? 'Inquiry at Denonbay')) ?>" class="btn btn-primary">
                     <i class="bi bi-reply-fill me-1"></i> Reply via Email
                 </a>
                 <?php if (!empty($msg['phone'])): ?>
-                <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $msg['phone']) ?>?text=<?= urlencode("Hello " . $msg['name'] . ", regarding your inquiry at Denvonbay Surf & Stay:") ?>" target="_blank" class="btn btn-success">
+                <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $msg['phone']) ?>?text=<?= urlencode("Hello " . $msg['name'] . ", regarding your inquiry at Denonbay Surf & Stay:") ?>" target="_blank" class="btn btn-success">
                     <i class="bi bi-whatsapp me-1"></i> Reply via WhatsApp
                 </a>
                 <?php endif; ?>

@@ -1,15 +1,16 @@
 <?php
 /**
- * Denvonbay - Rooms Page
+ * Denonbay - Rooms Page
  * ----------------------
  * Browse all 5 coastal rooms in Hiriketiya.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Our Rooms | Denvonbay Hiriketiya';
-$pageDescription = 'Discover our 5 peaceful rooms at Denvonbay. Cozy solo rooms, romantic couple retreats, and spacious group stays near Hiriketiya beach.';
+$pageTitle = 'Coastal Rooms in Hiriketiya | Denonbay Dickwella';
+$pageDescription = 'Browse 5 peaceful rooms at Denonbay Hiriketiya. Cozy solo stays, couple retreats, family rooms and group surf accommodation steps from Hiriketiya Beach.';
 
 // Fetch rooms from database
 $rooms = get_rooms($pdo);
@@ -100,8 +101,18 @@ unset($r);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'Hiriketiya accommodation, rooms in Hiriketiya, accommodation in Dickwella, Denonbay rooms, Hiriketiya surf accommodation',
+        'canonical'   => 'rooms.php',
+        'robots'      => 'index',
+        'image'       => 'assets/images/rooms/couples-retreat.png',
+        'image_alt'   => 'Coastal rooms at Denonbay near Hiriketiya Beach, Sri Lanka',
+        'schema'      => [seo_graph([seo_lodging_node($pdo), seo_breadcrumb_node([['Home', ''], ['Rooms', 'rooms.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -139,9 +150,9 @@ unset($r);
                 <article class="room-full-card" id="<?= e($room['slug']) ?>" data-reveal="up">
                     <div class="row g-0 align-items-center">
                         <div class="col-lg-5">
-                            <img src="<?= e($room['image_url']) ?>"
-                                 alt="<?= e($room['name']) ?>"
-                                 class="room-card-img-side" loading="lazy">
+                            <img src="<?= e($room['image_url']) ?>"<?= seo_img_size($room['image_url']) ?>
+                                 alt="<?= e($room['name']) ?> at Denonbay, Hiriketiya, Sri Lanka"
+                                 class="room-card-img-side"<?= $index === 0 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"' ?>>
                         </div>
                         <div class="col-lg-7">
                             <div class="room-card-info">

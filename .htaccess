@@ -1,17 +1,32 @@
 # =====================================================
-# Denvonbay - Apache Configuration (Hostware / cPanel)
+# Denonbay - Apache Configuration (Hostware / cPanel)
 # =====================================================
 
 # Override parent public_html/.htaccess rewrite rules (prevents infinite rewrite loop)
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Canonical HTTPS + non-www redirect (cPanel/Proxy safe)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?denonbay\.com$ [NC]
+    RewriteRule ^ https://denonbay.com%{REQUEST_URI} [R=301,L]
+
+    RewriteCond %{HTTP_HOST} ^www\.denonbay\.com$ [NC]
+    RewriteRule ^ https://denonbay.com%{REQUEST_URI} [R=301,L]
+
+    # Serve dynamic XML sitemap at /sitemap.xml
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    # Block direct web access to internal directories (server-side enforcement)
+    RewriteRule ^(config|includes|logs|database)/ - [F,L]
 </IfModule>
 
 # Custom 404 Error Page (leading slash required by Apache)
 ErrorDocument 404 /404.php
 
-# Block access to SQL dumps, git files, and environment configs
-<FilesMatch "\.(sql|git|env)$">
+# Block access to SQL dumps, git files, yml, and environment configs
+<FilesMatch "\.(sql|git|env|yml|yaml|sqlite|log)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -20,6 +35,33 @@ ErrorDocument 404 /404.php
         Deny from all
     </IfModule>
 </FilesMatch>
+
+# GZIP / Deflate Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/xml application/xhtml+xml application/javascript application/x-javascript application/json image/svg+xml
+</IfModule>
+
+# Browser Caching for Static Assets (keep dynamic PHP uncached)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/svg+xml "access plus 6 months"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|jpg|jpeg|png|webp|svg|ico|woff2)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.php$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+</IfModule>
 
 # Enable UTF-8 encoding
 AddDefaultCharset UTF-8

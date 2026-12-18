@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - SMTP Mail Configuration Template
+ * Denonbay - SMTP Mail Configuration Template
  * ---------------------------------------------
  * Required if you want localhost (XAMPP) or live server to send emails
  * reliably via authenticated SMTP instead of PHP's basic mail().
@@ -16,7 +16,7 @@ define('SMTP_PORT', 465);                    // 465 (SSL) or 587 (TLS)
 define('SMTP_SECURE', 'ssl');                // 'ssl' for 465, 'tls' for 587
 define('SMTP_USER', 'hello@denonbay.com');   // Your email address
 define('SMTP_PASS', 'YourEmailPassword');    // Your email account password
-define('SMTP_FROM_NAME', 'Denvonbay');
+define('SMTP_FROM_NAME', 'Denonbay');
 
 // Incoming Mail (IMAP) - Used to display & delete emails inside Admin Portal
 define('IMAP_HOST', 'mail.denonbay.com');    // Incoming mail server from cPanel

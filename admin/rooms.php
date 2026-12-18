@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Admin Room Management
+ * Denonbay - Admin Room Management
  * ---------------------------------
  * Manage room inventory, pricing, availability, and photographic assets.
  */

@@ -1,15 +1,16 @@
 <?php
 /**
- * Denvonbay - Stay Packages
+ * Denonbay - Stay Packages
  * -------------------------
  * Flexible holiday and surf packages in Hiriketiya.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Stay Packages | Denvonbay Hiriketiya';
-$pageDescription = 'Choose from flexible coastal packages: Day escapes, one-night getaways, weekend surf trips, and slow tropical stays in Hiriketiya.';
+$pageTitle = 'Surf & Stay Packages in Hiriketiya | Denonbay';
+$pageDescription = 'Flexible Hiriketiya beach stay packages at Denonbay: day escapes, overnight resets, weekend surf trips and slow island stays on Sri Lanka\'s south coast.';
 
 $packages = get_packages($pdo);
 
@@ -68,8 +69,18 @@ if (empty($packages)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'Sri Lanka surf retreat, Hiriketiya surf accommodation, Hiriketiya beach stay, Denonbay packages, Dickwella stay packages',
+        'canonical'   => 'packages.php',
+        'robots'      => 'index',
+        'image'       => SEO_DEFAULT_IMAGE,
+        'image_alt'   => 'Surf and coastal stay packages at Denonbay Hiriketiya, Sri Lanka',
+        'schema'      => [seo_graph([seo_breadcrumb_node([['Home', ''], ['Packages', 'packages.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">

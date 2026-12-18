@@ -1,5 +1,5 @@
 /**
- * Denvonbay - Contact Form JavaScript
+ * Denonbay - Contact Form JavaScript
  */
 
 document.addEventListener('DOMContentLoaded', function () {

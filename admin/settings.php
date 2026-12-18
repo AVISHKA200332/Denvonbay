@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf_token($_POST['csrf_token'] ?? '');
 
     $fields = [
-        'hotel_name' => trim($_POST['hotel_name'] ?? 'Denvonbay Surf & Stay'),
+        'hotel_name' => trim($_POST['hotel_name'] ?? 'Denonbay Surf & Stay'),
         'hotel_tagline' => trim($_POST['hotel_tagline'] ?? ''),
         'contact_phone' => trim($_POST['contact_phone'] ?? ''),
         'contact_email' => trim($_POST['contact_email'] ?? '') ?: 'hello@denonbay.com',
@@ -55,7 +55,7 @@ require_once __DIR__ . '/admin-header.php';
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Hotel / Brand Name</label>
-                        <input type="text" name="hotel_name" class="form-control" value="<?= htmlspecialchars($settings['hotel_name'] ?? 'Denvonbay Surf & Stay') ?>" required>
+                        <input type="text" name="hotel_name" class="form-control" value="<?= htmlspecialchars($settings['hotel_name'] ?? 'Denonbay Surf & Stay') ?>" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Tagline</label>

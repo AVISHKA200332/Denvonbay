@@ -1,12 +1,13 @@
 <?php
 /**
- * Denvonbay - Room Details
+ * Denonbay - Room Details
  * ------------------------
  * Detailed view of a single room.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
 $roomId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $slug   = isset($_GET['slug']) ? sanitize($_GET['slug']) : '';
@@ -62,8 +63,9 @@ if ($room && isset($room['slug'], $roomImageMap[$room['slug']]) && (empty($room[
 
 $amenitiesList = array_map('trim', explode(',', $room['amenities'] ?? ''));
 
-$pageTitle = e($room['name']) . ' | Denvonbay Hiriketiya';
-$pageDescription = e($room['description']);
+$roomCanonical = seo_abs_url('room-details.php?id=' . (int)$room['id']);
+$pageTitle = seo_title($room['name'], [' | Denonbay Hiriketiya', ' | Denonbay'], 60);
+$pageDescription = seo_description($room['description'] ?? '', 'Stay near Hiriketiya Beach in Dickwella, Sri Lanka.', 110, 160);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -71,8 +73,18 @@ $pageDescription = e($room['description']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= $pageTitle ?></title>
-    <meta name="description" content="<?= $pageDescription ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => $room['name'] . ', Hiriketiya accommodation, Denonbay Hiriketiya, Dickwella coastal stay, Sri Lanka surf retreat',
+        'canonical'   => $roomCanonical,
+        'robots'      => 'index',
+        'image'       => $room['image_url'] ?? '',
+        'image_alt'   => $room['name'] . ' at Denonbay, Hiriketiya, Dickwella, Sri Lanka',
+        'schema'      => [seo_room_schema($room, $roomCanonical, $pdo)],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -105,15 +117,15 @@ $pageDescription = e($room['description']);
                     <span class="section-eyebrow-dark"><i class="bi bi-tag me-1"></i><?= e($room['tag']) ?></span>
                 <?php endif; ?>
                 <h1 class="section-heading-dark"><?= e($room['name']) ?></h1>
-                <p class="section-subtext-dark">Experience thoughtful coastal hospitality at Denvonbay.</p>
+                <p class="section-subtext-dark">Experience thoughtful coastal hospitality at Denonbay.</p>
             </div>
             <div class="row gy-5">
 
                 <!-- Left Column: Media & Overview -->
                 <div class="col-lg-8" data-reveal="left">
-                    <img src="<?= e($room['image_url']) ?>"
-                         alt="<?= e($room['name']) ?>"
-                         class="room-detail-hero-img">
+                    <img src="<?= e($room['image_url']) ?>"<?= seo_img_size($room['image_url']) ?>
+                         alt="<?= e($room['name']) ?> — coastal room at Denonbay Hiriketiya, Sri Lanka"
+                         class="room-detail-hero-img" loading="eager" fetchpriority="high">
 
                     <h2 class="section-heading-dark" style="font-size: 1.75rem; margin-top: 12px;">Room Overview</h2>
                     <p class="about-text" style="font-size: 1.05rem; line-height: 1.8;">
@@ -175,7 +187,7 @@ $pageDescription = e($room['description']);
                             <i class="bi bi-calendar-check me-2"></i> Book This Room
                         </a>
 
-                        <a href="https://wa.me/94773011436?text=<?= urlencode('Hi Denvonbay, I have an inquiry about ' . $room['name']) ?>"
+                        <a href="https://wa.me/94773011436?text=<?= urlencode('Hi Denonbay, I have an inquiry about ' . $room['name']) ?>"
                            target="_blank" rel="noopener"
                            class="btn btn-hero-secondary w-100" style="border-radius: var(--radius-sm); padding: 12px; font-size: 0.9rem;">
                             <i class="bi bi-whatsapp me-2 text-success"></i> Inquire via WhatsApp

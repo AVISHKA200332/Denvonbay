@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Lightweight Pure-PHP IMAP Client
+ * Denonbay - Lightweight Pure-PHP IMAP Client
  * ---------------------------------------------
  * Connects to the company mailbox (hello@denonbay.com) over SSL IMAP (port 993)
  * without requiring the php_imap extension.

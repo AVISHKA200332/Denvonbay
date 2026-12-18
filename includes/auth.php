@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Authentication Helper
+ * Denonbay - Authentication Helper
  * ---------------------------------
  * Simple session-based admin authentication.
  */

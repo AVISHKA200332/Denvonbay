@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Modern Admin Dashboard
+ * Denonbay - Modern Admin Dashboard
  * -----------------------------------
  * Real-time metrics, quick reservations overview, and inquiries.
  */
@@ -68,7 +68,7 @@ if ($pdo instanceof PDO) {
     <div>
         <h2 class="admin-page-title">Welcome back, <?= e($adminUsername) ?></h2>
         <p class="admin-page-desc">
-            Operational overview for Denvonbay Hiriketiya, Sri Lanka
+            Operational overview for Denonbay Hiriketiya, Sri Lanka
             &bull; Alerts &amp; inquiries routed to <a href="mailto:<?= e($dashboardEmail) ?>" class="text-primary fw-semibold text-decoration-none"><?= e($dashboardEmail) ?></a>
             (<a href="settings.php" class="text-muted text-decoration-underline small">change</a>)
         </p>
@@ -271,7 +271,7 @@ if ($pdo instanceof PDO) {
                                     <?= $m['is_read'] ? 'Read' : 'New' ?>
                                 </span>
                                 <div class="d-flex gap-2 align-items-center">
-                                    <a href="messages.php?tab=compose&to=<?= urlencode($m['email']) ?>&subject=<?= urlencode('Re: ' . ($m['subject'] ?: 'Your inquiry to Denvonbay')) ?>" class="text-success text-decoration-none small fw-semibold">
+                                    <a href="messages.php?tab=compose&to=<?= urlencode($m['email']) ?>&subject=<?= urlencode('Re: ' . ($m['subject'] ?: 'Your inquiry to Denonbay')) ?>" class="text-success text-decoration-none small fw-semibold">
                                         <i class="bi bi-reply-fill"></i> Reply
                                     </a>
                                     <a href="message-view.php?id=<?= (int)$m['id'] ?>" class="text-primary text-decoration-none small fw-semibold">

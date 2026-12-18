@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Admin Header Component
+ * Denonbay - Admin Header Component
  * ----------------------------------
  * Included by all authenticated admin pages.
  */
@@ -39,7 +39,8 @@ $adminUsername = $_SESSION['admin_username'] ?? 'Administrator';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= isset($adminTitle) ? e($adminTitle) . ' | ' : '' ?>Denvonbay Admin Portal</title>
+    <meta name="robots" content="noindex, nofollow">
+    <title><?= isset($adminTitle) ? e($adminTitle) . ' | ' : '' ?>Denonbay Admin Portal</title>
 
     <!-- Theme Initialization: prevents white flash in dark mode -->
     <script>
