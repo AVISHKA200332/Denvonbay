@@ -417,3 +417,31 @@ function send_system_email($to, $subject, $htmlBody, $replyTo = null, $replyToNa
 
     return $sent;
 }
+
+/**
+ * Wrap an admin-composed message or reply in a clean Denvonbay branded HTML email template.
+ */
+function build_admin_email_html($subject, $plainMessage) {
+    $safeSubject = htmlspecialchars($subject, ENT_QUOTES, 'UTF-8');
+    $safeMessage = nl2br(htmlspecialchars($plainMessage, ENT_QUOTES, 'UTF-8'));
+    return '<!DOCTYPE html>
+    <html>
+    <head><meta charset="UTF-8"></head>
+    <body style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 24px; color: #1e293b;">
+        <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+            <div style="background: #0B2A5B; padding: 22px 28px; color: #ffffff;">
+                <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #42CFE8; font-weight: 700; margin-bottom: 4px;">Denvonbay &bull; Hiriketiya, Sri Lanka</div>
+                <h1 style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff;">' . $safeSubject . '</h1>
+            </div>
+            <div style="padding: 28px; font-size: 15px; line-height: 1.7; color: #1e293b;">
+                ' . $safeMessage . '
+            </div>
+            <div style="background: #f8fafc; padding: 16px 28px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
+                Warm regards,<br>
+                <strong>Denvonbay Team</strong> &bull; Hiriketiya, Dickwella, Sri Lanka<br>
+                Email: hello@denonbay.com &bull; WhatsApp: +94 77 301 1436
+            </div>
+        </div>
+    </body>
+    </html>';
+}

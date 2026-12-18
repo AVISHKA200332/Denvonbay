@@ -11,7 +11,8 @@ require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/imap_client.php';
 require_admin_login();
 
-$activeTab = ($_GET['tab'] ?? 'inquiries') === 'mailbox' ? 'mailbox' : 'inquiries';
+$tabParam  = $_GET['tab'] ?? 'inquiries';
+$activeTab = in_array($tabParam, ['inquiries', 'mailbox', 'compose'], true) ? $tabParam : 'inquiries';
 $viewUid   = isset($_GET['uid']) ? (int)$_GET['uid'] : 0;
 
 // Handle POST actions
@@ -24,6 +25,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($token)) {
         set_flash('danger', 'Security validation failed (invalid CSRF token).');
         header('Location: messages.php?tab=' . urlencode($activeTab));
+        exit;
+    }
+
+    // Send / Reply Email via Admin Portal
+    if ($action === 'send_email') {
+        $toEmail     = trim($_POST['to_email'] ?? '');
+        $subject     = trim($_POST['subject'] ?? '');
+        $messageBody = trim($_POST['message_body'] ?? '');
+        $returnUrl   = trim($_POST['return_url'] ?? 'messages.php?tab=compose');
+
+        if (!filter_var($toEmail, FILTER_VALIDATE_EMAIL)) {
+            set_flash('danger', 'Please enter a valid recipient email address.');
+        } elseif ($subject === '' || $messageBody === '') {
+            set_flash('danger', 'Please provide both a subject and message.');
+        } else {
+            $html = build_admin_email_html($subject, $messageBody);
+            $sent = send_system_email($toEmail, $subject, $html, 'hello@denonbay.com', 'Denvonbay');
+            if ($sent) {
+                set_flash('success', 'Email sent successfully to ' . $toEmail . '.');
+            } else {
+                set_flash('warning', 'Email could not be delivered via SMTP/mail() (check config/mail_config.php), but was logged locally.');
+            }
+        }
+        header('Location: ' . $returnUrl);
         exit;
     }
 
@@ -117,7 +142,7 @@ require_once __DIR__ . '/admin-header.php';
         <h2 class="admin-page-title">Messages &amp; Company Mailbox</h2>
         <p class="admin-page-desc">Manage website inquiries and live emails from <strong>hello@denonbay.com</strong>.</p>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-2 flex-wrap">
         <a href="messages.php?tab=inquiries" class="admin-btn <?= $activeTab === 'inquiries' ? 'admin-btn-primary' : 'admin-btn-secondary' ?>">
             <i class="bi bi-chat-square-text"></i>
             <span>Website Inquiries (<?= $countAll ?>)</span>
@@ -126,10 +151,55 @@ require_once __DIR__ . '/admin-header.php';
             <i class="bi bi-envelope-at"></i>
             <span>Company Mailbox</span>
         </a>
+        <a href="messages.php?tab=compose" class="admin-btn <?= $activeTab === 'compose' ? 'admin-btn-primary' : 'admin-btn-secondary' ?>">
+            <i class="bi bi-send"></i>
+            <span>Send Email</span>
+        </a>
     </div>
 </div>
 
-<?php if ($activeTab === 'mailbox'): ?>
+<?php if ($activeTab === 'compose'): ?>
+
+    <?php
+    $prefillTo      = trim($_GET['to'] ?? '');
+    $prefillSubject = trim($_GET['subject'] ?? '');
+    ?>
+    <div class="admin-card">
+        <div class="admin-card-title">
+            <span><i class="bi bi-send text-primary"></i> Send / Compose Email from hello@denonbay.com</span>
+        </div>
+        <form method="POST" action="messages.php?tab=compose">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="send_email">
+            <input type="hidden" name="return_url" value="messages.php?tab=compose">
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="composeTo" class="form-label fw-semibold">Recipient Email *</label>
+                    <input type="email" id="composeTo" name="to_email" class="form-control" required
+                           placeholder="guest@example.com" value="<?= e($prefillTo) ?>">
+                </div>
+                <div class="col-md-6">
+                    <label for="composeSubject" class="form-label fw-semibold">Subject *</label>
+                    <input type="text" id="composeSubject" name="subject" class="form-control" required
+                           placeholder="e.g. Your Stay at Denvonbay Hiriketiya" value="<?= e($prefillSubject) ?>">
+                </div>
+                <div class="col-12">
+                    <label for="composeBody" class="form-label fw-semibold">Message *</label>
+                    <textarea id="composeBody" name="message_body" class="form-control" rows="7" required
+                              placeholder="Write your message here..."></textarea>
+                </div>
+                <div class="col-12 d-flex justify-content-end gap-2">
+                    <a href="messages.php?tab=mailbox" class="admin-btn admin-btn-secondary">Cancel</a>
+                    <button type="submit" class="admin-btn admin-btn-primary">
+                        <i class="bi bi-send-fill"></i> Send Email
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+<?php elseif ($activeTab === 'mailbox'): ?>
 
     <?php if (!$imapConfigured): ?>
         <div class="admin-card">
@@ -176,6 +246,44 @@ require_once __DIR__ . '/admin-header.php';
                     <?= e($imapViewMsg['body']) ?>
                 </div>
             <?php endif; ?>
+        </div>
+
+        <!-- Direct Reply Form -->
+        <?php
+        $replySubject = stripos($imapViewMsg['subject'], 'Re:') === 0 ? $imapViewMsg['subject'] : 'Re: ' . $imapViewMsg['subject'];
+        ?>
+        <div class="admin-card mt-4">
+            <div class="admin-card-title">
+                <span><i class="bi bi-reply-fill text-primary"></i> Reply Directly from hello@denonbay.com</span>
+            </div>
+            <form method="POST" action="messages.php?tab=mailbox">
+                <?= csrf_field() ?>
+                <input type="hidden" name="action" value="send_email">
+                <input type="hidden" name="return_url" value="messages.php?tab=mailbox&uid=<?= (int)$imapViewMsg['uid'] ?>">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="replyToEmail" class="form-label fw-semibold">To *</label>
+                        <input type="email" id="replyToEmail" name="to_email" class="form-control" required
+                               value="<?= e($imapViewMsg['from_email'] ?? '') ?>" placeholder="guest@example.com">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="replySubject" class="form-label fw-semibold">Subject *</label>
+                        <input type="text" id="replySubject" name="subject" class="form-control" required
+                               value="<?= e($replySubject) ?>">
+                    </div>
+                    <div class="col-12">
+                        <label for="replyBody" class="form-label fw-semibold">Your Reply *</label>
+                        <textarea id="replyBody" name="message_body" class="form-control" rows="5" required
+                                  placeholder="Type your reply to the guest..."></textarea>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end">
+                        <button type="submit" class="admin-btn admin-btn-primary">
+                            <i class="bi bi-send-fill"></i> Send Reply
+                        </button>
+                    </div>
+                </div>
+            </form>
         </div>
     <?php else: ?>
         <div class="admin-card">
@@ -308,7 +416,7 @@ require_once __DIR__ . '/admin-header.php';
                                             <i class="bi bi-eye"></i> View
                                         </a>
 
-                                        <a href="mailto:<?= e($m['email']) ?>?subject=Re:%20<?= urlencode($m['subject'] ?: 'Your inquiry to Denvonbay') ?>" class="admin-btn admin-btn-primary admin-btn-sm" title="Reply via email">
+                                        <a href="messages.php?tab=compose&to=<?= urlencode($m['email']) ?>&subject=<?= urlencode('Re: ' . ($m['subject'] ?: 'Your inquiry to Denvonbay')) ?>" class="admin-btn admin-btn-primary admin-btn-sm" title="Reply via Admin Portal">
                                             <i class="bi bi-reply"></i>
                                         </a>
 

@@ -78,6 +78,10 @@ if ($pdo instanceof PDO) {
             <i class="bi bi-calendar2-check"></i>
             <span>Bookings</span>
         </a>
+        <a href="messages.php?tab=compose" class="admin-btn admin-btn-secondary">
+            <i class="bi bi-send"></i>
+            <span>Send Email</span>
+        </a>
         <a href="room-add.php" class="admin-btn admin-btn-secondary">
             <i class="bi bi-plus-lg"></i>
             <span>Add Room</span>
@@ -239,7 +243,10 @@ if ($pdo instanceof PDO) {
         <div class="admin-card">
             <div class="admin-card-title">
                 <span><i class="bi bi-chat-dots text-primary"></i> Recent Messages</span>
-                <a href="messages.php" class="admin-btn admin-btn-secondary admin-btn-sm">Inbox</a>
+                <div class="d-flex gap-1">
+                    <a href="messages.php?tab=compose" class="admin-btn admin-btn-primary admin-btn-sm" title="Send a new email"><i class="bi bi-send"></i> Send</a>
+                    <a href="messages.php?tab=mailbox" class="admin-btn admin-btn-secondary admin-btn-sm">Mailbox</a>
+                </div>
             </div>
 
             <?php if (empty($recentMessages)): ?>
@@ -263,9 +270,14 @@ if ($pdo instanceof PDO) {
                                 <span class="badge-status <?= $m['is_read'] ? 'badge-inactive' : 'badge-pending' ?>">
                                     <?= $m['is_read'] ? 'Read' : 'New' ?>
                                 </span>
-                                <a href="message-view.php?id=<?= (int)$m['id'] ?>" class="text-primary text-decoration-none small fw-semibold">
-                                    View Message <i class="bi bi-arrow-right"></i>
-                                </a>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <a href="messages.php?tab=compose&to=<?= urlencode($m['email']) ?>&subject=<?= urlencode('Re: ' . ($m['subject'] ?: 'Your inquiry to Denvonbay')) ?>" class="text-success text-decoration-none small fw-semibold">
+                                        <i class="bi bi-reply-fill"></i> Reply
+                                    </a>
+                                    <a href="message-view.php?id=<?= (int)$m['id'] ?>" class="text-primary text-decoration-none small fw-semibold">
+                                        View <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     <?php endforeach; ?>

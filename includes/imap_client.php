@@ -89,7 +89,7 @@ class DenvonbayImapClient {
     public function readMessage($uid) {
         $this->command("SELECT INBOX");
         $uid = (int)$uid;
-        $raw = $this->fetchLiteralCommand("UID FETCH {$uid} (FLAGS BODY[HEADER.FIELDS (FROM TO SUBJECT DATE CONTENT-TYPE CONTENT-TRANSFER-ENCODING)] BODY[TEXT])");
+        $raw = $this->fetchLiteralCommand("UID FETCH {$uid} (FLAGS BODY[HEADER.FIELDS (FROM REPLY-TO TO SUBJECT DATE CONTENT-TYPE CONTENT-TRANSFER-ENCODING)] BODY[TEXT])");
 
         // Mark as seen on mail server
         try {
@@ -191,10 +191,18 @@ class DenvonbayImapClient {
             $date = $ts ? date('M d, Y h:i A', $ts) : trim($m[1]);
         }
 
+        $fromEmail = '';
+        if (preg_match('/^Reply-To:\s*(.+)$/im', $unfolded, $rm) && preg_match('/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/i', $rm[1], $em)) {
+            $fromEmail = $em[0];
+        } elseif (preg_match('/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/i', $from, $em)) {
+            $fromEmail = $em[0];
+        }
+
         return [
-            'from'    => $from,
-            'subject' => $subject,
-            'date'    => $date,
+            'from'       => $from,
+            'from_email' => $fromEmail,
+            'subject'    => $subject,
+            'date'       => $date,
         ];
     }
 
