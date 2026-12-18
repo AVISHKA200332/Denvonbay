@@ -21,12 +21,14 @@ $navPendingBookings = 0;
 $navUnreadMessages  = 0;
 $navPendingReviews   = 0;
 
-try {
-    $navPendingBookings = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
-    $navUnreadMessages  = (int)$pdo->query("SELECT COUNT(*) FROM contact_messages WHERE is_read = 0")->fetchColumn();
-    $navPendingReviews  = (int)$pdo->query("SELECT COUNT(*) FROM reviews WHERE is_approved = 0")->fetchColumn();
-} catch (PDOException $e) {
-    // Graceful fallback
+if ($pdo instanceof PDO) {
+    try {
+        $navPendingBookings = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
+        $navUnreadMessages  = (int)$pdo->query("SELECT COUNT(*) FROM contact_messages WHERE is_read = 0")->fetchColumn();
+        $navPendingReviews  = (int)$pdo->query("SELECT COUNT(*) FROM reviews WHERE is_approved = 0")->fetchColumn();
+    } catch (\Throwable $e) {
+        // Graceful fallback
+    }
 }
 
 $adminTitle = $adminTitle ?? $page_title ?? 'Dashboard';
@@ -141,5 +143,14 @@ $adminUsername = $_SESSION['admin_username'] ?? 'Administrator';
                         <span><?= e($flash['message']) ?></span>
                     </div>
                     <button type="button" class="btn-close" onclick="this.parentElement.remove();" aria-label="Close"></button>
+                </div>
+            <?php endif; ?>
+
+            <?php if (!($pdo instanceof PDO)): ?>
+                <div class="admin-alert admin-alert-warning" role="alert">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-database-exclamation fs-5"></i>
+                        <span><strong>Database Not Connected:</strong> Please configure <code>config/db_config.php</code> with your live MySQL credentials to manage live bookings, rooms, packages, and messages.</span>
+                    </div>
                 </div>
             <?php endif; ?>
