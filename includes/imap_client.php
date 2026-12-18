@@ -89,7 +89,7 @@ class DenvonbayImapClient {
     public function readMessage($uid) {
         $this->command("SELECT INBOX");
         $uid = (int)$uid;
-        $raw = $this->fetchLiteralCommand("UID FETCH {$uid} (FLAGS BODY[HEADER.FIELDS (FROM TO SUBJECT DATE)] BODY[TEXT])");
+        $raw = $this->fetchLiteralCommand("UID FETCH {$uid} (FLAGS BODY[HEADER.FIELDS (FROM TO SUBJECT DATE CONTENT-TYPE CONTENT-TRANSFER-ENCODING)] BODY[TEXT])");
 
         // Mark as seen on mail server
         try {
@@ -117,7 +117,9 @@ class DenvonbayImapClient {
 
         $parsed = $this->parseHeaderBlock($headers);
         $parsed['uid'] = $uid;
-        $parsed['body'] = $this->cleanEmailBody($body);
+        $extracted = $this->extractEmailContent($body, $headers);
+        $parsed['body'] = $extracted['body'];
+        $parsed['is_html'] = $extracted['is_html'];
         return $parsed;
     }
 
@@ -206,20 +208,86 @@ class DenvonbayImapClient {
         return $text;
     }
 
-    private function cleanEmailBody($rawBody) {
-        // Handle multipart MIME if present: extract HTML or plain text part
-        if (preg_match('/Content-Type:\s*text\/html.*?\r?\n\r?\n(.*?)(?:\r?\n--|\z)/is', $rawBody, $m)) {
-            $html = quoted_printable_decode($m[1]);
-            return strip_tags(str_replace(['<br>', '<br/>', '<br />', '</p>', '</div>', '</tr>'], "\n", $html));
+    private function decodeTransferEncoding($content, $encoding) {
+        if (stripos($encoding, 'base64') !== false) {
+            $decoded = base64_decode(preg_replace('/\s+/', '', $content), true);
+            if ($decoded !== false) {
+                return $decoded;
+            }
         }
-        if (preg_match('/Content-Type:\s*text\/plain.*?\r?\n\r?\n(.*?)(?:\r?\n--|\z)/is', $rawBody, $m)) {
-            return trim(quoted_printable_decode($m[1]));
+        if (stripos($encoding, 'quoted-printable') !== false) {
+            return quoted_printable_decode($content);
         }
-        $decoded = quoted_printable_decode($rawBody);
-        if (stripos($decoded, '<html') !== false || stripos($decoded, '<div') !== false || stripos($decoded, '<p') !== false) {
-            return trim(strip_tags(str_replace(['<br>', '<br/>', '<br />', '</p>', '</div>', '</tr>'], "\n", $decoded)));
+        return $content;
+    }
+
+    private function extractEmailContent($rawBody, $topHeaders = '') {
+        $unfolded = preg_replace("/\r?\n[ \t]+/", ' ', $topHeaders);
+        $topTransferEnc = '';
+        $topContentType = '';
+
+        if (preg_match('/^Content-Transfer-Encoding:\s*(.+)$/im', $unfolded, $m)) {
+            $topTransferEnc = trim($m[1]);
         }
-        return trim($decoded);
+        if (preg_match('/^Content-Type:\s*(.+)$/im', $unfolded, $m)) {
+            $topContentType = trim($m[1]);
+        }
+
+        // Check for multipart MIME boundary
+        if (preg_match('/boundary="?([^";\r\n]+)"?/i', $topContentType, $bm)) {
+            $boundary = $bm[1];
+            $parts = explode('--' . $boundary, $rawBody);
+            $htmlPart = '';
+            $textPart = '';
+
+            foreach ($parts as $part) {
+                if (trim($part) === '' || trim($part) === '--') continue;
+                $split = preg_split("/\r?\n\r?\n/", ltrim($part), 2);
+                if (count($split) < 2) continue;
+                list($pHeaders, $pBody) = $split;
+                $pBody = rtrim($pBody, "\r\n");
+
+                $pEnc = '';
+                if (preg_match('/^Content-Transfer-Encoding:\s*(.+)$/im', $pHeaders, $em)) {
+                    $pEnc = trim($em[1]);
+                }
+
+                if (preg_match('/Content-Type:\s*text\/html/i', $pHeaders)) {
+                    $htmlPart = $this->decodeTransferEncoding($pBody, $pEnc);
+                } elseif (preg_match('/Content-Type:\s*text\/plain/i', $pHeaders)) {
+                    $textPart = $this->decodeTransferEncoding($pBody, $pEnc);
+                }
+            }
+
+            if ($htmlPart !== '') {
+                return ['is_html' => true, 'body' => trim($htmlPart)];
+            }
+            if ($textPart !== '') {
+                return ['is_html' => false, 'body' => trim($textPart)];
+            }
+        }
+
+        // Single-part message
+        $decoded = $this->decodeTransferEncoding($rawBody, $topTransferEnc);
+
+        // Fallback: if no Content-Transfer-Encoding header was matched, detect pure base64 payload
+        $trimmed = trim($decoded);
+        if ($topTransferEnc === '' && strlen($trimmed) > 40 && preg_match('/^[A-Za-z0-9+\/\r\n=]+$/', $trimmed)) {
+            $maybeDecoded = base64_decode(preg_replace('/\s+/', '', $trimmed), true);
+            if ($maybeDecoded !== false && preg_match('/^[\x09\x0A\x0D\x20-\x7E\x80-\xFF]+$/', substr($maybeDecoded, 0, 200))) {
+                $decoded = $maybeDecoded;
+            }
+        }
+
+        $isHtml = stripos($topContentType, 'text/html') !== false
+            || stripos($decoded, '<!DOCTYPE html') !== false
+            || stripos($decoded, '<html') !== false
+            || stripos($decoded, '<div') !== false;
+
+        return [
+            'is_html' => $isHtml,
+            'body'    => trim($decoded),
+        ];
     }
 }
 
