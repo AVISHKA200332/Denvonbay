@@ -21,3 +21,7 @@ define('SMTP_FROM_NAME', 'Denvonbay');
 // Incoming Mail (IMAP) - Used to display & delete emails inside Admin Portal
 define('IMAP_HOST', 'mail.denonbay.com');    // Incoming mail server from cPanel
 define('IMAP_PORT', 993);                    // 993 (SSL)
+
+// Incoming Mail (IMAP) - Used to display & delete emails inside Admin Portal
+define('IMAP_HOST', 'mail.denonbay.com');    // Incoming mail server from cPanel
+define('IMAP_PORT', 993);                    // 993 (SSL)
