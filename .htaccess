@@ -2,6 +2,11 @@
 # Denvonbay - Apache Configuration (Hostware / cPanel)
 # =====================================================
 
+# Override parent public_html/.htaccess rewrite rules (prevents infinite rewrite loop)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
 # Custom 404 Error Page (leading slash required by Apache)
 ErrorDocument 404 /404.php
 
