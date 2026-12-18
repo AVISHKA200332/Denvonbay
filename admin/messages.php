@@ -169,9 +169,13 @@ require_once __DIR__ . '/admin-header.php';
                     &bull; <strong>Date:</strong> <?= e($imapViewMsg['date']) ?>
                 <?php endif; ?>
             </div>
-            <div class="p-3 bg-light rounded-3" style="white-space: pre-wrap; line-height: 1.7; font-size: 0.95rem;">
-                <?= e($imapViewMsg['body']) ?>
-            </div>
+            <?php if (!empty($imapViewMsg['is_html'])): ?>
+                <iframe sandbox="" srcdoc="<?= e($imapViewMsg['body']) ?>" style="width: 100%; min-height: 540px; border: 1px solid var(--admin-border); border-radius: 12px; background: #ffffff;" title="Email Content"></iframe>
+            <?php else: ?>
+                <div class="p-3 bg-light rounded-3" style="white-space: pre-wrap; line-height: 1.7; font-size: 0.95rem;">
+                    <?= e($imapViewMsg['body']) ?>
+                </div>
+            <?php endif; ?>
         </div>
     <?php else: ?>
         <div class="admin-card">
