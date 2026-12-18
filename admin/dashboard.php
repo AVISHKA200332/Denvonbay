@@ -13,33 +13,50 @@ require_admin_login();
 $adminTitle = 'Dashboard';
 require_once __DIR__ . '/admin-header.php';
 
-// Fetch real MySQL aggregate counts
-$totalRooms        = (int)$pdo->query("SELECT COUNT(*) FROM rooms WHERE is_available = 1")->fetchColumn();
-$pendingBookings   = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
-$confirmedBookings = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'confirmed'")->fetchColumn();
-$unreadMessages    = (int)$pdo->query("SELECT COUNT(*) FROM contact_messages WHERE is_read = 0")->fetchColumn();
-$approvedReviews   = (int)$pdo->query("SELECT COUNT(*) FROM reviews WHERE is_approved = 1")->fetchColumn();
-$totalPackages     = (int)$pdo->query("SELECT COUNT(*) FROM packages WHERE is_active = 1")->fetchColumn();
-$totalRevenue      = (float)$pdo->query("SELECT COALESCE(SUM(total_price), 0) FROM bookings WHERE status IN ('confirmed', 'completed')")->fetchColumn();
-$averageRating     = (float)$pdo->query("SELECT COALESCE(AVG(rating), 5.0) FROM reviews WHERE is_approved = 1")->fetchColumn();
+// Safe defaults if database is not connected yet
+$totalRooms        = 0;
+$pendingBookings   = 0;
+$confirmedBookings = 0;
+$unreadMessages    = 0;
+$approvedReviews   = 0;
+$totalPackages     = 0;
+$totalRevenue      = 0.0;
+$averageRating     = 5.0;
+$recentBookings    = [];
+$recentMessages    = [];
 
-// Fetch 5 most recent bookings with room details
-$recentBookingsStmt = $pdo->query("
-    SELECT b.*, r.name AS room_name
-    FROM bookings b
-    LEFT JOIN rooms r ON b.room_id = r.id
-    ORDER BY b.created_at DESC
-    LIMIT 5
-");
-$recentBookings = $recentBookingsStmt->fetchAll();
+if ($pdo instanceof PDO) {
+    try {
+        $totalRooms        = (int)$pdo->query("SELECT COUNT(*) FROM rooms WHERE is_available = 1")->fetchColumn();
+        $pendingBookings   = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
+        $confirmedBookings = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'confirmed'")->fetchColumn();
+        $unreadMessages    = (int)$pdo->query("SELECT COUNT(*) FROM contact_messages WHERE is_read = 0")->fetchColumn();
+        $approvedReviews   = (int)$pdo->query("SELECT COUNT(*) FROM reviews WHERE is_approved = 1")->fetchColumn();
+        $totalPackages     = (int)$pdo->query("SELECT COUNT(*) FROM packages WHERE is_active = 1")->fetchColumn();
+        $totalRevenue      = (float)$pdo->query("SELECT COALESCE(SUM(total_price), 0) FROM bookings WHERE status IN ('confirmed', 'completed')")->fetchColumn();
+        $averageRating     = (float)$pdo->query("SELECT COALESCE(AVG(rating), 5.0) FROM reviews WHERE is_approved = 1")->fetchColumn();
 
-// Fetch 5 most recent messages
-$recentMessagesStmt = $pdo->query("
-    SELECT * FROM contact_messages
-    ORDER BY created_at DESC
-    LIMIT 5
-");
-$recentMessages = $recentMessagesStmt->fetchAll();
+        // Fetch 5 most recent bookings with room details
+        $recentBookingsStmt = $pdo->query("
+            SELECT b.*, r.name AS room_name
+            FROM bookings b
+            LEFT JOIN rooms r ON b.room_id = r.id
+            ORDER BY b.created_at DESC
+            LIMIT 5
+        ");
+        $recentBookings = $recentBookingsStmt->fetchAll();
+
+        // Fetch 5 most recent messages
+        $recentMessagesStmt = $pdo->query("
+            SELECT * FROM contact_messages
+            ORDER BY created_at DESC
+            LIMIT 5
+        ");
+        $recentMessages = $recentMessagesStmt->fetchAll();
+    } catch (\Throwable $e) {
+        // Graceful fallback
+    }
+}
 ?>
 
 <div class="admin-page-header flex-wrap gap-3">
