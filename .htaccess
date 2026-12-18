@@ -1,16 +1,19 @@
 # =====================================================
-# Denvonbay - Apache Configuration
+# Denvonbay - Apache Configuration (Hostware / cPanel)
 # =====================================================
 
-# Prevent directory indexing
-Options -Indexes
+# Custom 404 Error Page (leading slash required by Apache)
+ErrorDocument 404 /404.php
 
-# Custom 404 Error Page
-ErrorDocument 404 404.php
-
-# Block access to SQL dumps and git files
-<FilesMatch "(\.sql|\.git|\.env)$">
-    Require all denied
+# Block access to SQL dumps, git files, and environment configs
+<FilesMatch "\.(sql|git|env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
 # Enable UTF-8 encoding
