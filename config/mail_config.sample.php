@@ -17,3 +17,11 @@ define('SMTP_SECURE', 'ssl');                // 'ssl' for 465, 'tls' for 587
 define('SMTP_USER', 'hello@denonbay.com');   // Your email address
 define('SMTP_PASS', 'YourEmailPassword');    // Your email account password
 define('SMTP_FROM_NAME', 'Denvonbay');
+
+// Incoming Mail (IMAP) - Used to display & delete emails inside Admin Portal
+define('IMAP_HOST', 'mail.denonbay.com');    // Incoming mail server from cPanel
+define('IMAP_PORT', 993);                    // 993 (SSL)
+
+// Incoming Mail (IMAP) - Used to display & delete emails inside Admin Portal
+define('IMAP_HOST', 'mail.denonbay.com');    // Incoming mail server from cPanel
+define('IMAP_PORT', 993);                    // 993 (SSL)
