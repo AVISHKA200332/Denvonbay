@@ -1,14 +1,9 @@
 <?php
 /**
  * Denvonbay - Admin Router / Entrypoint
+ * Always directs to login screen to require credential authentication.
  */
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
-
-if (is_admin_logged_in()) {
-    header('Location: dashboard.php');
-} else {
-    header('Location: login.php');
-}
+logout_admin();
+header('Location: login.php');
 exit;
