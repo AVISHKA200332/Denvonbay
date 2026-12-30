@@ -519,7 +519,7 @@ $pageDescription = seo_description($currentDest['summary'] ?? '', 'Explore Sri L
 
     <div class="dest-lightbox-content">
         <div class="dest-lightbox-img-wrap">
-            <img src="" alt="" id="lightboxImg" class="dest-lightbox-img">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" id="lightboxImg" class="dest-lightbox-img">
         </div>
         <div class="dest-lightbox-caption-wrap">
             <h4 id="lightboxTitle" class="dest-lightbox-title"></h4>

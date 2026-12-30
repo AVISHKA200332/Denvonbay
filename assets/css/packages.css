@@ -275,6 +275,7 @@
 }
 
 /* Callout Heading */
+.package-custom-callout h2,
 .package-custom-callout h3 {
   color: #FFFFFF;
 }

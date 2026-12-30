@@ -123,7 +123,7 @@ $galleryItems = [
         <div class="modal-content">
             <div class="modal-body p-0 position-relative">
                 <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
-                <img id="galleryLightboxImg" src="" alt="" class="gallery-lightbox-img">
+                <img id="galleryLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="gallery-lightbox-img">
             </div>
             <div class="gallery-lightbox-bar">
                 <div>

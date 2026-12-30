@@ -1,0 +1,140 @@
+﻿== index.php (expect 200)
+  canonical https://denonbay.com/
+  JSON-LD: LodgingBusiness, WebSite
+  title(57): Denonbay Hiriketiya | Relaxed Beach & Surf Stay Sri Lanka
+  desc(158)
+== rooms.php (expect 200)
+  canonical https://denonbay.com/rooms.php
+  JSON-LD: LodgingBusiness, BreadcrumbList
+  title(47): Double Rooms in Hiriketiya | Denonbay Dickwella
+  desc(156)
+== packages.php (expect 200)
+  canonical https://denonbay.com/packages.php
+  JSON-LD: BreadcrumbList
+  title(45): Surf & Stay Packages in Hiriketiya | Denonbay
+  desc(152)
+== amenities.php (expect 200)
+  canonical https://denonbay.com/amenities.php
+  JSON-LD: BreadcrumbList
+  title(49): Amenities & Surf Facilities | Denonbay Hiriketiya
+  desc(155)
+== gallery.php (expect 200)
+  canonical https://denonbay.com/gallery.php
+  JSON-LD: LodgingBusiness, BreadcrumbList
+  title(46): Photo Gallery | Denonbay Hiriketiya, Dickwella
+  desc(147)
+== explore.php (expect 200)
+  canonical https://denonbay.com/explore.php
+  JSON-LD: BreadcrumbList
+  title(47): Explore Hiriketiya & South Sri Lanka | Denonbay
+  desc(152)
+== about.php (expect 200)
+  canonical https://denonbay.com/about.php
+  JSON-LD: LodgingBusiness, BreadcrumbList
+  title(43): About Denonbay | Coastal Stay in Hiriketiya
+  desc(148)
+== faq.php (expect 200)
+  canonical https://denonbay.com/faq.php
+  JSON-LD: BreadcrumbList
+  title(40): Hiriketiya Stay FAQ | Denonbay Dickwella
+  desc(154)
+== contact.php (expect 200)
+  canonical https://denonbay.com/contact.php
+  JSON-LD: LodgingBusiness, BreadcrumbList
+  title(40): Contact Denonbay | Hiriketiya, Dickwella
+  desc(146)
+== booking.php (expect 200)
+  canonical https://denonbay.com/booking.php
+  JSON-LD: LodgingBusiness, BreadcrumbList
+  title(47): Book Your Stay | Denonbay Hiriketiya, Sri Lanka
+  desc(156)
+== room-details.php?id=1 (expect 200)
+  canonical https://denonbay.com/room-details.php?id=1
+  JSON-LD: LodgingBusiness, HotelRoom, BreadcrumbList
+  title(43): The Ocean Breeze Room | Denonbay Hiriketiya
+  desc(135)
+== room-details.php?id=2 (expect 200)
+  canonical https://denonbay.com/room-details.php?id=2
+  JSON-LD: LodgingBusiness, HotelRoom, BreadcrumbList
+  title(44): The Coastal Haven Room | Denonbay Hiriketiya
+  desc(143)
+== room-details.php?id=3 (expect 200)
+  canonical https://denonbay.com/room-details.php?id=3
+  JSON-LD: LodgingBusiness, HotelRoom, BreadcrumbList
+  title(45): The Sunset Retreat Room | Denonbay Hiriketiya
+  desc(140)
+== room-details.php?id=4 (expect 200)
+  canonical https://denonbay.com/room-details.php?id=4
+  JSON-LD: LodgingBusiness, HotelRoom, BreadcrumbList
+  title(46): The Tropical Escape Room | Denonbay Hiriketiya
+  desc(133)
+== room-details.php?id=5 (expect 200)
+  canonical https://denonbay.com/room-details.php?id=5
+  JSON-LD: LodgingBusiness, HotelRoom, BreadcrumbList
+  title(46): The Serenity Double Room | Denonbay Hiriketiya
+  desc(132)
+== destination-details.php?slug=blue-beach (expect 200)
+  canonical https://denonbay.com/destination-details.php?slug=blue-beach
+  JSON-LD: TouristAttraction, BreadcrumbList
+  title(47): Blue Beach Island | Hiriketiya Guide | Denonbay
+  desc(123)
+== destination-details.php?slug=turtle-view (expect 200)
+  canonical https://denonbay.com/destination-details.php?slug=turtle-view
+  JSON-LD: TouristAttraction, BreadcrumbList
+  title(47): Turtle View Point | Hiriketiya Guide | Denonbay
+  desc(113)
+== destination-details.php?slug=wewurukannala (expect 200)
+  canonical https://denonbay.com/destination-details.php?slug=wewurukannala
+  JSON-LD: TouristAttraction, BreadcrumbList
+  title(50): Wewurukannala Temple | Hiriketiya Guide | Denonbay
+  desc(127)
+== destination-details.php?slug=hummanaya (expect 200)
+  canonical https://denonbay.com/destination-details.php?slug=hummanaya
+  JSON-LD: TouristAttraction, BreadcrumbList
+  title(49): Hummanaya Blow Hole | Hiriketiya Guide | Denonbay
+  desc(134)
+== destination-details.php?slug=dickwella-beach (expect 200)
+  canonical https://denonbay.com/destination-details.php?slug=dickwella-beach
+  JSON-LD: TouristAttraction, BreadcrumbList
+  title(45): Dickwella Beach | Hiriketiya Guide | Denonbay
+  desc(139)
+== destination-details.php?slug=rekawa (expect 200)
+  canonical https://denonbay.com/destination-details.php?slug=rekawa
+  JSON-LD: TouristAttraction, BreadcrumbList
+  title(49): Rekawa Turtle Beach | Hiriketiya Guide | Denonbay
+  desc(132)
+== destination-details.php?slug=ella (expect 200)
+  canonical https://denonbay.com/destination-details.php?slug=ella
+  JSON-LD: TouristAttraction, BreadcrumbList
+  title(49): Ella — Hill Country | Hiriketiya Guide | Denonbay
+  desc(138)
+== destination-details.php?slug=yala (expect 200)
+  canonical https://denonbay.com/destination-details.php?slug=yala
+  JSON-LD: TouristAttraction, BreadcrumbList
+  title(48): Yala National Park | Hiriketiya Guide | Denonbay
+  desc(133)
+== room-details.php?id=99999 (expect 404)
+  title(36): Page Not Found | Denonbay Hiriketiya
+  desc(76)
+== room-details.php?id=abc (expect 301)
+  301 returned (Location header not observable in CLI; see live.ps1)
+== room-details.php (expect 301)
+  301 returned (Location header not observable in CLI; see live.ps1)
+== room-details.php?slug=does-not-exist (expect 404)
+  title(36): Page Not Found | Denonbay Hiriketiya
+  desc(76)
+== destination-details.php?slug=does-not-exist (expect 404)
+  title(36): Page Not Found | Denonbay Hiriketiya
+  desc(76)
+== destination-details.php (expect 301)
+  301 returned (Location header not observable in CLI; see live.ps1)
+== 404.php (expect 404)
+  title(36): Page Not Found | Denonbay Hiriketiya
+  desc(76)
+
+== Cross-page uniqueness
+
+== sitemap.php
+  23 urls
+
+Summary: 0 FAIL, 0 WARN, 23 JSON-LD blocks parsed

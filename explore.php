@@ -303,7 +303,7 @@ $pageDescription = 'Discover Blue Beach Island, Dickwella Beach, Turtle View Poi
 <div class="dest-modal-overlay" id="destModalOverlay" role="dialog" aria-modal="true" aria-labelledby="destModalTitle" aria-hidden="true">
     <div class="dest-modal" id="destModal">
         <div class="dest-modal-hero" id="destModalHero">
-            <img src="" alt="" id="destModalHeroImg" loading="lazy">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" id="destModalHeroImg" loading="lazy">
             <div class="dest-modal-hero-overlay"></div>
             <button class="dest-modal-close" id="destModalClose" aria-label="Close destination detail">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>

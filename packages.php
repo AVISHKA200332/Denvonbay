@@ -129,7 +129,7 @@ if (empty($packages)) {
                                 <div class="package-icon-wrap">
                                     <i class="bi <?= e($pkg['icon'] ?? 'bi-sun') ?>"></i>
                                 </div>
-                                <h3 class="package-name"><?= e($pkg['title']) ?></h3>
+                                <h2 class="package-name"><?= e($pkg['title']) ?></h2>
                                 <div class="package-duration-pill">
                                     <i class="bi bi-clock me-1"></i><?= e($pkg['duration']) ?>
                                 </div>
@@ -159,7 +159,7 @@ if (empty($packages)) {
 
             <!-- Custom Stay Banner -->
             <div class="package-custom-callout" data-reveal="up">
-                <h3 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 12px;">Looking for Long Term or Group Stay?</h3>
+                <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 12px;">Looking for Long Term or Group Stay?</h2>
                 <p style="opacity: 0.85; max-width: 580px; margin: 0 auto 28px;">
                     We offer custom discounts for digital nomads and surf crews staying longer than 1 week. Talk directly with us.
                 </p>
