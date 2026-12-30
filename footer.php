@@ -117,7 +117,7 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
     <div class="footer-bottom">
         <div class="container">
             <div class="footer-bottom-inner">
-                <p class="footer-copyright">&copy; All in this document are fully owned by Orbis Global - 2026</p>
+                <p class="footer-copyright">&copy; All content on this website is fully owned by Orbis Global - 2026</p>
             </div>
         </div>
     </div>
