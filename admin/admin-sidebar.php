@@ -12,7 +12,7 @@ $activePage = basename($_SERVER['PHP_SELF'], '.php');
 <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
     <!-- Brand Logo -->
     <a href="dashboard.php" class="admin-sidebar-brand">
-        <img src="../assets/images/logo/appicon.png" alt="Denonbay Logo" width="34" height="34">
+        <img src="../assets/images/logo/appicon.webp" alt="Denonbay Logo" width="34" height="34">
         <span class="admin-sidebar-brand-text">Denon<span>bay</span></span>
         <span class="admin-sidebar-tag">Admin</span>
     </a>

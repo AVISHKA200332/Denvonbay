@@ -216,7 +216,7 @@ require_once __DIR__ . '/admin-header.php';
                             $thumb = '../' . ltrim($thumb, '/');
                         }
                         ?>
-                        <img src="<?= e($thumb) ?>" alt="<?= e($room['name']) ?>" class="admin-thumb" style="width: 72px; height: 72px; border-radius: 10px;" onerror="this.src='../assets/images/logo/appicon.png'">
+                        <img src="<?= e($thumb) ?>" alt="<?= e($room['name']) ?>" class="admin-thumb" style="width: 72px; height: 72px; border-radius: 10px;" onerror="this.src='../assets/images/logo/appicon.webp'">
                         <div class="flex-1">
                             <input type="file" name="room_image" class="admin-input" accept="image/jpeg,image/png,image/webp">
                             <div class="admin-help-text">Select a new image (JPG, PNG, WEBP) to replace the current photo.</div>

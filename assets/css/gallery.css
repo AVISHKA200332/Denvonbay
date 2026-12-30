@@ -1,0 +1,129 @@
+/**
+ * Denonbay - Gallery Page Styles
+ * -------------------------------
+ * Premium coastal gallery grid & lightbox modal matching Denonbay's visual identity.
+ */
+
+.gallery-page-section {
+  padding: var(--section-py) 0;
+  background: var(--warm-white);
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border-grey);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gallery-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--sand-bg, #f1f5f9);
+}
+
+.gallery-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s ease;
+}
+
+.gallery-card:hover .gallery-card-img {
+  transform: scale(1.06);
+}
+
+.gallery-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 42, 91, 0) 45%, rgba(11, 42, 91, 0.72) 100%);
+  opacity: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 18px 20px;
+  color: #ffffff;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover .gallery-card-overlay,
+.gallery-card:focus-visible .gallery-card-overlay {
+  opacity: 1;
+}
+
+.gallery-card-caption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.gallery-zoom-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Lightbox Modal */
+.gallery-lightbox-modal .modal-content {
+  background: rgba(7, 25, 54, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.gallery-lightbox-img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  background: #041021;
+}
+
+.gallery-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gallery-lightbox-nav {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.gallery-lightbox-nav .btn {
+  border-radius: 50px;
+  padding: 6px 14px;
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .gallery-page-section {
+  background: var(--dark-bg, #071324);
+}
+
+[data-theme="dark"] .gallery-card {
+  background: var(--dark-card, #0f203a);
+  border-color: rgba(255, 255, 255, 0.08);
+}

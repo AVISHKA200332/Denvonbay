@@ -26,7 +26,7 @@ if (empty($rooms)) {
             'price_per_night' => 65.00,
             'capacity' => 2,
             'bed_type' => 'Double Bed',
-            'image_url' => 'assets/images/rooms/couples-retreat.png',
+            'image_url' => 'assets/images/rooms/room1.webp',
             'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.',
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ],
@@ -38,7 +38,7 @@ if (empty($rooms)) {
             'price_per_night' => 65.00,
             'capacity' => 2,
             'bed_type' => 'Double Bed',
-            'image_url' => 'assets/images/rooms/cozy-room.jpg',
+            'image_url' => 'assets/images/rooms/room2.webp',
             'description' => 'A calm, thoughtfully appointed Double Room steps from the shoreline—ideal for couples or solo travelers seeking coastal comfort and simplicity.',
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping'
         ],
@@ -50,7 +50,7 @@ if (empty($rooms)) {
             'price_per_night' => 65.00,
             'capacity' => 2,
             'bed_type' => 'Double Bed',
-            'image_url' => 'assets/images/rooms/friends-stay.png',
+            'image_url' => 'assets/images/rooms/room1.webp',
             'description' => 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surf—offering quiet privacy and effortless south-coast charm.',
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ],
@@ -62,7 +62,7 @@ if (empty($rooms)) {
             'price_per_night' => 65.00,
             'capacity' => 2,
             'bed_type' => 'Double Bed',
-            'image_url' => 'assets/images/rooms/family-room.png',
+            'image_url' => 'assets/images/rooms/room2.webp',
             'description' => "Surrounded by Dickwella's lush coastal greenery, this serene Double Room pairs natural light with clean, comfortable boutique living.",
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping'
         ],
@@ -74,7 +74,7 @@ if (empty($rooms)) {
             'price_per_night' => 65.00,
             'capacity' => 2,
             'bed_type' => 'Double Bed',
-            'image_url' => 'assets/images/rooms/garden-suite.png',
+            'image_url' => 'assets/images/rooms/room1.webp',
             'description' => 'A peaceful Double Room tailored for slow tropical mornings and restorative sleep—your quiet coastal sanctuary near Hiriketiya Beach.',
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ]
@@ -82,11 +82,11 @@ if (empty($rooms)) {
 }
 
 $roomImageMap = [
-    'ocean-breeze'    => 'assets/images/rooms/couples-retreat.png',
-    'coastal-haven'   => 'assets/images/rooms/cozy-room.jpg',
-    'sunset-retreat'  => 'assets/images/rooms/friends-stay.png',
-    'tropical-escape' => 'assets/images/rooms/family-room.png',
-    'serenity-double' => 'assets/images/rooms/garden-suite.png'
+    'ocean-breeze'    => 'assets/images/rooms/room1.webp',
+    'coastal-haven'   => 'assets/images/rooms/room2.webp',
+    'sunset-retreat'  => 'assets/images/rooms/room1.webp',
+    'tropical-escape' => 'assets/images/rooms/room2.webp',
+    'serenity-double' => 'assets/images/rooms/room1.webp'
 ];
 foreach ($rooms as &$r) {
     if (isset($r['slug'], $roomImageMap[$r['slug']]) && (empty($r['image_url']) || strpos($r['image_url'], 'assets/images/explore') !== false)) {
@@ -108,15 +108,15 @@ unset($r);
         'keywords'    => 'Double Rooms in Hiriketiya, Boutique Accommodation in Dickwella, Coastal Stay in Sri Lanka, Denonbay rooms, Hiriketiya surf accommodation',
         'canonical'   => 'rooms.php',
         'robots'      => 'index',
-        'image'       => 'assets/images/rooms/couples-retreat.png',
+        'image'       => 'assets/images/rooms/room1.webp',
         'image_alt'   => 'Boutique Double Rooms at Denonbay near Hiriketiya Beach, Dickwella, Sri Lanka',
         'schema'      => [seo_graph([seo_lodging_node($pdo), seo_breadcrumb_node([['Home', ''], ['Rooms', 'rooms.php']])])],
     ]);
     ?>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
-    <link rel="apple-touch-icon" href="assets/images/logo/appicon.png">
+    <link rel="icon" type="image/webp" href="assets/images/logo/favicon.webp">
+    <link rel="apple-touch-icon" href="assets/images/logo/appicon.webp">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

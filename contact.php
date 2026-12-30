@@ -41,8 +41,8 @@ $c_wa_digits = preg_replace('/[^0-9]/', '', $c_wa);
     ?>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
-    <link rel="apple-touch-icon" href="assets/images/logo/appicon.png">
+    <link rel="icon" type="image/webp" href="assets/images/logo/favicon.webp">
+    <link rel="apple-touch-icon" href="assets/images/logo/appicon.webp">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

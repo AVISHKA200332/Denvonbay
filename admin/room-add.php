@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($imageUrl)) {
-        $imageUrl = 'assets/images/rooms/cozy-room.jpg'; // default
+        $imageUrl = 'assets/images/rooms/cozy-room.webp'; // default
     }
 
     // Check slug uniqueness

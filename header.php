@@ -89,7 +89,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 
         <!-- Site Logo -->
         <a href="index.php" class="site-logo" aria-label="Denonbay Home">
-            <img src="assets/images/logo/PrimaryLogo.png"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/PrimaryLogo.png') : '' ?> alt="Denonbay Hiriketiya Logo" class="site-logo-img">
+            <img src="assets/images/logo/PrimaryLogo.webp"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/PrimaryLogo.webp') : '' ?> alt="Denonbay Hiriketiya Logo" class="site-logo-img">
         </a>
 
         <!-- Desktop Navigation -->
@@ -112,6 +112,9 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= ($currentPage === 'amenities') ? 'active' : '' ?>" href="amenities.php">Amenities</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($currentPage === 'gallery') ? 'active' : '' ?>" href="gallery.php">Gallery</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= ($currentPage === 'faq') ? 'active' : '' ?>" href="faq.php">FAQ</a>
@@ -156,7 +159,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-nav-header">
         <a href="index.php" class="mobile-nav-logo" aria-label="Denonbay Home">
-            <img src="assets/images/logo/PrimaryLogo.png"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/PrimaryLogo.png') : '' ?> alt="Denonbay Hiriketiya Logo" class="mobile-logo-img" loading="lazy">
+            <img src="assets/images/logo/PrimaryLogo.webp"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/PrimaryLogo.webp') : '' ?> alt="Denonbay Hiriketiya Logo" class="mobile-logo-img" loading="lazy">
         </a>
         <button class="mobile-close-btn" id="mobileCloseBtn" type="button" aria-label="Close navigation">
             <i class="bi bi-x-lg"></i>
@@ -198,6 +201,12 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
             <li>
                 <a class="mobile-nav-link <?= ($currentPage === 'amenities') ? 'active' : '' ?>" href="amenities.php">
                     <span>Amenities</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+            <li>
+                <a class="mobile-nav-link <?= ($currentPage === 'gallery') ? 'active' : '' ?>" href="gallery.php">
+                    <span>Gallery</span>
                     <i class="bi bi-chevron-right"></i>
                 </a>
             </li>

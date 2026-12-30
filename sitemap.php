@@ -47,6 +47,7 @@ $staticPages = [
     ['rooms.php',     'rooms.php',     'weekly',  '0.9'],
     ['packages.php',  'packages.php',  'weekly',  '0.9'],
     ['amenities.php', 'amenities.php', 'monthly', '0.8'],
+    ['gallery.php',   'gallery.php',   'weekly',  '0.8'],
     ['explore.php',   'explore.php',   'weekly',  '0.8'],
     ['about.php',     'about.php',     'monthly', '0.7'],
     ['faq.php',       'faq.php',       'monthly', '0.7'],

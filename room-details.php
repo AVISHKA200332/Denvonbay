@@ -44,18 +44,18 @@ if (!$room) {
         'price_per_night' => 65.00,
         'capacity' => 2,
         'bed_type' => 'Double Bed',
-        'image_url' => 'assets/images/rooms/couples-retreat.png',
+        'image_url' => 'assets/images/rooms/room1.webp',
         'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.',
         'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
     ];
 }
 
 $roomImageMap = [
-    'ocean-breeze'    => 'assets/images/rooms/couples-retreat.png',
-    'coastal-haven'   => 'assets/images/rooms/cozy-room.jpg',
-    'sunset-retreat'  => 'assets/images/rooms/friends-stay.png',
-    'tropical-escape' => 'assets/images/rooms/family-room.png',
-    'serenity-double' => 'assets/images/rooms/garden-suite.png'
+    'ocean-breeze'    => 'assets/images/rooms/room1.webp',
+    'coastal-haven'   => 'assets/images/rooms/room2.webp',
+    'sunset-retreat'  => 'assets/images/rooms/room1.webp',
+    'tropical-escape' => 'assets/images/rooms/room2.webp',
+    'serenity-double' => 'assets/images/rooms/room1.webp'
 ];
 if ($room && isset($room['slug'], $roomImageMap[$room['slug']]) && (empty($room['image_url']) || strpos($room['image_url'], 'assets/images/explore') !== false)) {
     $room['image_url'] = $roomImageMap[$room['slug']];
@@ -87,8 +87,8 @@ $pageDescription = seo_description($room['description'] ?? '', 'Stay near Hirike
     ?>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
-    <link rel="apple-touch-icon" href="assets/images/logo/appicon.png">
+    <link rel="icon" type="image/webp" href="assets/images/logo/favicon.webp">
+    <link rel="apple-touch-icon" href="assets/images/logo/appicon.webp">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -13,7 +13,7 @@ return [
         'region'      => 'Southern Province',
         'category'    => 'Beaches & Islands',
         'category_slug' => 'beaches',
-        'image'       => 'assets/images/explore/dest-blue-beach-island.jpg',
+        'image'       => 'assets/images/explore/dest-blue-beach-island.webp',
         'image_alt'   => 'Blue Beach Island — natural sandbar and turquoise Indian Ocean waters at Nilwella, Sri Lanka',
         'distance'    => '15 mins from Denonbay',
         'travel_time' => '15-minute tuk-tuk or scooter ride',
@@ -36,22 +36,22 @@ Visitors can walk across the natural sandbar, explore the surrounding coastline 
         'host_note'   => 'We can arrange a reliable local tuk-tuk for you right after breakfast at Denonbay. Pack reef-safe sunscreen, a dry bag for cameras, and water shoes for the rocky sections.',
         'gallery'     => [
             [
-                'url'     => 'assets/images/explore/gallery/blue-beach-1.jpg',
+                'url'     => 'assets/images/explore/gallery/blue-beach-1.webp',
                 'title'   => 'Sandbar & Coastal Panorama',
                 'caption' => 'Aerial view of Blue Beach Island and its natural connecting sandbar at Nilwella.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/blue-beach-2.jpg',
+                'url'     => 'assets/images/explore/gallery/blue-beach-2.webp',
                 'title'   => 'Turquoise Ocean Waters',
                 'caption' => 'The vivid sapphire and turquoise hues of the Indian Ocean surrounding Nilwella.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/blue-beach-3.jpg',
+                'url'     => 'assets/images/explore/gallery/blue-beach-3.webp',
                 'title'   => 'Island Shoreline & Rocky Headland',
                 'caption' => 'Rocky headlands and tranquil coastal coves ideal for walking and photography.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/blue-beach-4.jpg',
+                'url'     => 'assets/images/explore/gallery/blue-beach-4.webp',
                 'title'   => 'Nilwella Coastal Sweep',
                 'caption' => 'Sweeping coastal outlook across the bay and protective rocky reefs.'
             ]
@@ -66,7 +66,7 @@ Visitors can walk across the natural sandbar, explore the surrounding coastline 
         'region'      => 'Southern Province',
         'category'    => 'Nature & Wildlife',
         'category_slug' => 'nature',
-        'image'       => 'assets/images/explore/dest-turtle-view-point.jpg',
+        'image'       => 'assets/images/explore/dest-turtle-view-point.webp',
         'image_alt'   => 'Turtle View Point — coastal scenery and swimming sea turtles near Hiriketiya, Sri Lanka',
         'distance'    => '5 mins walk from Denonbay',
         'travel_time' => '5-minute stroll along the coast',
@@ -89,22 +89,22 @@ The point offers lovely panoramic ocean scenery, refreshing swimming when condit
         'host_note'   => 'Because Turtle View Point is practically on Denonbay\'s doorstep, our guests often visit early in the morning before breakfast when the waters are calmest and the beach is wonderfully quiet.',
         'gallery'     => [
             [
-                'url'     => 'assets/images/explore/gallery/turtle-view-1.jpg',
+                'url'     => 'assets/images/explore/gallery/turtle-view-1.webp',
                 'title'   => 'Sea Turtle Encounter',
                 'caption' => 'Wild green sea turtle swimming peacefully in the shallow waters near Dickwella.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/turtle-view-2.jpg',
+                'url'     => 'assets/images/explore/gallery/turtle-view-2.webp',
                 'title'   => 'Hiriketiya Coastal Point',
                 'caption' => 'Elevated viewpoint looking across Hiriketiya bay and rocky headlands.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/turtle-view-3.jpg',
+                'url'     => 'assets/images/explore/gallery/turtle-view-3.webp',
                 'title'   => 'Reef Feeding Habitat',
                 'caption' => 'Sea turtle grazing naturally along the coastal coral shelves.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/turtle-view-4.jpg',
+                'url'     => 'assets/images/explore/gallery/turtle-view-4.webp',
                 'title'   => 'Ocean Vantage & Rocks',
                 'caption' => 'Panoramic coastal scenery along the southern ocean rocks near Denonbay.'
             ]
@@ -119,7 +119,7 @@ The point offers lovely panoramic ocean scenery, refreshing swimming when condit
         'region'      => 'Southern Province',
         'category'    => 'Culture & Heritage',
         'category_slug' => 'culture',
-        'image'       => 'assets/images/explore/dest-wewurukannala-temple.jpg',
+        'image'       => 'assets/images/explore/dest-wewurukannala-temple.webp',
         'image_alt'   => 'Wewurukannala Vihara Temple — 160-foot seated Buddha statue in Dickwella, Sri Lanka',
         'distance'    => '10 mins from Denonbay',
         'travel_time' => '10-minute tuk-tuk ride inland',
@@ -142,27 +142,27 @@ Visitors can explore the eight-story museum building behind the statue, view vib
         'host_note'   => 'A morning visit here pairs beautifully with an afternoon surf or relaxation session at Denonbay. We can arrange a local driver to wait for you while you explore.',
         'gallery'     => [
             [
-                'url'     => 'assets/images/explore/gallery/wewurukannala-1.jpg',
+                'url'     => 'assets/images/explore/gallery/wewurukannala-1.webp',
                 'title'   => '160-Foot Seated Buddha',
                 'caption' => 'The celebrated 160-foot seated Buddha statue rising serenely above the temple complex.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/wewurukannala-2.jpg',
+                'url'     => 'assets/images/explore/gallery/wewurukannala-2.webp',
                 'title'   => 'Historic Temple Entrance',
                 'caption' => 'Traditional entrance gateway and architecture of Wewurukannala Vihara.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/wewurukannala-3.jpg',
+                'url'     => 'assets/images/explore/gallery/wewurukannala-3.webp',
                 'title'   => 'Sacred Buddhist Murals',
                 'caption' => 'Detailed classical southern Sri Lankan mural paintings narrating Jataka teachings.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/wewurukannala-4.jpg',
+                'url'     => 'assets/images/explore/gallery/wewurukannala-4.webp',
                 'title'   => 'Temple Stupa & Shrine',
                 'caption' => 'White pagoda stupa and shrine courtyard within the historic grounds.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/wewurukannala-5.jpg',
+                'url'     => 'assets/images/explore/gallery/wewurukannala-5.webp',
                 'title'   => 'Temple Grounds & Sanctuary',
                 'caption' => 'Tranquil gardens and architectural details of this active place of worship.'
             ]
@@ -177,7 +177,7 @@ Visitors can explore the eight-story museum building behind the statue, view vib
         'region'      => 'Southern Province',
         'category'    => 'Nature & Wildlife',
         'category_slug' => 'nature',
-        'image'       => 'assets/images/explore/dest-hummanaya-blowhole.jpg',
+        'image'       => 'assets/images/explore/dest-hummanaya-blowhole.webp',
         'image_alt'   => 'Hummanaya Blow Hole — dramatic seawater geyser erupting at Kudawella, Sri Lanka',
         'distance'    => '20 mins from Denonbay',
         'travel_time' => '20-minute coastal drive eastward',
@@ -200,7 +200,7 @@ The geyser can shoot water up to 25 to 30 meters into the air, accompanied by an
         'host_note'   => 'Ask our team about current swell conditions before heading out — high tide always offers the most spectacular eruptions!',
         'gallery'     => [
             [
-                'url'     => 'assets/images/explore/gallery/hummanaya-1.jpg',
+                'url'     => 'assets/images/explore/gallery/hummanaya-1.webp',
                 'title'   => 'Seawater Geyser Eruption',
                 'caption' => 'Dramatic ocean seawater erupting through the natural rock fissure high into the air at Kudawella.'
             ]
@@ -215,7 +215,7 @@ The geyser can shoot water up to 25 to 30 meters into the air, accompanied by an
         'region'      => 'Southern Province',
         'category'    => 'Beaches & Islands',
         'category_slug' => 'beaches',
-        'image'       => 'assets/images/explore/dest-dickwella-beach.jpg',
+        'image'       => 'assets/images/explore/dest-dickwella-beach.webp',
         'image_alt'   => 'Dickwella Beach — expansive golden sands and tropical shores on Sri Lanka\'s southern coast',
         'distance'    => '5 mins from Denonbay',
         'travel_time' => '5-minute walk or 2-minute ride',
@@ -238,17 +238,17 @@ The beach features warm turquoise waters sheltered by shallow coral barriers at 
         'host_note'   => 'Guests love taking a sunset walk along Dickwella Beach before returning to Denonbay for a quiet, relaxing tropical evening.',
         'gallery'     => [
             [
-                'url'     => 'assets/images/explore/gallery/dickwella-beach-1.jpg',
+                'url'     => 'assets/images/explore/gallery/dickwella-beach-1.webp',
                 'title'   => 'Golden Shoreline & Palms',
                 'caption' => 'The wide golden sandy crescent of Dickwella Beach with tranquil turquoise waters.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/dickwella-beach-2.jpg',
+                'url'     => 'assets/images/explore/gallery/dickwella-beach-2.webp',
                 'title'   => 'Peaceful Tropical Bay',
                 'caption' => 'Uncrowded southern coastal shores sheltered by natural offshore coral formations.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/dickwella-beach-3.jpg',
+                'url'     => 'assets/images/explore/gallery/dickwella-beach-3.webp',
                 'title'   => 'Sunset Over Dickwella',
                 'caption' => 'Golden twilight reflecting across the sand and waves along Dickwella Beach.'
             ]
@@ -263,7 +263,7 @@ The beach features warm turquoise waters sheltered by shallow coral barriers at 
         'region'      => 'Southern Province',
         'category'    => 'Nature & Wildlife',
         'category_slug' => 'nature',
-        'image'       => 'assets/images/explore/dest-rekawa-turtle-beach.jpg',
+        'image'       => 'assets/images/explore/dest-rekawa-turtle-beach.webp',
         'image_alt'   => 'Rekawa Turtle Beach — nocturnal sea turtle nesting sanctuary in Tangalle, Sri Lanka',
         'distance'    => '35 mins from Denonbay',
         'travel_time' => '35-minute taxi or tuk-tuk drive eastward',
@@ -286,17 +286,17 @@ Unlike commercial hatcheries, Rekawa protects turtles in their purely natural, w
         'host_note'   => 'This is a wonderful evening trip from Denonbay. We can book a trusted driver who will wait for you at the conservation center and drive you safely back to Denonbay afterwards.',
         'gallery'     => [
             [
-                'url'     => 'assets/images/explore/gallery/rekawa-1.jpg',
+                'url'     => 'assets/images/explore/gallery/rekawa-1.webp',
                 'title'   => 'Sea Turtle Nesting',
                 'caption' => 'Endangered sea turtle on the natural protected nesting sands of Rekawa Beach.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/rekawa-2.jpg',
+                'url'     => 'assets/images/explore/gallery/rekawa-2.webp',
                 'title'   => 'Conservation Coastline',
                 'caption' => 'The pristine, untouched beach of Rekawa dedicated to ethical marine conservation.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/rekawa-3.jpg',
+                'url'     => 'assets/images/explore/gallery/rekawa-3.webp',
                 'title'   => 'Baby Turtle Hatchling',
                 'caption' => 'A newborn hatchling making its remarkable first journey into the Indian Ocean.'
             ]
@@ -311,7 +311,7 @@ Unlike commercial hatcheries, Rekawa protects turtles in their purely natural, w
         'region'      => 'Sri Lanka\'s Hill Country',
         'category'    => 'Hill Country',
         'category_slug' => 'hills',
-        'image'       => 'assets/images/explore/dest-ella-hill-country.jpg',
+        'image'       => 'assets/images/explore/dest-ella-hill-country.webp',
         'image_alt'   => 'Ella Hill Country — iconic Nine Arch Bridge surrounded by lush tea hills and jungle',
         'distance'    => 'Day trip / Overnight excursion',
         'travel_time' => 'Approx. 2.5 – 3 hours by private car',
@@ -334,22 +334,22 @@ The world-famous Nine Arch Bridge, built entirely of stone and brick without ste
         'host_note'   => 'Denonbay can arrange an air-conditioned private vehicle and driver for your Ella day-trip, or assist you with luggage storage if you plan an overnight mountain journey before returning to the coast.',
         'gallery'     => [
             [
-                'url'     => 'assets/images/explore/gallery/ella-1.jpg',
+                'url'     => 'assets/images/explore/gallery/ella-1.webp',
                 'title'   => 'Iconic Nine Arch Bridge',
                 'caption' => 'The world-famous Nine Arch Bridge spanning a lush green valley in Ella.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/ella-2.jpg',
+                'url'     => 'assets/images/explore/gallery/ella-2.webp',
                 'title'   => 'Highland Mountain Vista',
                 'caption' => 'Panoramic mountain vistas and dramatic ravines characteristic of the central highlands.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/ella-3.jpg',
+                'url'     => 'assets/images/explore/gallery/ella-3.webp',
                 'title'   => 'Scenic Viaduct Crossing',
                 'caption' => 'Historic stone railway viaduct surrounded by towering forests and emerald hills.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/ella-4.jpg',
+                'url'     => 'assets/images/explore/gallery/ella-4.webp',
                 'title'   => 'Ceylon Tea Hillside',
                 'caption' => 'Rolling green Ceylon tea estates and walking trails in the mountains of Ella.'
             ]
@@ -364,7 +364,7 @@ The world-famous Nine Arch Bridge, built entirely of stone and brick without ste
         'region'      => 'Southern & Uva Provinces',
         'category'    => 'Nature & Wildlife',
         'category_slug' => 'nature',
-        'image'       => 'assets/images/explore/dest-yala-national-park.jpg',
+        'image'       => 'assets/images/explore/dest-yala-national-park.webp',
         'image_alt'   => 'Yala National Park — Sri Lankan leopard in its natural wilderness habitat',
         'distance'    => 'Full-day safari excursion',
         'travel_time' => 'Approx. 2 hours by car to Palatupana entrance gate',
@@ -387,17 +387,17 @@ Yala Block 1 boasts one of the highest leopard densities in the entire world (th
         'host_note'   => 'We can organize an early-morning departure from Denonbay (around 4:30 AM) with a packed breakfast, connecting you directly with trusted, respectful safari jeep drivers at the park gate.',
         'gallery'     => [
             [
-                'url'     => 'assets/images/explore/gallery/yala-1.jpg',
+                'url'     => 'assets/images/explore/gallery/yala-1.webp',
                 'title'   => 'Sri Lankan Leopard',
                 'caption' => 'The majestic endemic Sri Lankan leopard resting in the wild at Yala National Park.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/yala-2.jpg',
+                'url'     => 'assets/images/explore/gallery/yala-2.webp',
                 'title'   => 'Wild Safari Landscape',
                 'caption' => 'Untamed savanna and thorny dry forests bordering coastal lagoons in Yala.'
             ],
             [
-                'url'     => 'assets/images/explore/gallery/yala-3.jpg',
+                'url'     => 'assets/images/explore/gallery/yala-3.webp',
                 'title'   => 'Wild Asian Elephant',
                 'caption' => 'Wild elephant grazing peacefully in its natural protected habitat.'
             ]

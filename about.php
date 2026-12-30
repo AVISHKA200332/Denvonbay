@@ -25,15 +25,15 @@ $pageDescription = 'Meet Denonbay in Hiriketiya, Dickwella, Sri Lanka — a rela
         'keywords'    => 'Denonbay Hiriketiya, about Denonbay, Hiriketiya accommodation, Dickwella coastal stay, Sri Lanka surf retreat',
         'canonical'   => 'about.php',
         'robots'      => 'index',
-        'image'       => 'assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg',
+        'image'       => 'assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.webp',
         'image_alt'   => 'Coastal life and surfing near Denonbay in Hiriketiya, Sri Lanka',
         'schema'      => [seo_graph([seo_lodging_node($pdo), seo_breadcrumb_node([['Home', ''], ['About Us', 'about.php']])])],
     ]);
     ?>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
-    <link rel="apple-touch-icon" href="assets/images/logo/appicon.png">
+    <link rel="icon" type="image/webp" href="assets/images/logo/favicon.webp">
+    <link rel="apple-touch-icon" href="assets/images/logo/appicon.webp">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +60,7 @@ $pageDescription = 'Meet Denonbay in Hiriketiya, Dickwella, Sri Lanka — a rela
             <div class="row align-items-center gy-5">
                 <div class="col-lg-6" data-reveal="left">
                     <div class="about-img-wrap">
-                        <img src="assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg"<?= seo_img_size('assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg') ?>
+                        <img src="assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.webp"<?= seo_img_size('assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.webp') ?>
                              alt="Surfer enjoying coastal waves near Denonbay in Hiriketiya, Sri Lanka" class="about-img" loading="eager" fetchpriority="high">
                         <div class="about-badge">
                             <i class="bi bi-geo-alt-fill about-badge-icon"></i>

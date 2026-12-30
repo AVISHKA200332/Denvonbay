@@ -91,7 +91,7 @@ require_once __DIR__ . '/admin-header.php';
                                     $imgSrc = '../' . ltrim($imgSrc, '/');
                                 }
                                 ?>
-                                <img src="<?= e($imgSrc) ?>" alt="<?= e($r['name']) ?>" class="admin-thumb" onerror="this.src='../assets/images/logo/appicon.png'">
+                                <img src="<?= e($imgSrc) ?>" alt="<?= e($r['name']) ?>" class="admin-thumb" onerror="this.src='../assets/images/logo/appicon.webp'">
                             </td>
                             <td>
                                 <div class="fw-bold text-dark fs-6"><?= e($r['name']) ?></div>

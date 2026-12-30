@@ -36,11 +36,11 @@ if ($pdo instanceof PDO) {
 }
 
 $roomImageMap = [
-    'ocean-breeze'    => 'assets/images/rooms/couples-retreat.png',
-    'coastal-haven'   => 'assets/images/rooms/cozy-room.jpg',
-    'sunset-retreat'  => 'assets/images/rooms/friends-stay.png',
-    'tropical-escape' => 'assets/images/rooms/family-room.png',
-    'serenity-double' => 'assets/images/rooms/garden-suite.png'
+    'ocean-breeze'    => 'assets/images/rooms/room1.webp',
+    'coastal-haven'   => 'assets/images/rooms/room2.webp',
+    'sunset-retreat'  => 'assets/images/rooms/room1.webp',
+    'tropical-escape' => 'assets/images/rooms/room2.webp',
+    'serenity-double' => 'assets/images/rooms/room1.webp'
 ];
 if (!empty($featuredRooms)) {
     foreach ($featuredRooms as &$fR) {
@@ -67,14 +67,14 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         'robots'        => 'index',
         'image'         => SEO_DEFAULT_IMAGE,
         'image_alt'     => 'Denonbay coastal surf accommodation near Hiriketiya Beach, Dickwella, Sri Lanka',
-        'preload_image' => 'assets/images/explore/hero-surfer-girl.jpg',
+        'preload_image' => 'assets/images/explore/hero-surfer-girl.webp',
         'schema'        => [seo_graph([seo_lodging_node($pdo), seo_website_node()])],
     ]);
     ?>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
-    <link rel="apple-touch-icon" href="assets/images/logo/appicon.png">
+    <link rel="icon" type="image/webp" href="assets/images/logo/favicon.webp">
+    <link rel="apple-touch-icon" href="assets/images/logo/appicon.webp">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,7 +135,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         </div>
         <div class="col-lg-6 hero-visual" data-reveal="right">
           <div class="hero-image-wrap">
-            <img src="assets/images/explore/hero-surfer-girl.jpg"<?= seo_img_size('assets/images/explore/hero-surfer-girl.jpg') ?>
+            <img src="assets/images/explore/hero-surfer-girl.webp"<?= seo_img_size('assets/images/explore/hero-surfer-girl.webp') ?>
                  alt="Female surfer walking on tropical beach in Hiriketiya with Denonbay surfboard"
                  class="hero-main-img" loading="eager" fetchpriority="high">
             <div class="hero-float-pill">
@@ -199,7 +199,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
   <section class="featured-image-section" id="featured-lifestyle">
     <div class="container">
       <div class="featured-image-wrap" data-reveal="up">
-        <img src="assets/images/explore/Lady_surfing_on_beach_2K_202607061446.jpg"<?= seo_img_size('assets/images/explore/Lady_surfing_on_beach_2K_202607061446.jpg') ?>
+        <img src="assets/images/explore/Lady_surfing_on_beach_2K_202607061446.webp"<?= seo_img_size('assets/images/explore/Lady_surfing_on_beach_2K_202607061446.webp') ?>
              alt="Lady surfing a wave at Hiriketiya beach, Sri Lanka"
              class="featured-lifestyle-img" loading="lazy">
         <div class="featured-image-overlay">
@@ -224,7 +224,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
 
         <article class="exp-card" data-reveal="up" data-reveal-delay="0">
           <div class="exp-card-image-wrap">
-            <img src="assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg"<?= seo_img_size('assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg') ?>
+            <img src="assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.webp"<?= seo_img_size('assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.webp') ?>
                  alt="Lady surfing at a Sri Lankan beach near Hiriketiya" class="exp-card-img" loading="lazy">
           </div>
           <div class="exp-card-label">
@@ -239,7 +239,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
 
         <article class="exp-card" data-reveal="up" data-reveal-delay="100">
           <div class="exp-card-image-wrap">
-            <img src="assets/images/explore/Friends_walking_on_beach_202607210209.jpg"<?= seo_img_size('assets/images/explore/Friends_walking_on_beach_202607210209.jpg') ?>
+            <img src="assets/images/explore/Friends_walking_on_beach_202607210209.webp"<?= seo_img_size('assets/images/explore/Friends_walking_on_beach_202607210209.webp') ?>
                  alt="Relaxed coastal lifestyle and beach vibes near Hiriketiya" class="exp-card-img" loading="lazy">
           </div>
           <div class="exp-card-label">
@@ -254,7 +254,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
 
         <article class="exp-card" data-reveal="up" data-reveal-delay="200">
           <div class="exp-card-image-wrap">
-            <img src="assets/images/explore/Woman_practicing_yoga_on_rooftop_202607210327.jpg"<?= seo_img_size('assets/images/explore/Woman_practicing_yoga_on_rooftop_202607210327.jpg') ?>
+            <img src="assets/images/explore/Woman_practicing_yoga_on_rooftop_202607210327.webp"<?= seo_img_size('assets/images/explore/Woman_practicing_yoga_on_rooftop_202607210327.webp') ?>
                  alt="Woman practicing yoga on a rooftop with ocean views" class="exp-card-img" loading="lazy">
           </div>
           <div class="exp-card-label">
@@ -269,7 +269,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
 
         <article class="exp-card" data-reveal="up" data-reveal-delay="300">
           <div class="exp-card-image-wrap">
-            <img src="assets/images/rooms/couples-retreat.png"<?= seo_img_size('assets/images/rooms/couples-retreat.png') ?>
+            <img src="assets/images/rooms/couples-retreat.webp"<?= seo_img_size('assets/images/rooms/couples-retreat.webp') ?>
                  alt="Comfortable boutique coastal accommodation at Denonbay Hiriketiya" class="exp-card-img" loading="lazy">
           </div>
           <div class="exp-card-label">
@@ -349,7 +349,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
                 'tag' => 'Double Room',
                 'capacity' => 2,
                 'bed_type' => 'Double Bed',
-                'image_url' => 'assets/images/rooms/couples-retreat.png',
+                'image_url' => 'assets/images/rooms/room1.webp',
                 'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.'
             ],
             [
@@ -359,7 +359,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
                 'tag' => 'Double Room',
                 'capacity' => 2,
                 'bed_type' => 'Double Bed',
-                'image_url' => 'assets/images/rooms/cozy-room.jpg',
+                'image_url' => 'assets/images/rooms/room2.webp',
                 'description' => 'A calm, thoughtfully appointed Double Room steps from the shoreline—ideal for couples or solo travelers seeking coastal comfort and simplicity.'
             ],
             [
@@ -369,7 +369,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
                 'tag' => 'Double Room',
                 'capacity' => 2,
                 'bed_type' => 'Double Bed',
-                'image_url' => 'assets/images/rooms/friends-stay.png',
+                'image_url' => 'assets/images/rooms/room1.webp',
                 'description' => 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surf—offering quiet privacy and effortless south-coast charm.'
             ],
             [
@@ -379,7 +379,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
                 'tag' => 'Double Room',
                 'capacity' => 2,
                 'bed_type' => 'Double Bed',
-                'image_url' => 'assets/images/rooms/family-room.png',
+                'image_url' => 'assets/images/rooms/room2.webp',
                 'description' => "Surrounded by Dickwella's lush coastal greenery, this serene Double Room pairs natural light with clean, comfortable boutique living."
             ],
             [
@@ -389,7 +389,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
                 'tag' => 'Double Room',
                 'capacity' => 2,
                 'bed_type' => 'Double Bed',
-                'image_url' => 'assets/images/rooms/garden-suite.png',
+                'image_url' => 'assets/images/rooms/room1.webp',
                 'description' => 'A peaceful Double Room tailored for slow tropical mornings and restorative sleep—your quiet coastal sanctuary near Hiriketiya Beach.'
             ]
         ];
@@ -513,7 +513,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
       <div class="row align-items-center gy-5">
         <div class="col-lg-6" data-reveal="left">
           <div class="explore-image-wrap">
-            <img src="assets/images/explore/Surfer_carving_ocean_barrel_2K_202607210258.jpg"<?= seo_img_size('assets/images/explore/Surfer_carving_ocean_barrel_2K_202607210258.jpg') ?>
+            <img src="assets/images/explore/Surfer_carving_ocean_barrel_2K_202607210258.webp"<?= seo_img_size('assets/images/explore/Surfer_carving_ocean_barrel_2K_202607210258.webp') ?>
                  alt="Surfer carving through an ocean barrel wave at Hiriketiya"
                  class="explore-img" loading="lazy">
             <div class="explore-img-badge"><i class="bi bi-geo-alt-fill me-1"></i>Hiriketiya, Dickwella, Sri Lanka</div>
@@ -551,7 +551,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         <!-- Blue Beach Island -->
         <a href="destination-details.php?slug=blue-beach" class="beyond-card" data-reveal="up" data-reveal-delay="0" aria-label="Explore Blue Beach Island — Nilwella">
           <div class="beyond-card-image-wrap">
-            <img src="assets/images/explore/dest-blue-beach-island.jpg"<?= seo_img_size('assets/images/explore/dest-blue-beach-island.jpg') ?>
+            <img src="assets/images/explore/dest-blue-beach-island.webp"<?= seo_img_size('assets/images/explore/dest-blue-beach-island.webp') ?>
                  alt="Blue Beach Island — natural sandbar and turquoise waters at Nilwella, Sri Lanka"
                  loading="lazy">
             <div class="beyond-card-overlay"></div>
@@ -566,7 +566,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         <!-- Turtle View Point -->
         <a href="destination-details.php?slug=turtle-view" class="beyond-card" data-reveal="up" data-reveal-delay="80" aria-label="Explore Turtle View Point — Hiriketiya">
           <div class="beyond-card-image-wrap">
-            <img src="assets/images/explore/dest-turtle-view-point.jpg"<?= seo_img_size('assets/images/explore/dest-turtle-view-point.jpg') ?>
+            <img src="assets/images/explore/dest-turtle-view-point.webp"<?= seo_img_size('assets/images/explore/dest-turtle-view-point.webp') ?>
                  alt="Turtle View Point — coastal scenery and marine turtle observation near Dickwella"
                  loading="lazy">
             <div class="beyond-card-overlay"></div>
@@ -581,7 +581,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         <!-- Hummanaya Blow Hole -->
         <a href="destination-details.php?slug=hummanaya" class="beyond-card" data-reveal="up" data-reveal-delay="160" aria-label="Explore Hummanaya Blow Hole — Kudawella">
           <div class="beyond-card-image-wrap">
-            <img src="assets/images/explore/dest-hummanaya-blowhole.jpg"<?= seo_img_size('assets/images/explore/dest-hummanaya-blowhole.jpg') ?>
+            <img src="assets/images/explore/dest-hummanaya-blowhole.webp"<?= seo_img_size('assets/images/explore/dest-hummanaya-blowhole.webp') ?>
                  alt="Hummanaya Blow Hole — powerful Indian Ocean seawater eruptions at Kudawella"
                  loading="lazy">
             <div class="beyond-card-overlay"></div>
@@ -596,7 +596,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         <!-- Dickwella Beach -->
         <a href="destination-details.php?slug=dickwella-beach" class="beyond-card" data-reveal="up" data-reveal-delay="240" aria-label="Explore Dickwella Beach — Southern Province">
           <div class="beyond-card-image-wrap">
-            <img src="assets/images/explore/dest-dickwella-beach.jpg"<?= seo_img_size('assets/images/explore/dest-dickwella-beach.jpg') ?>
+            <img src="assets/images/explore/dest-dickwella-beach.webp"<?= seo_img_size('assets/images/explore/dest-dickwella-beach.webp') ?>
                  alt="Dickwella Beach — golden sandy shores on Sri Lanka's southern coast"
                  loading="lazy">
             <div class="beyond-card-overlay"></div>

@@ -12,8 +12,8 @@ if (!defined('SEO_SITE_URL'))      define('SEO_SITE_URL', 'https://denonbay.com'
 if (!defined('SEO_SITE_NAME'))     define('SEO_SITE_NAME', 'Denonbay');
 if (!defined('SEO_PHONE'))         define('SEO_PHONE', '+94773011436');
 if (!defined('SEO_EMAIL'))         define('SEO_EMAIL', 'hello@denonbay.com');
-if (!defined('SEO_DEFAULT_IMAGE')) define('SEO_DEFAULT_IMAGE', 'assets/images/og/denonbay-og-default.jpg');
-if (!defined('SEO_FALLBACK_IMAGE')) define('SEO_FALLBACK_IMAGE', 'assets/images/explore/hero-surfer-girl.jpg');
+if (!defined('SEO_DEFAULT_IMAGE')) define('SEO_DEFAULT_IMAGE', 'assets/images/og/denonbay-og-default.webp');
+if (!defined('SEO_FALLBACK_IMAGE')) define('SEO_FALLBACK_IMAGE', 'assets/images/explore/hero-surfer-girl.webp');
 if (!defined('SEO_ROBOTS_INDEX'))  define('SEO_ROBOTS_INDEX', 'index, follow, max-image-preview:large');
 if (!defined('SEO_ROBOTS_NOINDEX')) define('SEO_ROBOTS_NOINDEX', 'noindex, nofollow');
 
@@ -189,7 +189,7 @@ function seo_lodging_node($pdo = null) {
         $out = seo_clock(get_setting($pdo, 'checkout_time', '11:00'), '11:00');
     }
 
-    $logo   = is_file(seo_root_dir() . '/assets/images/logo/PrimaryLogo.png') ? seo_abs_url('assets/images/logo/PrimaryLogo.png') : null;
+    $logo   = is_file(seo_root_dir() . '/assets/images/logo/PrimaryLogo.webp') ? seo_abs_url('assets/images/logo/PrimaryLogo.webp') : null;
     $images = [seo_image(SEO_FALLBACK_IMAGE)['url']];
     $og     = seo_image(SEO_DEFAULT_IMAGE)['url'];
     if (!in_array($og, $images, true)) {

@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../assets/images/logo/favicon.png">
+    <link rel="icon" type="image/webp" href="../assets/images/logo/favicon.webp">
 
     <style>
         :root {
@@ -134,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flex: 1.1;
             position: relative;
             background-color: var(--brand-dark);
-            background-image: url('../assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg');
+            background-image: url('../assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.webp');
             background-size: cover;
             background-position: center center;
             padding: 48px;
@@ -513,7 +513,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="login-header">
                 <div class="login-logo-mobile text-center">
-                    <img src="../assets/images/logo/appicon.png" alt="Denonbay Logo" width="56" height="56" style="border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <img src="../assets/images/logo/appicon.webp" alt="Denonbay Logo" width="56" height="56" style="border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
                 </div>
                 <h1 class="login-title">Sign In</h1>
                 <p class="login-subtitle">Enter your verified credentials to access the Denonbay management dashboard.</p>

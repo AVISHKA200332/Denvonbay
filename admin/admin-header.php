@@ -64,7 +64,7 @@ $adminUsername = $_SESSION['admin_username'] ?? 'Administrator';
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../assets/images/logo/favicon.png">
+    <link rel="icon" type="image/webp" href="../assets/images/logo/favicon.webp">
 
     <!-- Admin Stylesheet -->
     <link rel="stylesheet" href="../assets/css/admin.css?v=<?= file_exists(__DIR__ . '/../assets/css/admin.css') ? filemtime(__DIR__ . '/../assets/css/admin.css') : '2.0' ?>">
