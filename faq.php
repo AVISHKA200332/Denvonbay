@@ -23,7 +23,7 @@ $faqs = [
     ],
     [
         'q' => 'Is breakfast included in the room rate?',
-        'a' => 'Breakfast is included with selected room packages (like The Couple’s Retreat and our multi-night packages) and is available à la carte for all other rooms every morning between 7:30 AM and 10:30 AM.'
+        'a' => 'Breakfast is included with selected room packages (like The Coupleâ€™s Retreat and our multi-night packages) and is available Ã  la carte for all other rooms every morning between 7:30 AM and 10:30 AM.'
     ],
     [
         'q' => 'Is the Wi-Fi fast enough for remote work?',
@@ -53,12 +53,11 @@ $faqs = [
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => 'Denonbay FAQ, Hiriketiya accommodation questions, Hiriketiya Beach distance, Colombo airport transfer Hiriketiya, Dickwella stay',
         'canonical'   => 'faq.php',
         'robots'      => 'index',
         'image'       => SEO_DEFAULT_IMAGE,
         'image_alt'   => 'Frequently asked questions about staying at Denonbay Hiriketiya, Sri Lanka',
-        'schema'      => [seo_faq_schema($faqs), seo_graph([seo_breadcrumb_node([['Home', ''], ['FAQ', 'faq.php']])])],
+        'schema'      => [seo_graph([seo_breadcrumb_node([['Home', ''], ['FAQ', 'faq.php']])])],
     ]);
     ?>
 

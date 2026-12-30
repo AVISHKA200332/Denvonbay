@@ -37,7 +37,6 @@ $galleryItems = [
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => 'Denonbay gallery, Hiriketiya accommodation photos, Boutique Accommodation in Dickwella, Coastal Stay in Sri Lanka, Hiriketiya surf stay',
         'canonical'   => 'gallery.php',
         'robots'      => 'index',
         'image'       => 'assets/images/gallery/gallery1.webp',

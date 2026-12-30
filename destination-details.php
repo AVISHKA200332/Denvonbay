@@ -17,9 +17,14 @@ $destinations = require __DIR__ . '/includes/destinations_data.php';
 $requestedSlug = isset($_GET['slug']) ? sanitize($_GET['slug']) : (isset($_GET['id']) ? sanitize($_GET['id']) : '');
 $currentDest = $destinations[$requestedSlug] ?? null;
 
-// Graceful fallback to first destination if slug is invalid
+// No slug: 301 to the guide index. Unknown slug: real 404 (no duplicate content).
 if (!$currentDest) {
-    $currentDest = reset($destinations);
+    if ($requestedSlug === '') {
+        header('Location: explore.php', true, 301);
+        exit;
+    }
+    require __DIR__ . '/404.php';
+    exit;
 }
 
 // Select 3 related destinations (excluding the current one)
@@ -45,7 +50,6 @@ $pageDescription = seo_description($currentDest['summary'] ?? '', 'Explore Sri L
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => $currentDest['title'] . ', ' . ($currentDest['location'] ?? '') . ', Hiriketiya, Dickwella, explore Sri Lanka, Denonbay',
         'canonical'   => $destCanonical,
         'robots'      => 'index',
         'image'       => $currentDest['image'] ?? '',
@@ -247,7 +251,7 @@ $pageDescription = seo_description($currentDest['summary'] ?? '', 'Explore Sri L
 
             <!-- Breadcrumb Navigation -->
             <nav class="dest-breadcrumb" aria-label="Breadcrumb">
-                <a href="index.php"><i class="bi bi-house-door me-1"></i>Home</a>
+                <a href="./"><i class="bi bi-house-door me-1"></i>Home</a>
                 <span class="dest-breadcrumb-sep">/</span>
                 <a href="explore.php">Explore Sri Lanka</a>
                 <span class="dest-breadcrumb-sep">/</span>

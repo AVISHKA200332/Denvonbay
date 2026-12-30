@@ -10,7 +10,7 @@ require_once 'includes/functions.php';
 require_once 'includes/seo.php';
 
 $pageTitle = 'About Denonbay | Coastal Stay in Hiriketiya';
-$pageDescription = 'Meet Denonbay in Hiriketiya, Dickwella, Sri Lanka — a relaxed 5-room coastal accommodation and surf retreat a 5-minute walk from Hiriketiya Beach.';
+$pageDescription = 'Meet Denonbay in Hiriketiya, Dickwella, Sri Lanka â€” a relaxed 5-room coastal accommodation and surf retreat a 5-minute walk from Hiriketiya Beach.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,7 +22,6 @@ $pageDescription = 'Meet Denonbay in Hiriketiya, Dickwella, Sri Lanka — a rela
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => 'Denonbay Hiriketiya, about Denonbay, Hiriketiya accommodation, Dickwella coastal stay, Sri Lanka surf retreat',
         'canonical'   => 'about.php',
         'robots'      => 'index',
         'image'       => 'assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.webp',

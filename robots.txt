@@ -5,5 +5,8 @@ Disallow: /actions/
 Disallow: /config/
 Disallow: /includes/
 Disallow: /logs/
+Disallow: /database/
+Disallow: /booking-success.php
+Disallow: /404.php
 
 Sitemap: https://denonbay.com/sitemap.xml

@@ -18,7 +18,7 @@ $c_phone = $settings['contact_phone'] ?? '+9477 301 1436';
 $c_wa = $settings['whatsapp_number'] ?? '94773011436';
 $c_email = (!empty($settings['contact_email']) && $settings['contact_email'] !== 'hello@denvonbay.com') ? $settings['contact_email'] : 'hello@denonbay.com';
 $c_address = (!empty($settings['hotel_address'])) ? $settings['hotel_address'] : ((!empty($settings['contact_location'])) ? $settings['contact_location'] : 'Hiriketiya, Dickwella, Sri Lanka');
-$c_insta = $settings['instagram_url'] ?? 'https://instagram.com';
+$c_insta = function_exists('seo_real_url') ? seo_real_url($settings['instagram_url'] ?? '') : '';
 $c_wa_digits = preg_replace('/[^0-9]/', '', $c_wa);
 ?>
 <!DOCTYPE html>
@@ -31,7 +31,6 @@ $c_wa_digits = preg_replace('/[^0-9]/', '', $c_wa);
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => 'contact Denonbay, Denonbay Hiriketiya, accommodation in Dickwella, Hiriketiya beach stay contact',
         'canonical'   => 'contact.php',
         'robots'      => 'index',
         'image'       => SEO_DEFAULT_IMAGE,
@@ -120,6 +119,7 @@ $c_wa_digits = preg_replace('/[^0-9]/', '', $c_wa);
                                 </div>
                             </div>
 
+                            <?php if ($c_insta !== ''): ?>
                             <div class="contact-method-item">
                                 <div class="contact-method-icon"><i class="bi bi-instagram"></i></div>
                                 <div>
@@ -129,6 +129,18 @@ $c_wa_digits = preg_replace('/[^0-9]/', '', $c_wa);
                                     </p>
                                 </div>
                             </div>
+                            <?php endif; ?>
+                            <?php if (seo_real_url(SEO_MAPS_URL) !== ''): ?>
+                            <div class="contact-method-item">
+                                <div class="contact-method-icon"><i class="bi bi-geo-alt"></i></div>
+                                <div>
+                                    <div class="contact-method-label">Directions</div>
+                                    <p class="contact-method-val">
+                                        <a href="<?= htmlspecialchars(SEO_MAPS_URL) ?>" target="_blank" rel="noopener" class="text-white">Open Denonbay in Google Maps</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <?php endif; ?>
                         </div>
 
                         <a href="https://wa.me/<?= $c_wa_digits ?>" target="_blank" rel="noopener" class="btn btn-cta-whatsapp w-100 text-center">

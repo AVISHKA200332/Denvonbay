@@ -25,10 +25,15 @@ if ($pdo instanceof PDO) {
             $room = $stmt->fetch();
         }
 
-        // Fallback to room 1 if not found
+        // No identifier at all: send visitors/crawlers to the rooms listing (301)
+        if ($roomId <= 0 && empty($slug)) {
+            header('Location: rooms.php', true, 301);
+            exit;
+        }
+        // Unknown id/slug: return a real 404 instead of duplicating another room's content
         if (!$room) {
-            $stmt = $pdo->query("SELECT * FROM rooms ORDER BY id ASC LIMIT 1");
-            $room = $stmt ? $stmt->fetch() : null;
+            require __DIR__ . '/404.php';
+            exit;
         }
     } catch (\Throwable $e) {
         $room = null;
@@ -45,7 +50,7 @@ if (!$room) {
         'capacity' => 2,
         'bed_type' => 'Double Bed',
         'image_url' => 'assets/images/rooms/room1.webp',
-        'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.',
+        'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bayâ€”designed for restful mornings and relaxed island stays.',
         'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
     ];
 }
@@ -77,11 +82,10 @@ $pageDescription = seo_description($room['description'] ?? '', 'Stay near Hirike
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => $room['name'] . ', Double Rooms in Hiriketiya, Boutique Accommodation in Dickwella, Coastal Stay in Sri Lanka, Denonbay Hiriketiya',
         'canonical'   => $roomCanonical,
         'robots'      => 'index',
         'image'       => $room['image_url'] ?? '',
-        'image_alt'   => $room['name'] . ' — Double Room at Denonbay, Hiriketiya, Dickwella, Sri Lanka',
+        'image_alt'   => $room['name'] . ' â€” Double Room at Denonbay, Hiriketiya, Dickwella, Sri Lanka',
         'schema'      => [seo_room_schema($room, $roomCanonical, $pdo)],
     ]);
     ?>
@@ -122,7 +126,7 @@ $pageDescription = seo_description($room['description'] ?? '', 'Stay near Hirike
                 <!-- Left Column: Media & Overview -->
                 <div class="col-lg-8" data-reveal="left">
                     <img src="<?= e($room['image_url']) ?>"<?= seo_img_size($room['image_url']) ?>
-                         alt="<?= e($room['name']) ?> — Double Room at Denonbay Hiriketiya, Dickwella, Sri Lanka"
+                         alt="<?= e($room['name']) ?> â€” Double Room at Denonbay Hiriketiya, Dickwella, Sri Lanka"
                          class="room-detail-hero-img" loading="eager" fetchpriority="high">
 
                     <h2 class="section-heading-dark" style="font-size: 1.75rem; margin-top: 12px;">Room Overview</h2>
@@ -144,7 +148,7 @@ $pageDescription = seo_description($room['description'] ?? '', 'Stay near Hirike
 
                     <h3 class="mt-5 mb-3" style="font-size: 1.35rem; font-weight: 700;">Good to Know</h3>
                     <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 0.95rem; color: var(--text-grey);">
-                        <li><i class="bi bi-clock me-2 text-primary"></i><strong>Check-in:</strong> 2:00 PM — 10:00 PM</li>
+                        <li><i class="bi bi-clock me-2 text-primary"></i><strong>Check-in:</strong> 2:00 PM â€” 10:00 PM</li>
                         <li><i class="bi bi-clock-history me-2 text-primary"></i><strong>Check-out:</strong> 11:00 AM</li>
                         <li><i class="bi bi-droplet-half me-2 text-primary"></i><strong>Beach Access:</strong> 5-minute easy stroll to Hiriketiya bay</li>
                         <li><i class="bi bi-cup-hot me-2 text-primary"></i><strong>Breakfast:</strong> Available daily upon request</li>

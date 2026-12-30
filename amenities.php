@@ -22,7 +22,6 @@ $pageDescription = 'Fast Wi-Fi, surfboard storage, outdoor tropical showers, dai
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => 'Denonbay amenities, Hiriketiya surf accommodation, remote work Wi-Fi Hiriketiya, Dickwella coastal stay',
         'canonical'   => 'amenities.php',
         'robots'      => 'index',
         'image'       => SEO_DEFAULT_IMAGE,

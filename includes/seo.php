@@ -8,6 +8,8 @@
  * Usage (inside <head>):   <?php seo_render($seo); ?>
  */
 
+require_once __DIR__ . '/seo-config.php';
+
 if (!defined('SEO_SITE_URL'))      define('SEO_SITE_URL', 'https://denonbay.com');
 if (!defined('SEO_SITE_NAME'))     define('SEO_SITE_NAME', 'Denonbay');
 if (!defined('SEO_PHONE'))         define('SEO_PHONE', '+94773011436');
@@ -141,6 +143,37 @@ function seo_img_size($path) {
     return $cache[$path];
 }
 
+/** Returns $url only if it is a real https profile URL (not a bare domain / placeholder). */
+function seo_real_url($url) {
+    $url   = trim((string)$url);
+    $parts = parse_url($url);
+    if (!$parts || strtolower($parts['scheme'] ?? '') !== 'https' || empty($parts['host'])) {
+        return '';
+    }
+    $path = trim($parts['path'] ?? '', '/');
+    return ($path === '' && empty($parts['query'])) ? '' : $url;
+}
+
+/** Verified social profile URLs: config + Admin > Settings (placeholders ignored). */
+function seo_same_as($pdo = null) {
+    $list = @unserialize(SEO_SAME_AS);
+    $list = is_array($list) ? $list : [];
+    if ($pdo instanceof PDO && function_exists('get_setting')) {
+        $list[] = get_setting($pdo, 'instagram_url', '');
+        $list[] = get_setting($pdo, 'facebook_url', '');
+    }
+    $out = [];
+    foreach ($list as $u) {
+        if (($u = seo_real_url($u)) !== '') {
+            $out[$u] = $u;
+        }
+    }
+    if (($g = seo_real_url(SEO_GBP_URL)) !== '') {
+        $out[$g] = $g;
+    }
+    return array_values($out);
+}
+
 function seo_json($data) {
     return json_encode(
         $data,
@@ -223,6 +256,15 @@ function seo_lodging_node($pdo = null) {
     ];
     if ($logo) {
         $node['logo'] = $logo;
+    }
+    if ($sameAs = seo_same_as($pdo)) {
+        $node['sameAs'] = $sameAs;
+    }
+    if (seo_real_url(SEO_MAPS_URL) !== '') {
+        $node['hasMap'] = SEO_MAPS_URL;
+    }
+    if (is_numeric(SEO_GEO_LAT) && is_numeric(SEO_GEO_LNG)) {
+        $node['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => (float)SEO_GEO_LAT, 'longitude' => (float)SEO_GEO_LNG];
     }
     if ($range = seo_price_range($pdo)) {
         $node['priceRange'] = $range;
@@ -368,8 +410,9 @@ function seo_render(array $o) {
     if ($description !== '') {
         echo '    <meta name="description" content="' . seo_e($description) . "\">\n";
     }
-    if (!empty($o['keywords'])) {
-        echo '    <meta name="keywords" content="' . seo_e($o['keywords']) . "\">\n";
+    // (meta keywords intentionally not output - ignored by Google)
+    if (SEO_GSC_VERIFICATION !== '' && preg_match('/^[A-Za-z0-9_\-]{20,100}$/', SEO_GSC_VERIFICATION)) {
+        echo '    <meta name="google-site-verification" content="' . seo_e(SEO_GSC_VERIFICATION) . "\">\n";
     }
     echo '    <meta name="robots" content="' . seo_e($robots) . "\">\n";
     if (!$noindex) {
@@ -408,6 +451,13 @@ function seo_render(array $o) {
     // LCP image preload (home hero)
     if (!empty($o['preload_image'])) {
         echo '    <link rel="preload" as="image" href="' . seo_e(ltrim($o['preload_image'], '/')) . '" fetchpriority="high">' . "\n";
+    }
+
+    // Analytics (GA4) - only when a Measurement ID is configured and page is indexable.
+    // The script itself waits for visitor consent before loading Google tag.
+    if (!$noindex && preg_match('/^G-[A-Z0-9]{6,14}$/', SEO_GA4_ID)) {
+        echo "\n    <script>window.DENONBAY_GA4 = " . seo_json(SEO_GA4_ID) . ";</script>\n";
+        echo '    <script src="assets/js/analytics.js?v=' . (int)@filemtime(seo_root_dir() . '/assets/js/analytics.js') . '" defer></script>' . "\n";
     }
 
     // Structured data

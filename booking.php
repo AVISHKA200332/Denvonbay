@@ -37,7 +37,6 @@ $flash = get_flash();
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => 'book Denonbay Hiriketiya, reserve room Hiriketiya Beach, Dickwella accommodation booking, Sri Lanka surf stay',
         'canonical'   => 'booking.php',
         'robots'      => 'index',
         'image'       => SEO_DEFAULT_IMAGE,

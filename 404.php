@@ -57,7 +57,7 @@ $pageDescription = 'The page you are looking for cannot be found. Return to Deno
             The page you are looking for might have moved, or the wave took it away.
         </p>
         <div class="d-flex justify-content-center gap-3">
-            <a href="index.php" class="btn btn-hero-primary">
+            <a href="./" class="btn btn-hero-primary">
                 <i class="bi bi-house me-1"></i> Return Home
             </a>
             <a href="rooms.php" class="btn btn-hero-secondary">

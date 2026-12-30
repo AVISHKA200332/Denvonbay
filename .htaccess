@@ -18,6 +18,10 @@
     # Serve dynamic XML sitemap at /sitemap.xml
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
+    # Home page has one URL: /index.php -> / (single 301, no chain: host/https handled above)
+    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+
     # Block direct web access to internal directories (server-side enforcement)
     RewriteRule ^(config|includes|logs|database)/ - [F,L]
 </IfModule>
@@ -41,7 +45,7 @@ ErrorDocument 404 /404.php
 
 # GZIP / Deflate Compression
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/xml application/xhtml+xml application/javascript application/x-javascript application/json image/svg+xml
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/xml application/xhtml+xml application/javascript application/x-javascript application/json image/svg+xml application/ld+json
 </IfModule>
 
 # Browser Caching for Static Assets (keep dynamic PHP uncached)
@@ -52,6 +56,9 @@ ErrorDocument 404 /404.php
     ExpiresByType image/jpeg "access plus 6 months"
     ExpiresByType image/png "access plus 6 months"
     ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/avif "access plus 6 months"
+    ExpiresByType video/mp4 "access plus 6 months"
+    ExpiresByType font/woff "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 6 months"
     ExpiresByType image/x-icon "access plus 1 year"
     ExpiresByType font/woff2 "access plus 1 year"
@@ -64,8 +71,15 @@ ErrorDocument 404 /404.php
     <FilesMatch "\.(css|js|jpg|jpeg|png|webp|svg|ico|woff2)$">
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
+    # Never index private/transactional areas, even if linked from elsewhere
+    <If "%{REQUEST_URI} =~ m#^/(admin|actions|config|includes|logs|database)/#">
+        Header set X-Robots-Tag "noindex, nofollow, noarchive"
+    </If>
+    <FilesMatch "^(booking-success|404)\.php$">
+        Header set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
     <FilesMatch "\.php$">
-        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
 </IfModule>
 

@@ -10,8 +10,9 @@ $f_address = isset($pdo) ? (get_setting($pdo, 'hotel_address') ?: get_setting($p
 if (empty($f_address)) {
     $f_address = 'Hiriketiya, Dickwella, Sri Lanka';
 }
-$f_insta = isset($pdo) ? get_setting($pdo, 'instagram_url', 'https://instagram.com') : 'https://instagram.com';
-$f_fb = isset($pdo) ? get_setting($pdo, 'facebook_url', 'https://facebook.com') : 'https://facebook.com';
+// Only real profile URLs are shown (generic placeholders like https://instagram.com are ignored)
+$f_insta = (isset($pdo) && function_exists('seo_real_url')) ? seo_real_url(get_setting($pdo, 'instagram_url', '')) : '';
+$f_fb = (isset($pdo) && function_exists('seo_real_url')) ? seo_real_url(get_setting($pdo, 'facebook_url', '')) : '';
 $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
 ?>
 <?php if (empty($hideFooterCta)): ?>
@@ -39,17 +40,16 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
 
                 <!-- Brand + Tagline + Social Links -->
                 <div class="col-lg-4 col-md-6">
-                    <a href="index.php" class="footer-brand" aria-label="Denonbay Home">
+                    <a href="./" class="footer-brand" aria-label="Denonbay Home">
                         <img src="assets/images/logo/horizontal.webp"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/horizontal.webp') : '' ?> alt="Denonbay Hiriketiya Logo" class="footer-brand-img" loading="lazy">
                     </a>
                     <p class="footer-tagline">
                         Affordable stays. Tropical mornings.<br>Hiriketiya at your doorstep.
                     </p>
                     <div class="footer-socials">
-                        <a href="<?= htmlspecialchars($f_insta) ?>" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                        <a href="<?= htmlspecialchars($f_fb) ?>" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <?php if ($f_insta !== ''): ?><a href="<?= htmlspecialchars($f_insta) ?>" target="_blank" rel="noopener" class="footer-social-link" aria-label="Denonbay on Instagram"><i class="bi bi-instagram"></i></a><?php endif; ?>
+                        <?php if ($f_fb !== ''): ?><a href="<?= htmlspecialchars($f_fb) ?>" target="_blank" rel="noopener" class="footer-social-link" aria-label="Denonbay on Facebook"><i class="bi bi-facebook"></i></a><?php endif; ?>
                         <a href="https://wa.me/<?= $f_wa_digits ?>" target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-                        <a href="#" class="footer-social-link" aria-label="TripAdvisor"><i class="bi bi-star-fill"></i></a>
                     </div>
                 </div>
 
@@ -57,7 +57,7 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
                 <div class="col-lg-2 col-md-6 col-6">
                     <h3 class="footer-heading">Navigate</h3>
                     <ul class="footer-nav-list">
-                        <li><a href="index.php" class="footer-nav-link">Home</a></li>
+                        <li><a href="./" class="footer-nav-link">Home</a></li>
                         <li><a href="about.php" class="footer-nav-link">About</a></li>
                         <li><a href="rooms.php" class="footer-nav-link">Rooms</a></li>
                         <li><a href="packages.php" class="footer-nav-link">Packages</a></li>
@@ -97,10 +97,12 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
                             <i class="bi bi-envelope-fill footer-contact-icon"></i>
                             <a href="mailto:<?= htmlspecialchars($f_email) ?>" class="footer-contact-link"><?= htmlspecialchars($f_email) ?></a>
                         </li>
+                        <?php if ($f_insta !== ''): ?>
                         <li class="footer-contact-item">
                             <i class="bi bi-instagram footer-contact-icon"></i>
                             <a href="<?= htmlspecialchars($f_insta) ?>" target="_blank" rel="noopener" class="footer-contact-link">Instagram</a>
                         </li>
+                        <?php endif; ?>
                     </ul>
                     <a href="booking.php" class="btn btn-book-footer mt-3">
                         <i class="bi bi-calendar2-check me-2"></i>Book Your Stay

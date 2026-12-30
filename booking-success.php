@@ -78,7 +78,7 @@ $pageDescription = 'Your booking request at Denonbay Hiriketiya has been success
                     </div>
                     <div class="d-flex justify-content-between mb-2">
                         <span class="text-muted">Dates:</span>
-                        <strong><?= format_date($lastBooking['check_in']) ?> — <?= format_date($lastBooking['check_out']) ?></strong>
+                        <strong><?= format_date($lastBooking['check_in']) ?> â€” <?= format_date($lastBooking['check_out']) ?></strong>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
                         <span class="text-muted">Duration:</span>
@@ -92,7 +92,7 @@ $pageDescription = 'Your booking request at Denonbay Hiriketiya has been success
             <?php endif; ?>
 
             <div class="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="index.php" class="btn btn-hero-secondary">
+                <a href="./" class="btn btn-hero-secondary">
                     <i class="bi bi-house me-1"></i> Return Home
                 </a>
                 <a href="https://wa.me/94773011436?text=<?= urlencode('Hi Denonbay, I just placed booking reference ' . $bookingRef) ?>"

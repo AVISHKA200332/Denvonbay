@@ -88,7 +88,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
     <div class="header-container">
 
         <!-- Site Logo -->
-        <a href="index.php" class="site-logo" aria-label="Denonbay Home">
+        <a href="./" class="site-logo" aria-label="Denonbay Home">
             <img src="assets/images/logo/PrimaryLogo.webp"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/PrimaryLogo.webp') : '' ?> alt="Denonbay Hiriketiya Logo" class="site-logo-img">
         </a>
 
@@ -96,7 +96,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
         <nav class="desktop-nav" aria-label="Main navigation">
             <ul class="nav-list">
                 <li class="nav-item">
-                    <a class="nav-link <?= ($currentPage === 'index' || $currentPage === '') ? 'active' : '' ?>" href="index.php">Home</a>
+                    <a class="nav-link <?= ($currentPage === 'index' || $currentPage === '') ? 'active' : '' ?>" href="./">Home</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= ($currentPage === 'about') ? 'active' : '' ?>" href="about.php">About</a>
@@ -158,7 +158,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 <!-- Mobile Navigation Drawer -->
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-nav-header">
-        <a href="index.php" class="mobile-nav-logo" aria-label="Denonbay Home">
+        <a href="./" class="mobile-nav-logo" aria-label="Denonbay Home">
             <img src="assets/images/logo/PrimaryLogo.webp"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/PrimaryLogo.webp') : '' ?> alt="Denonbay Hiriketiya Logo" class="mobile-logo-img" loading="lazy">
         </a>
         <button class="mobile-close-btn" id="mobileCloseBtn" type="button" aria-label="Close navigation">
@@ -169,7 +169,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
     <div class="mobile-nav-body">
         <ul class="mobile-nav-list">
             <li>
-                <a class="mobile-nav-link <?= ($currentPage === 'index' || $currentPage === '') ? 'active' : '' ?>" href="index.php">
+                <a class="mobile-nav-link <?= ($currentPage === 'index' || $currentPage === '') ? 'active' : '' ?>" href="./">
                     <span>Home</span>
                     <i class="bi bi-chevron-right"></i>
                 </a>

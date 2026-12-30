@@ -73,7 +73,6 @@ if (empty($packages)) {
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => 'Sri Lanka surf retreat, Hiriketiya surf accommodation, Hiriketiya beach stay, Denonbay packages, Dickwella stay packages',
         'canonical'   => 'packages.php',
         'robots'      => 'index',
         'image'       => SEO_DEFAULT_IMAGE,

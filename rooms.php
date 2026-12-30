@@ -27,7 +27,7 @@ if (empty($rooms)) {
             'capacity' => 2,
             'bed_type' => 'Double Bed',
             'image_url' => 'assets/images/rooms/room1.webp',
-            'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.',
+            'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bayâ€”designed for restful mornings and relaxed island stays.',
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ],
         [
@@ -39,7 +39,7 @@ if (empty($rooms)) {
             'capacity' => 2,
             'bed_type' => 'Double Bed',
             'image_url' => 'assets/images/rooms/room2.webp',
-            'description' => 'A calm, thoughtfully appointed Double Room steps from the shoreline—ideal for couples or solo travelers seeking coastal comfort and simplicity.',
+            'description' => 'A calm, thoughtfully appointed Double Room steps from the shorelineâ€”ideal for couples or solo travelers seeking coastal comfort and simplicity.',
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping'
         ],
         [
@@ -51,7 +51,7 @@ if (empty($rooms)) {
             'capacity' => 2,
             'bed_type' => 'Double Bed',
             'image_url' => 'assets/images/rooms/room1.webp',
-            'description' => 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surf—offering quiet privacy and effortless south-coast charm.',
+            'description' => 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surfâ€”offering quiet privacy and effortless south-coast charm.',
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ],
         [
@@ -75,7 +75,7 @@ if (empty($rooms)) {
             'capacity' => 2,
             'bed_type' => 'Double Bed',
             'image_url' => 'assets/images/rooms/room1.webp',
-            'description' => 'A peaceful Double Room tailored for slow tropical mornings and restorative sleep—your quiet coastal sanctuary near Hiriketiya Beach.',
+            'description' => 'A peaceful Double Room tailored for slow tropical mornings and restorative sleepâ€”your quiet coastal sanctuary near Hiriketiya Beach.',
             'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ]
     ];
@@ -105,7 +105,6 @@ unset($r);
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => 'Double Rooms in Hiriketiya, Boutique Accommodation in Dickwella, Coastal Stay in Sri Lanka, Denonbay rooms, Hiriketiya surf accommodation',
         'canonical'   => 'rooms.php',
         'robots'      => 'index',
         'image'       => 'assets/images/rooms/room1.webp',
@@ -151,7 +150,7 @@ unset($r);
                     <div class="row g-0 align-items-center">
                         <div class="col-lg-5">
                             <img src="<?= e($room['image_url']) ?>"<?= seo_img_size($room['image_url']) ?>
-                                 alt="<?= e($room['name']) ?> — Double Room at Denonbay, Hiriketiya, Dickwella, Sri Lanka"
+                                 alt="<?= e($room['name']) ?> â€” Double Room at Denonbay, Hiriketiya, Dickwella, Sri Lanka"
                                  class="room-card-img-side"<?= $index === 0 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"' ?>>
                         </div>
                         <div class="col-lg-7">
