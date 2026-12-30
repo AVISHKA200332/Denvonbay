@@ -7,7 +7,10 @@ require_admin_login();
 $settings = get_site_settings($pdo);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf_token($_POST['csrf_token'] ?? '');
+    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+        set_flash('danger', 'Security validation failed (invalid CSRF token).');
+        redirect('settings.php');
+    }
 
     $fields = [
         'hotel_name' => trim($_POST['hotel_name'] ?? 'Denonbay Surf & Stay'),

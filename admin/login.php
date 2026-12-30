@@ -12,10 +12,13 @@ require_once __DIR__ . '/../includes/auth.php';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token    = $_POST['csrf_token'] ?? '';
     $email    = trim($_POST['email'] ?? '');
     $password = trim($_POST['password'] ?? '');
 
-    if (empty($email) || empty($password)) {
+    if (!verify_csrf_token($token)) {
+        $error = 'Security validation failed. Please refresh the page and try again.';
+    } elseif (empty($email) || empty($password)) {
         $error = 'Please enter both your administrator email and password.';
     } else {
         if (login_admin($pdo, $email, $password)) {
@@ -538,6 +541,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <!-- Login Form -->
             <form method="POST" action="login.php" id="loginForm">
+                <?= csrf_field() ?>
                 <div class="custom-form-group">
                     <label for="adminEmail" class="custom-form-label">Administrator Email</label>
                     <div class="input-wrapper">

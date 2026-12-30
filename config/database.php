@@ -2,6 +2,12 @@
 if (!ob_get_level()) {
     ob_start();
 }
+
+// Block direct HTTP access to this include file
+if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+    http_response_code(403);
+    exit('Forbidden');
+}
 /**
  * Denvonbay - Database Connection
  * --------------------------------
@@ -43,6 +49,7 @@ try {
     $options = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
         PDO::ATTR_TIMEOUT            => 2,
     ];
 
@@ -54,8 +61,7 @@ try {
     );
 
 } catch (\Throwable $mysqlError) {
-    $dbLastError = $mysqlError->getMessage();
-    error_log('MySQL connection error: ' . $dbLastError);
+    error_log('MySQL connection error: ' . $mysqlError->getMessage());
     // 3. Fallback: If MySQL is not reachable (e.g. on Vercel preview/serverless), use bundled SQLite
     $sqliteSource = __DIR__ . '/../database/denvonbay.sqlite';
     $sqliteTemp   = sys_get_temp_dir() . '/denvonbay.sqlite';
@@ -63,7 +69,9 @@ try {
     // On Vercel Lambda, root filesystem is read-only. Copy sqlite to /tmp so SQLite can lock/read-write safely.
     if (file_exists($sqliteSource)) {
         if (!file_exists($sqliteTemp)) {
-            @copy($sqliteSource, $sqliteTemp);
+            if (@copy($sqliteSource, $sqliteTemp)) {
+                @chmod($sqliteTemp, 0600);
+            }
         }
     }
 

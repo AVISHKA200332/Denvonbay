@@ -5,7 +5,10 @@ require_admin_login();
 
 // Handle status toggle or delete via POST + CSRF
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf_token($_POST['csrf_token'] ?? '');
+    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+        set_flash('danger', 'Security validation failed (invalid CSRF token).');
+        redirect('reviews.php');
+    }
     $action = $_POST['action'] ?? '';
     $id = (int)($_POST['id'] ?? 0);
 

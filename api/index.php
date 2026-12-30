@@ -24,22 +24,22 @@ if ($tmpDir && is_dir($tmpDir) && is_writable($tmpDir)) {
 
 $uri = $_SERVER['REQUEST_URI'] ?? '/';
 $parsedPath = parse_url($uri, PHP_URL_PATH);
-$path = trim($parsedPath, '/');
+$path = trim((string)$parsedPath, '/');
 
 // Project root directory
 $baseDir = dirname(__DIR__);
 $realBase = realpath($baseDir) ?: $baseDir;
 
-// Diagnostic hook for testing: access via /?debug_vercel=1
-if (isset($_GET['debug_vercel'])) {
-    header('Content-Type: text/plain');
-    echo "=== VERCEL PHP DIAGNOSTIC ===\n";
-    echo "PHP Version: " . PHP_VERSION . "\n";
-    echo "Base Dir: " . $baseDir . "\n";
-    echo "Real Base: " . $realBase . "\n";
-    echo "Requested URI: " . $uri . "\n";
-    echo "\nRoot Directory Contents:\n";
-    print_r(scandir($baseDir));
+// Security: block path traversal, dotfiles, internal directories, and sensitive extensions
+$normalizedPath = str_replace('\\', '/', $path);
+if (
+    strpos($normalizedPath, '..') !== false
+    || preg_match('#(^|/)\.#', $normalizedPath)
+    || preg_match('#^(config|includes|database|logs|tests)(/|$)#i', $normalizedPath)
+    || preg_match('/\.(sql|sqlite|log|env|yml|yaml|md|ini|bak|sh)$/i', $normalizedPath)
+) {
+    http_response_code(403);
+    echo '403 Forbidden';
     exit;
 }
 

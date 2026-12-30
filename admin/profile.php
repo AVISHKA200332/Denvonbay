@@ -18,7 +18,10 @@ $username = $admin['username'];
 $email = $admin['email'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf_token($_POST['csrf_token'] ?? '');
+    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+        set_flash('danger', 'Security validation failed (invalid CSRF token).');
+        redirect('profile.php');
+    }
 
     $new_username = trim($_POST['username'] ?? '');
     $new_email = trim($_POST['email'] ?? '');

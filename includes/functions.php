@@ -302,6 +302,16 @@ function smtp_send_raw($host, $port, $secure, $user, $pass, $fromEmail, $fromNam
         $sendCmd($fp, base64_encode($user), 334);
         $sendCmd($fp, base64_encode($pass), 235);
 
+        $cleanStr = function ($v) {
+            return str_replace(["\r", "\n"], '', (string)$v);
+        };
+        $to          = $cleanStr($to);
+        $fromEmail   = $cleanStr($fromEmail);
+        $fromName    = $cleanStr($fromName);
+        $subject     = $cleanStr($subject);
+        $replyTo     = $replyTo ? $cleanStr($replyTo) : null;
+        $replyToName = $replyToName ? $cleanStr($replyToName) : null;
+
         $sendCmd($fp, "MAIL FROM:<{$fromEmail}>", 250);
         $sendCmd($fp, "RCPT TO:<{$to}>", 250);
         $sendCmd($fp, "DATA", 354);
@@ -345,24 +355,29 @@ function send_system_email($to, $subject, $htmlBody, $replyTo = null, $replyToNa
         require_once $mailConfigPath;
     }
 
-    $fromEmail = (defined('SMTP_USER') && filter_var(SMTP_USER, FILTER_VALIDATE_EMAIL)) ? SMTP_USER : 'hello@denonbay.com';
-    $fromName  = defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'Denonbay';
+    $smtpHost   = defined('SMTP_HOST') ? SMTP_HOST : (getenv('SMTP_HOST') ?: '');
+    $smtpPort   = defined('SMTP_PORT') ? (int)SMTP_PORT : (int)(getenv('SMTP_PORT') ?: 465);
+    $smtpSecure = defined('SMTP_SECURE') ? SMTP_SECURE : (getenv('SMTP_SECURE') ?: 'ssl');
+    $smtpUser   = defined('SMTP_USER') ? SMTP_USER : (getenv('SMTP_USER') ?: '');
+    $smtpPass   = defined('SMTP_PASS') ? SMTP_PASS : (getenv('SMTP_PASS') ?: '');
+    $fromName   = defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : (getenv('SMTP_FROM_NAME') ?: 'Denonbay');
+    $fromEmail  = filter_var($smtpUser, FILTER_VALIDATE_EMAIL) ? $smtpUser : 'hello@denonbay.com';
 
     $cleanReplyTo = !empty($replyTo) ? filter_var($replyTo, FILTER_SANITIZE_EMAIL) : null;
 
     $sent = false;
     $method = 'mail()';
 
-    // 1. Prefer authenticated SMTP if config/mail_config.php is configured
-    if (defined('SMTP_HOST') && defined('SMTP_USER') && defined('SMTP_PASS') && SMTP_HOST && SMTP_PASS && SMTP_PASS !== 'YourEmailPassword') {
+    // 1. Prefer authenticated SMTP if configured via config/mail_config.php or environment variables
+    if ($smtpHost && $smtpUser && $smtpPass && $smtpPass !== 'YourEmailPassword') {
         $method = 'SMTP';
         try {
             $sent = smtp_send_raw(
-                SMTP_HOST,
-                defined('SMTP_PORT') ? (int)SMTP_PORT : 465,
-                defined('SMTP_SECURE') ? SMTP_SECURE : 'ssl',
-                SMTP_USER,
-                SMTP_PASS,
+                $smtpHost,
+                $smtpPort,
+                $smtpSecure,
+                $smtpUser,
+                $smtpPass,
                 $fromEmail,
                 $fromName,
                 $to,

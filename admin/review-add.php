@@ -11,7 +11,9 @@ $comment = '';
 $is_approved = 1;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf_token($_POST['csrf_token'] ?? '');
+    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+        $errors[] = 'Security token invalid. Please resubmit the form.';
+    }
 
     $guest_name = trim($_POST['guest_name'] ?? '');
     $location = trim($_POST['location'] ?? '');
