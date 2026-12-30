@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Edit Room
+ * Denonbay - Edit Room
  * ---------------------
  * Update room details, pricing, and photos with live website synchronization.
  */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Explore Sri Lanka
+ * Denonbay - Explore Sri Lanka
  * ------------------------------
  * Premium destination discovery guide for Sri Lanka.
  * Eight handpicked destinations from the southern coast and beyond.
@@ -8,9 +8,10 @@
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Explore Sri Lanka | Beaches, Wildlife & Attractions | Denvonbay';
-$pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, Hummanaya Blow Hole, Turtle View Point, Ella, Yala National Park and more with Denvonbay.";
+$pageTitle = 'Explore Hiriketiya & South Sri Lanka | Denonbay';
+$pageDescription = 'Discover Blue Beach Island, Dickwella Beach, Turtle View Point, Hummanaya Blow Hole, Ella and Yala National Park from Denonbay in Hiriketiya, Sri Lanka.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,9 +19,18 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
-    <meta name="keywords" content="explore Sri Lanka, Blue Beach Island, Turtle View Point, Hummanaya Blow Hole, Ella, Yala National Park, Dickwella Beach, Denvonbay">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'explore Hiriketiya, Dickwella Beach, Blue Beach Island, Turtle View Point, Hummanaya Blow Hole, Ella, Yala National Park, Denonbay',
+        'canonical'   => 'explore.php',
+        'robots'      => 'index',
+        'image'       => 'assets/images/explore/dest-blue-beach-island.jpg',
+        'image_alt'   => 'Explore beaches and south coast attractions near Denonbay Hiriketiya, Sri Lanka',
+        'schema'      => [seo_graph([seo_breadcrumb_node([['Home', ''], ['Explore', 'explore.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -51,7 +61,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
             <div class="explore-intro-inner" data-reveal="up">
                 <span class="explore-intro-eyebrow"><i class="bi bi-compass me-1" aria-hidden="true"></i>Destination Guide</span>
                 <h1 class="explore-intro-heading">Discover the Beauty of Sri Lanka</h1>
-                <p class="explore-intro-text mb-0">From tropical beaches and hidden coastal escapes to ancient temples, wildlife adventures and misty hill-country landscapes. Discover quiet beaches, remarkable natural landmarks, Sri Lankan culture and unforgettable journeys through the island — beginning with the beautiful southern coast around Denvonbay.</p>
+                <p class="explore-intro-text mb-0">From tropical beaches and hidden coastal escapes to ancient temples, wildlife adventures and misty hill-country landscapes. Discover quiet beaches, remarkable natural landmarks, Sri Lankan culture and unforgettable journeys through the island — beginning with the beautiful southern coast around Denonbay.</p>
             </div>
         </div>
     </section>
@@ -90,7 +100,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
                     <a href="destination-details.php?slug=blue-beach" class="dest-card" aria-label="Explore Blue Beach Island">
                         <div class="dest-card-image-wrap">
                             <img
-                                src="assets/images/explore/dest-blue-beach-island.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-blue-beach-island.jpg') ?>"
+                                src="assets/images/explore/dest-blue-beach-island.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-blue-beach-island.jpg') ?>"<?= seo_img_size('assets/images/explore/dest-blue-beach-island.jpg') ?>
                                 alt="Blue Beach Island — pristine natural sandbar and turquoise waters at Nilwella, Sri Lanka"
                                 loading="lazy"
                             >
@@ -114,7 +124,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
                     <a href="destination-details.php?slug=turtle-view" class="dest-card" aria-label="Explore Turtle View Point">
                         <div class="dest-card-image-wrap">
                             <img
-                                src="assets/images/explore/dest-turtle-view-point.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-turtle-view-point.jpg') ?>"
+                                src="assets/images/explore/dest-turtle-view-point.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-turtle-view-point.jpg') ?>"<?= seo_img_size('assets/images/explore/dest-turtle-view-point.jpg') ?>
                                 alt="Turtle View Point — coastal scenery and swimming sea turtles near Hiriketiya Dickwella"
                                 loading="lazy"
                             >
@@ -138,7 +148,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
                     <a href="destination-details.php?slug=wewurukannala" class="dest-card" aria-label="Explore Wewurukannala Temple">
                         <div class="dest-card-image-wrap">
                             <img
-                                src="assets/images/explore/dest-wewurukannala-temple.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-wewurukannala-temple.jpg') ?>"
+                                src="assets/images/explore/dest-wewurukannala-temple.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-wewurukannala-temple.jpg') ?>"<?= seo_img_size('assets/images/explore/dest-wewurukannala-temple.jpg') ?>
                                 alt="Wewurukannala Temple — 160-foot seated Buddha statue and sacred Buddhist artwork in Dickwella"
                                 loading="lazy"
                             >
@@ -162,7 +172,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
                     <a href="destination-details.php?slug=hummanaya" class="dest-card" aria-label="Explore Hummanaya Blow Hole">
                         <div class="dest-card-image-wrap">
                             <img
-                                src="assets/images/explore/dest-hummanaya-blowhole.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-hummanaya-blowhole.jpg') ?>"
+                                src="assets/images/explore/dest-hummanaya-blowhole.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-hummanaya-blowhole.jpg') ?>"<?= seo_img_size('assets/images/explore/dest-hummanaya-blowhole.jpg') ?>
                                 alt="Hummanaya Blow Hole — powerful seawater geyser eruption through rock fissure at Kudawella"
                                 loading="lazy"
                             >
@@ -186,7 +196,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
                     <a href="destination-details.php?slug=dickwella-beach" class="dest-card" aria-label="Explore Dickwella Beach">
                         <div class="dest-card-image-wrap">
                             <img
-                                src="assets/images/explore/dest-dickwella-beach.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-dickwella-beach.jpg') ?>"
+                                src="assets/images/explore/dest-dickwella-beach.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-dickwella-beach.jpg') ?>"<?= seo_img_size('assets/images/explore/dest-dickwella-beach.jpg') ?>
                                 alt="Dickwella Beach — expansive golden sands and tropical sunset views in Southern Province"
                                 loading="lazy"
                             >
@@ -210,7 +220,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
                     <a href="destination-details.php?slug=rekawa" class="dest-card" aria-label="Explore Rekawa Turtle Beach">
                         <div class="dest-card-image-wrap">
                             <img
-                                src="assets/images/explore/dest-rekawa-turtle-beach.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-rekawa-turtle-beach.jpg') ?>"
+                                src="assets/images/explore/dest-rekawa-turtle-beach.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-rekawa-turtle-beach.jpg') ?>"<?= seo_img_size('assets/images/explore/dest-rekawa-turtle-beach.jpg') ?>
                                 alt="Rekawa Turtle Beach — natural sea turtle conservation and nesting beach in Tangalle"
                                 loading="lazy"
                             >
@@ -234,7 +244,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
                     <a href="destination-details.php?slug=ella" class="dest-card" aria-label="Explore Ella Hill Country">
                         <div class="dest-card-image-wrap">
                             <img
-                                src="assets/images/explore/dest-ella-hill-country.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-ella-hill-country.jpg') ?>"
+                                src="assets/images/explore/dest-ella-hill-country.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-ella-hill-country.jpg') ?>"<?= seo_img_size('assets/images/explore/dest-ella-hill-country.jpg') ?>
                                 alt="Ella Hill Country — iconic Nine Arch Bridge surrounded by lush tea hills and jungle"
                                 loading="lazy"
                             >
@@ -258,7 +268,7 @@ $pageDescription = "Discover Sri Lanka's beautiful beaches, Blue Beach Island, H
                     <a href="destination-details.php?slug=yala" class="dest-card" aria-label="Explore Yala National Park">
                         <div class="dest-card-image-wrap">
                             <img
-                                src="assets/images/explore/dest-yala-national-park.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-yala-national-park.jpg') ?>"
+                                src="assets/images/explore/dest-yala-national-park.jpg?v=<?= filemtime(__DIR__ . '/assets/images/explore/dest-yala-national-park.jpg') ?>"<?= seo_img_size('assets/images/explore/dest-yala-national-park.jpg') ?>
                                 alt="Yala National Park — Sri Lankan leopard in its natural wilderness habitat"
                                 loading="lazy"
                             >

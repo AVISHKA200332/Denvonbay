@@ -9,8 +9,11 @@ if (!ob_get_level()) {
  * Included by pages requiring database access.
  */
 
+$dbConfigFound = file_exists(__DIR__ . '/db_config.php');
+$dbLastError   = '';
+
 // Optional: Load standalone configuration file if present (recommended for cPanel / Hostware)
-if (file_exists(__DIR__ . '/db_config.php')) {
+if ($dbConfigFound) {
     require_once __DIR__ . '/db_config.php';
 }
 
@@ -51,6 +54,8 @@ try {
     );
 
 } catch (\Throwable $mysqlError) {
+    $dbLastError = $mysqlError->getMessage();
+    error_log('MySQL connection error: ' . $dbLastError);
     // 3. Fallback: If MySQL is not reachable (e.g. on Vercel preview/serverless), use bundled SQLite
     $sqliteSource = __DIR__ . '/../database/denvonbay.sqlite';
     $sqliteTemp   = sys_get_temp_dir() . '/denvonbay.sqlite';

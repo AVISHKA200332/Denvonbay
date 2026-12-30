@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Validation Helpers
+ * Denonbay - Validation Helpers
  * ------------------------------
  * Simple server-side validation functions.
  */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Modern Admin Dashboard
+ * Denonbay - Modern Admin Dashboard
  * -----------------------------------
  * Real-time metrics, quick reservations overview, and inquiries.
  */
@@ -24,9 +24,14 @@ $totalRevenue      = 0.0;
 $averageRating     = 5.0;
 $recentBookings    = [];
 $recentMessages    = [];
+$dashboardEmail    = 'hello@denonbay.com';
 
 if ($pdo instanceof PDO) {
     try {
+        $dbEmail = get_setting($pdo, 'contact_email', 'hello@denonbay.com');
+        if (!empty($dbEmail) && $dbEmail !== 'hello@denvonbay.com') {
+            $dashboardEmail = $dbEmail;
+        }
         $totalRooms        = (int)$pdo->query("SELECT COUNT(*) FROM rooms WHERE is_available = 1")->fetchColumn();
         $pendingBookings   = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
         $confirmedBookings = (int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'confirmed'")->fetchColumn();
@@ -62,12 +67,20 @@ if ($pdo instanceof PDO) {
 <div class="admin-page-header flex-wrap gap-3">
     <div>
         <h2 class="admin-page-title">Welcome back, <?= e($adminUsername) ?></h2>
-        <p class="admin-page-desc">Operational overview for Denvonbay Hiriketiya, Sri Lanka.</p>
+        <p class="admin-page-desc">
+            Operational overview for Denonbay Hiriketiya, Sri Lanka
+            &bull; Alerts &amp; inquiries routed to <a href="mailto:<?= e($dashboardEmail) ?>" class="text-primary fw-semibold text-decoration-none"><?= e($dashboardEmail) ?></a>
+            (<a href="settings.php" class="text-muted text-decoration-underline small">change</a>)
+        </p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
         <a href="bookings.php" class="admin-btn admin-btn-primary">
             <i class="bi bi-calendar2-check"></i>
             <span>Bookings</span>
+        </a>
+        <a href="messages.php?tab=compose" class="admin-btn admin-btn-secondary">
+            <i class="bi bi-send"></i>
+            <span>Send Email</span>
         </a>
         <a href="room-add.php" class="admin-btn admin-btn-secondary">
             <i class="bi bi-plus-lg"></i>
@@ -230,7 +243,10 @@ if ($pdo instanceof PDO) {
         <div class="admin-card">
             <div class="admin-card-title">
                 <span><i class="bi bi-chat-dots text-primary"></i> Recent Messages</span>
-                <a href="messages.php" class="admin-btn admin-btn-secondary admin-btn-sm">Inbox</a>
+                <div class="d-flex gap-1">
+                    <a href="messages.php?tab=compose" class="admin-btn admin-btn-primary admin-btn-sm" title="Send a new email"><i class="bi bi-send"></i> Send</a>
+                    <a href="messages.php?tab=mailbox" class="admin-btn admin-btn-secondary admin-btn-sm">Mailbox</a>
+                </div>
             </div>
 
             <?php if (empty($recentMessages)): ?>
@@ -254,9 +270,14 @@ if ($pdo instanceof PDO) {
                                 <span class="badge-status <?= $m['is_read'] ? 'badge-inactive' : 'badge-pending' ?>">
                                     <?= $m['is_read'] ? 'Read' : 'New' ?>
                                 </span>
-                                <a href="message-view.php?id=<?= (int)$m['id'] ?>" class="text-primary text-decoration-none small fw-semibold">
-                                    View Message <i class="bi bi-arrow-right"></i>
-                                </a>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <a href="messages.php?tab=compose&to=<?= urlencode($m['email']) ?>&subject=<?= urlencode('Re: ' . ($m['subject'] ?: 'Your inquiry to Denonbay')) ?>" class="text-success text-decoration-none small fw-semibold">
+                                        <i class="bi bi-reply-fill"></i> Reply
+                                    </a>
+                                    <a href="message-view.php?id=<?= (int)$m['id'] ?>" class="text-primary text-decoration-none small fw-semibold">
+                                        View <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     <?php endforeach; ?>

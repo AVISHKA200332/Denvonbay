@@ -1,15 +1,16 @@
 <?php
 /**
- * Denvonbay - Home Page
+ * Denonbay - Home Page
  * ---------------------
  * Premium coastal accommodation in Hiriketiya, Sri Lanka.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Denvonbay | Your Relaxed Stay in Hiriketiya, Sri Lanka';
-$pageDescription = "Stay at Denvonbay, Hiriketiya's most relaxed coastal retreat. Affordable rooms, flexible packages, beach access and tropical mornings on Sri Lanka's south coast.";
+$pageTitle = 'Denonbay Hiriketiya | Relaxed Beach & Surf Stay Sri Lanka';
+$pageDescription = "Stay at Denonbay, a relaxed Hiriketiya accommodation in Dickwella, Sri Lanka. Walk to Hiriketiya Beach for surf sessions, coastal rooms and tropical mornings.";
 
 $flash = get_flash();
 
@@ -20,7 +21,7 @@ $featuredReviews = [];
 
 if ($pdo instanceof PDO) {
     try {
-        $stmt = $pdo->query("SELECT * FROM rooms WHERE is_available = 1 ORDER BY id ASC LIMIT 3");
+        $stmt = $pdo->query("SELECT * FROM rooms WHERE is_available = 1 ORDER BY id ASC LIMIT 5");
         $featuredRooms = $stmt ? $stmt->fetchAll() : [];
     } catch (\Throwable $e) {
         $featuredRooms = [];
@@ -35,11 +36,11 @@ if ($pdo instanceof PDO) {
 }
 
 $roomImageMap = [
-    'cozy'    => 'assets/images/rooms/cozy-room.jpg',
-    'couples' => 'assets/images/rooms/couples-retreat.png',
-    'friends' => 'assets/images/rooms/friends-stay.png',
-    'family'  => 'assets/images/rooms/family-room.png',
-    'suite'   => 'assets/images/rooms/garden-suite.png'
+    'ocean-breeze'    => 'assets/images/rooms/couples-retreat.png',
+    'coastal-haven'   => 'assets/images/rooms/cozy-room.jpg',
+    'sunset-retreat'  => 'assets/images/rooms/friends-stay.png',
+    'tropical-escape' => 'assets/images/rooms/family-room.png',
+    'serenity-double' => 'assets/images/rooms/garden-suite.png'
 ];
 if (!empty($featuredRooms)) {
     foreach ($featuredRooms as &$fR) {
@@ -57,9 +58,19 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
-    <meta name="keywords" content="Denvonbay, Hiriketiya accommodation, Sri Lanka beach stay, surf retreat, coastal guesthouse, Dickwella">
+    <?php
+    seo_render([
+        'title'         => $pageTitle,
+        'description'   => $pageDescription,
+        'keywords'      => 'Denonbay Hiriketiya, Hiriketiya accommodation, stay near Hiriketiya Beach, Dickwella coastal stay, Sri Lanka surf retreat, Hiriketiya beach stay',
+        'canonical'     => '',
+        'robots'        => 'index',
+        'image'         => SEO_DEFAULT_IMAGE,
+        'image_alt'     => 'Denonbay coastal surf accommodation near Hiriketiya Beach, Dickwella, Sri Lanka',
+        'preload_image' => 'assets/images/explore/hero-surfer-girl.jpg',
+        'schema'        => [seo_graph([seo_lodging_node($pdo), seo_website_node()])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -124,8 +135,8 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         </div>
         <div class="col-lg-6 hero-visual" data-reveal="right">
           <div class="hero-image-wrap">
-            <img src="assets/images/explore/hero-surfer-girl.jpg"
-                 alt="Female surfer walking on tropical beach in Hiriketiya with Denvonbay surfboard"
+            <img src="assets/images/explore/hero-surfer-girl.jpg"<?= seo_img_size('assets/images/explore/hero-surfer-girl.jpg') ?>
+                 alt="Female surfer walking on tropical beach in Hiriketiya with Denonbay surfboard"
                  class="hero-main-img" loading="eager" fetchpriority="high">
             <div class="hero-float-pill">
               <i class="bi bi-geo-alt-fill text-primary me-1" aria-hidden="true"></i>
@@ -158,7 +169,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
     <div class="brand-wave-inner">
       <div class="brand-marquee-wrap">
         <div class="brand-marquee">
-          <span class="brand-marquee-item">DENVONBAY</span>
+          <span class="brand-marquee-item">DENONBAY</span>
           <span class="brand-marquee-dot">·</span>
           <span class="brand-marquee-item brand-marquee-aqua">HIRIKETIYA</span>
           <span class="brand-marquee-dot">·</span>
@@ -166,7 +177,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
           <span class="brand-marquee-dot">·</span>
           <span class="brand-marquee-item brand-marquee-aqua">COASTAL STAYS</span>
           <span class="brand-marquee-dot">·</span>
-          <span class="brand-marquee-item">DENVONBAY</span>
+          <span class="brand-marquee-item">DENONBAY</span>
           <span class="brand-marquee-dot">·</span>
           <span class="brand-marquee-item brand-marquee-aqua">HIRIKETIYA</span>
           <span class="brand-marquee-dot">·</span>
@@ -188,7 +199,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
   <section class="featured-image-section" id="featured-lifestyle">
     <div class="container">
       <div class="featured-image-wrap" data-reveal="up">
-        <img src="assets/images/explore/Lady_surfing_on_beach_2K_202607061446.jpg"
+        <img src="assets/images/explore/Lady_surfing_on_beach_2K_202607061446.jpg"<?= seo_img_size('assets/images/explore/Lady_surfing_on_beach_2K_202607061446.jpg') ?>
              alt="Lady surfing a wave at Hiriketiya beach, Sri Lanka"
              class="featured-lifestyle-img" loading="lazy">
         <div class="featured-image-overlay">
@@ -202,7 +213,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
   </section>
 
   <!-- ===== EXPERIENCES SECTION ===== -->
-  <section class="experiences-section" id="experiences" aria-label="Experiences at Denvonbay">
+  <section class="experiences-section" id="experiences" aria-label="Experiences at Denonbay">
     <div class="container">
       <div class="section-header text-center" data-reveal="up">
         <p class="section-eyebrow">What Awaits You</p>
@@ -213,7 +224,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
 
         <article class="exp-card" data-reveal="up" data-reveal-delay="0">
           <div class="exp-card-image-wrap">
-            <img src="assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg"
+            <img src="assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg"<?= seo_img_size('assets/images/explore/Lady_surfing_on_Sri_Lankan_202607061450.jpg') ?>
                  alt="Lady surfing at a Sri Lankan beach near Hiriketiya" class="exp-card-img" loading="lazy">
           </div>
           <div class="exp-card-label">
@@ -228,7 +239,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
 
         <article class="exp-card" data-reveal="up" data-reveal-delay="100">
           <div class="exp-card-image-wrap">
-            <img src="assets/images/explore/Friends_walking_on_beach_202607210209.jpg"
+            <img src="assets/images/explore/Friends_walking_on_beach_202607210209.jpg"<?= seo_img_size('assets/images/explore/Friends_walking_on_beach_202607210209.jpg') ?>
                  alt="Relaxed coastal lifestyle and beach vibes near Hiriketiya" class="exp-card-img" loading="lazy">
           </div>
           <div class="exp-card-label">
@@ -243,7 +254,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
 
         <article class="exp-card" data-reveal="up" data-reveal-delay="200">
           <div class="exp-card-image-wrap">
-            <img src="assets/images/explore/Woman_practicing_yoga_on_rooftop_202607210327.jpg"
+            <img src="assets/images/explore/Woman_practicing_yoga_on_rooftop_202607210327.jpg"<?= seo_img_size('assets/images/explore/Woman_practicing_yoga_on_rooftop_202607210327.jpg') ?>
                  alt="Woman practicing yoga on a rooftop with ocean views" class="exp-card-img" loading="lazy">
           </div>
           <div class="exp-card-label">
@@ -258,8 +269,8 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
 
         <article class="exp-card" data-reveal="up" data-reveal-delay="300">
           <div class="exp-card-image-wrap">
-            <img src="assets/images/rooms/couples-retreat.png"
-                 alt="Comfortable boutique coastal accommodation at Denvonbay Hiriketiya" class="exp-card-img" loading="lazy">
+            <img src="assets/images/rooms/couples-retreat.png"<?= seo_img_size('assets/images/rooms/couples-retreat.png') ?>
+                 alt="Comfortable boutique coastal accommodation at Denonbay Hiriketiya" class="exp-card-img" loading="lazy">
           </div>
           <div class="exp-card-label">
             <div class="exp-card-label-icon"><i class="bi bi-house-heart"></i></div>
@@ -281,11 +292,11 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
   </section>
 
   <!-- ===== WHY STAY WITH US ===== -->
-  <section class="why-section" id="why-denvonbay" aria-label="Why choose Denvonbay">
+  <section class="why-section" id="why-denvonbay" aria-label="Why choose Denonbay">
     <div class="container">
       <div class="why-header" data-reveal="up">
-        <p class="section-eyebrow-dark">The Denvonbay Difference</p>
-        <h2 class="section-heading-dark">Why Travelers Choose Denvonbay</h2>
+        <p class="section-eyebrow-dark">The Denonbay Difference</p>
+        <h2 class="section-heading-dark">Why Travelers Choose Denonbay</h2>
       </div>
       <div class="why-grid">
         <div class="why-item" data-reveal="up" data-reveal-delay="0">
@@ -325,103 +336,95 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
     <div class="container">
       <div class="section-header text-center" data-reveal="up">
         <p class="section-eyebrow-dark">Your Space</p>
-        <h2 class="section-heading-dark">Five Rooms. Five Ways to Stay.</h2>
-        <p class="section-subtext-dark">Choose a room that matches your travel style.</p>
+        <h2 class="section-heading-dark">Five Boutique Double Rooms</h2>
+        <p class="section-subtext-dark">Five thoughtfully appointed Double Rooms in Hiriketiya, steps from the beach.</p>
       </div>
-      <div class="row gy-4 rooms-grid">
-        <?php if (!empty($featuredRooms)): ?>
-          <?php foreach ($featuredRooms as $idx => $fRoom): 
-            $delay = $idx * 150;
-            $isPopular = ($idx === 1);
-            $cardClass = $isPopular ? "room-card room-card--featured" : "room-card";
-            $badgeClass = $isPopular ? "room-card-badge room-card-badge--blue" : "room-card-badge";
-            $btnClass = $isPopular ? "btn btn-room-view btn-room-view--primary" : "btn btn-room-view";
-            $roomTag = $fRoom['tag'] ?? ($fRoom['capacity'] == 1 ? 'Perfect for Solo' : ($fRoom['capacity'] == 2 ? 'Most Popular' : 'Great for Groups'));
-          ?>
-            <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="<?= $delay ?>">
-              <article class="<?= $cardClass ?>" id="room-<?= e($fRoom['slug']) ?>">
-                <div class="room-card-image-wrap">
-                  <img src="<?= e($fRoom['image_url']) ?>"
-                       alt="<?= e($fRoom['name']) ?> at Denvonbay" class="room-card-img" loading="lazy">
-                  <div class="<?= $badgeClass ?>"><?= e($roomTag) ?></div>
-                </div>
-                <div class="room-card-body">
-                  <h3 class="room-card-title"><?= e($fRoom['name']) ?></h3>
-                  <p class="room-card-desc"><?= e($fRoom['description']) ?></p>
-                  <div class="room-card-meta">
-                    <span class="room-meta-item"><i class="bi bi-person-fill me-1"></i><?= (int)$fRoom['capacity'] ?> Guest<?= $fRoom['capacity'] > 1 ? 's' : '' ?></span>
-                    <span class="room-meta-item"><i class="bi bi-wifi me-1"></i>Wi-Fi</span>
-                    <span class="room-meta-item"><i class="bi bi-geo-alt me-1"></i>Near Beach</span>
-                  </div>
-                  <a href="rooms.php#<?= e($fRoom['slug']) ?>" class="<?= $btnClass ?>">View Room <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
-              </article>
-            </div>
-          <?php endforeach; ?>
-        <?php else: ?>
-          <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="0">
-            <article class="room-card" id="room-cozy">
+      <div class="row gy-4 justify-content-center rooms-grid">
+        <?php
+        $displayRooms = !empty($featuredRooms) ? $featuredRooms : [
+            [
+                'id' => 1,
+                'name' => 'The Ocean Breeze Room',
+                'slug' => 'ocean-breeze',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/couples-retreat.png',
+                'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.'
+            ],
+            [
+                'id' => 2,
+                'name' => 'The Coastal Haven Room',
+                'slug' => 'coastal-haven',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/cozy-room.jpg',
+                'description' => 'A calm, thoughtfully appointed Double Room steps from the shoreline—ideal for couples or solo travelers seeking coastal comfort and simplicity.'
+            ],
+            [
+                'id' => 3,
+                'name' => 'The Sunset Retreat Room',
+                'slug' => 'sunset-retreat',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/friends-stay.png',
+                'description' => 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surf—offering quiet privacy and effortless south-coast charm.'
+            ],
+            [
+                'id' => 4,
+                'name' => 'The Tropical Escape Room',
+                'slug' => 'tropical-escape',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/family-room.png',
+                'description' => "Surrounded by Dickwella's lush coastal greenery, this serene Double Room pairs natural light with clean, comfortable boutique living."
+            ],
+            [
+                'id' => 5,
+                'name' => 'The Serenity Double Room',
+                'slug' => 'serenity-double',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/garden-suite.png',
+                'description' => 'A peaceful Double Room tailored for slow tropical mornings and restorative sleep—your quiet coastal sanctuary near Hiriketiya Beach.'
+            ]
+        ];
+        foreach ($displayRooms as $idx => $fRoom):
+          $delay = ($idx % 3) * 150;
+          $isPopular = ($idx === 1);
+          $cardClass = $isPopular ? "room-card room-card--featured" : "room-card";
+          $badgeClass = $isPopular ? "room-card-badge room-card-badge--blue" : "room-card-badge";
+          $btnClass = $isPopular ? "btn btn-room-view btn-room-view--primary" : "btn btn-room-view";
+          $roomTag = !empty($fRoom['tag']) ? $fRoom['tag'] : 'Double Room';
+          $bedType = !empty($fRoom['bed_type']) ? $fRoom['bed_type'] : 'Double Bed';
+        ?>
+          <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="<?= $delay ?>">
+            <article class="<?= $cardClass ?>" id="room-<?= e($fRoom['slug']) ?>">
               <div class="room-card-image-wrap">
-                <img src="assets/images/rooms/cozy-room.jpg?v=<?= file_exists('assets/images/rooms/cozy-room.jpg') ? filemtime('assets/images/rooms/cozy-room.jpg') : '1.0' ?>"
-                     alt="The Cozy Room - comfortable single room at Denvonbay" class="room-card-img" loading="lazy">
-                <div class="room-card-badge">Perfect for Solo</div>
+                <img src="<?= e($fRoom['image_url']) ?>"<?= seo_img_size($fRoom['image_url']) ?>
+                     alt="<?= e($fRoom['name']) ?> — Double Room at Denonbay Hiriketiya, Sri Lanka" class="room-card-img" loading="lazy">
+                <div class="<?= $badgeClass ?>"><?= e($roomTag) ?></div>
               </div>
               <div class="room-card-body">
-                <h3 class="room-card-title">The Cozy Room</h3>
-                <p class="room-card-desc">A thoughtfully designed quiet retreat for the solo traveler who values simplicity and calm.</p>
+                <h3 class="room-card-title"><?= e($fRoom['name']) ?></h3>
+                <p class="room-card-desc"><?= e($fRoom['description']) ?></p>
                 <div class="room-card-meta">
-                  <span class="room-meta-item"><i class="bi bi-person-fill me-1"></i>1 Guest</span>
-                  <span class="room-meta-item"><i class="bi bi-wifi me-1"></i>Wi-Fi</span>
-                  <span class="room-meta-item"><i class="bi bi-moon-stars me-1"></i>Peaceful</span>
+                  <span class="room-meta-item"><i class="bi bi-door-closed-fill me-1"></i><?= e($bedType) ?></span>
+                  <span class="room-meta-item"><i class="bi bi-people-fill me-1"></i><?= (int)$fRoom['capacity'] ?> Guests</span>
+                  <span class="room-meta-item"><i class="bi bi-geo-alt me-1"></i>Near Beach</span>
                 </div>
-                <a href="rooms.php#cozy" class="btn btn-room-view" id="viewCozyRoomBtn">View Room <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="room-details.php?id=<?= (int)$fRoom['id'] ?>" class="<?= $btnClass ?>">View Details <i class="bi bi-arrow-right ms-1"></i></a>
               </div>
             </article>
           </div>
-
-          <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="150">
-            <article class="room-card room-card--featured" id="room-couples">
-              <div class="room-card-image-wrap">
-                <img src="assets/images/rooms/couples-retreat.png?v=<?= file_exists('assets/images/rooms/couples-retreat.png') ? filemtime('assets/images/rooms/couples-retreat.png') : '1.0' ?>"
-                     alt="The Couple's Retreat room at Denvonbay" class="room-card-img" loading="lazy">
-                <div class="room-card-badge room-card-badge--blue">Most Popular</div>
-              </div>
-              <div class="room-card-body">
-                <h3 class="room-card-title">The Couple's Retreat</h3>
-                <p class="room-card-desc">A romantic coastal escape designed for two - comfortable, private and just steps from the beach.</p>
-                <div class="room-card-meta">
-                  <span class="room-meta-item"><i class="bi bi-people-fill me-1"></i>2 Guests</span>
-                  <span class="room-meta-item"><i class="bi bi-wifi me-1"></i>Wi-Fi</span>
-                  <span class="room-meta-item"><i class="bi bi-heart me-1"></i>Romantic</span>
-                </div>
-                <a href="rooms.php#couples" class="btn btn-room-view btn-room-view--primary" id="viewCouplesRoomBtn">View Room <i class="bi bi-arrow-right ms-1"></i></a>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="300">
-            <article class="room-card" id="room-friends">
-              <div class="room-card-image-wrap">
-                <img src="assets/images/rooms/friends-stay.png?v=<?= file_exists('assets/images/rooms/friends-stay.png') ? filemtime('assets/images/rooms/friends-stay.png') : '1.0' ?>"
-                     alt="The Friends' Stay room at Denvonbay" class="room-card-img" loading="lazy">
-                <div class="room-card-badge">Great for Groups</div>
-              </div>
-              <div class="room-card-body">
-                <h3 class="room-card-title">The Friends' Stay</h3>
-                <p class="room-card-desc">Spacious, social and fun. The ideal base for a group trip to the south coast surf scene.</p>
-                <div class="room-card-meta">
-                  <span class="room-meta-item"><i class="bi bi-people-fill me-1"></i>3-4 Guests</span>
-                  <span class="room-meta-item"><i class="bi bi-wifi me-1"></i>Wi-Fi</span>
-                  <span class="room-meta-item"><i class="bi bi-sun me-1"></i>Lively</span>
-                </div>
-                <a href="rooms.php#friends" class="btn btn-room-view" id="viewFriendsRoomBtn">View Room <i class="bi bi-arrow-right ms-1"></i></a>
-              </div>
-            </article>
-          </div>
-        <?php endif; ?>
+        <?php endforeach; ?>
       </div>
       <div class="text-center mt-5" data-reveal="up">
-        <a href="rooms.php" class="btn btn-view-all" id="viewAllRoomsBtn">View All Rooms <i class="bi bi-arrow-right ms-2"></i></a>
+        <a href="rooms.php" class="btn btn-view-all" id="viewAllRoomsBtn">View All Double Rooms <i class="bi bi-arrow-right ms-2"></i></a>
       </div>
     </div>
   </section>
@@ -465,7 +468,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
               <div class="pkg-card-icon"><i class="bi bi-sun"></i></div>
               <h3 class="pkg-card-title">Day Escape</h3>
               <p class="pkg-card-duration"><i class="bi bi-clock me-1"></i>Daytime stay</p>
-              <p class="pkg-card-desc">Enjoy the Denvonbay experience without an overnight stay. Perfect for beach day explorers.</p>
+              <p class="pkg-card-desc">Enjoy the Denonbay experience without an overnight stay. Perfect for beach day explorers.</p>
               <a href="packages.php#day-escape" class="btn btn-pkg" id="pkgDayBtn">Explore Package</a>
             </article>
 
@@ -510,7 +513,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
       <div class="row align-items-center gy-5">
         <div class="col-lg-6" data-reveal="left">
           <div class="explore-image-wrap">
-            <img src="assets/images/explore/Surfer_carving_ocean_barrel_2K_202607210258.jpg"
+            <img src="assets/images/explore/Surfer_carving_ocean_barrel_2K_202607210258.jpg"<?= seo_img_size('assets/images/explore/Surfer_carving_ocean_barrel_2K_202607210258.jpg') ?>
                  alt="Surfer carving through an ocean barrel wave at Hiriketiya"
                  class="explore-img" loading="lazy">
             <div class="explore-img-badge"><i class="bi bi-geo-alt-fill me-1"></i>Hiriketiya, Dickwella, Sri Lanka</div>
@@ -535,7 +538,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
   </section>
 
   <!-- ===== BEYOND THE STAY — FEATURED DESTINATIONS PREVIEW ===== -->
-  <section class="beyond-stay-section" id="beyond-the-stay" aria-label="Featured destinations to explore from Denvonbay">
+  <section class="beyond-stay-section" id="beyond-the-stay" aria-label="Featured destinations to explore from Denonbay">
     <div class="container">
       <div class="beyond-stay-header" data-reveal="up">
         <span class="beyond-stay-eyebrow">Explore Sri Lanka</span>
@@ -548,7 +551,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         <!-- Blue Beach Island -->
         <a href="destination-details.php?slug=blue-beach" class="beyond-card" data-reveal="up" data-reveal-delay="0" aria-label="Explore Blue Beach Island — Nilwella">
           <div class="beyond-card-image-wrap">
-            <img src="assets/images/explore/dest-blue-beach-island.jpg"
+            <img src="assets/images/explore/dest-blue-beach-island.jpg"<?= seo_img_size('assets/images/explore/dest-blue-beach-island.jpg') ?>
                  alt="Blue Beach Island — natural sandbar and turquoise waters at Nilwella, Sri Lanka"
                  loading="lazy">
             <div class="beyond-card-overlay"></div>
@@ -563,7 +566,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         <!-- Turtle View Point -->
         <a href="destination-details.php?slug=turtle-view" class="beyond-card" data-reveal="up" data-reveal-delay="80" aria-label="Explore Turtle View Point — Hiriketiya">
           <div class="beyond-card-image-wrap">
-            <img src="assets/images/explore/dest-turtle-view-point.jpg"
+            <img src="assets/images/explore/dest-turtle-view-point.jpg"<?= seo_img_size('assets/images/explore/dest-turtle-view-point.jpg') ?>
                  alt="Turtle View Point — coastal scenery and marine turtle observation near Dickwella"
                  loading="lazy">
             <div class="beyond-card-overlay"></div>
@@ -578,7 +581,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         <!-- Hummanaya Blow Hole -->
         <a href="destination-details.php?slug=hummanaya" class="beyond-card" data-reveal="up" data-reveal-delay="160" aria-label="Explore Hummanaya Blow Hole — Kudawella">
           <div class="beyond-card-image-wrap">
-            <img src="assets/images/explore/dest-hummanaya-blowhole.jpg"
+            <img src="assets/images/explore/dest-hummanaya-blowhole.jpg"<?= seo_img_size('assets/images/explore/dest-hummanaya-blowhole.jpg') ?>
                  alt="Hummanaya Blow Hole — powerful Indian Ocean seawater eruptions at Kudawella"
                  loading="lazy">
             <div class="beyond-card-overlay"></div>
@@ -593,7 +596,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
         <!-- Dickwella Beach -->
         <a href="destination-details.php?slug=dickwella-beach" class="beyond-card" data-reveal="up" data-reveal-delay="240" aria-label="Explore Dickwella Beach — Southern Province">
           <div class="beyond-card-image-wrap">
-            <img src="assets/images/explore/dest-dickwella-beach.jpg"
+            <img src="assets/images/explore/dest-dickwella-beach.jpg"<?= seo_img_size('assets/images/explore/dest-dickwella-beach.jpg') ?>
                  alt="Dickwella Beach — golden sandy shores on Sri Lanka's southern coast"
                  loading="lazy">
             <div class="beyond-card-overlay"></div>
@@ -616,7 +619,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
   </section>
 
   <!-- ===== AMENITIES STRIP ===== -->
-  <section class="amenities-strip" id="amenities-strip" aria-label="Denvonbay amenities">
+  <section class="amenities-strip" id="amenities-strip" aria-label="Denonbay amenities">
     <div class="container">
       <div class="amenities-strip-inner">
         <div class="amenity-item" data-reveal="up" data-reveal-delay="0">
@@ -683,7 +686,7 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
           <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="0">
             <article class="testi-card">
               <div class="testi-quote-mark" aria-hidden="true">&ldquo;</div>
-              <blockquote class="testi-text">Absolutely loved our stay at Denvonbay. The location is perfect - just minutes from Hiriketiya beach. The room was clean, cozy and had everything we needed. Highly recommend for anyone visiting the south coast.</blockquote>
+              <blockquote class="testi-text">Absolutely loved our stay at Denonbay. The location is perfect - just minutes from Hiriketiya beach. The room was clean, cozy and had everything we needed. Highly recommend for anyone visiting the south coast.</blockquote>
               <footer class="testi-footer">
                 <div class="testi-stars" aria-label="5 out of 5 stars">
                   <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>

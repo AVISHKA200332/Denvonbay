@@ -1,15 +1,16 @@
 <?php
 /**
- * Denvonbay - Rooms Page
+ * Denonbay - Rooms Page
  * ----------------------
  * Browse all 5 coastal rooms in Hiriketiya.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Our Rooms | Denvonbay Hiriketiya';
-$pageDescription = 'Discover our 5 peaceful rooms at Denvonbay. Cozy solo rooms, romantic couple retreats, and spacious group stays near Hiriketiya beach.';
+$pageTitle = 'Double Rooms in Hiriketiya | Denonbay Dickwella';
+$pageDescription = 'Explore 5 boutique Double Rooms at Denonbay in Hiriketiya, Dickwella. Coastal stay in Sri Lanka steps from Hiriketiya Beach with Wi-Fi and air conditioning.';
 
 // Fetch rooms from database
 $rooms = get_rooms($pdo);
@@ -19,73 +20,73 @@ if (empty($rooms)) {
     $rooms = [
         [
             'id' => 1,
-            'name' => 'The Cozy Room',
-            'slug' => 'cozy',
-            'tag' => 'Perfect for Solo',
-            'price_per_night' => 40.00,
-            'capacity' => 1,
-            'bed_type' => 'Single Bed',
-            'image_url' => 'assets/images/rooms/cozy-room.jpg',
-            'description' => 'A thoughtfully designed quiet retreat for the solo traveler who values simplicity and calm.',
-            'amenities' => 'High-Speed Wi-Fi, Ceiling Fan, Work Desk, Private Bathroom, Daily Housekeeping'
+            'name' => 'The Ocean Breeze Room',
+            'slug' => 'ocean-breeze',
+            'tag' => 'Double Room',
+            'price_per_night' => 65.00,
+            'capacity' => 2,
+            'bed_type' => 'Double Bed',
+            'image_url' => 'assets/images/rooms/couples-retreat.png',
+            'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.',
+            'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ],
         [
             'id' => 2,
-            'name' => "The Couple's Retreat",
-            'slug' => 'couples',
-            'tag' => 'Most Popular',
+            'name' => 'The Coastal Haven Room',
+            'slug' => 'coastal-haven',
+            'tag' => 'Double Room',
             'price_per_night' => 65.00,
             'capacity' => 2,
-            'bed_type' => 'Queen Bed',
-            'image_url' => 'assets/images/rooms/couples-retreat.png',
-            'description' => 'A romantic coastal escape designed for two - comfortable, private and just steps from the beach.',
-            'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Balcony, Private En-suite, Mini Fridge, Breakfast Included'
+            'bed_type' => 'Double Bed',
+            'image_url' => 'assets/images/rooms/cozy-room.jpg',
+            'description' => 'A calm, thoughtfully appointed Double Room steps from the shoreline—ideal for couples or solo travelers seeking coastal comfort and simplicity.',
+            'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping'
         ],
         [
             'id' => 3,
-            'name' => "The Friends' Stay",
-            'slug' => 'friends',
-            'tag' => 'Great for Groups',
-            'price_per_night' => 90.00,
-            'capacity' => 4,
-            'bed_type' => '2 Double Beds',
+            'name' => 'The Sunset Retreat Room',
+            'slug' => 'sunset-retreat',
+            'tag' => 'Double Room',
+            'price_per_night' => 65.00,
+            'capacity' => 2,
+            'bed_type' => 'Double Bed',
             'image_url' => 'assets/images/rooms/friends-stay.png',
-            'description' => 'Spacious, social and fun. The ideal base for a group trip to the south coast surf scene.',
-            'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Board Rack, Spacious Lounge, Garden View'
+            'description' => 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surf—offering quiet privacy and effortless south-coast charm.',
+            'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ],
         [
             'id' => 4,
-            'name' => 'Family Room',
-            'slug' => 'family',
-            'tag' => 'Spacious & Bright',
-            'price_per_night' => 110.00,
-            'capacity' => 5,
-            'bed_type' => '1 King + 2 Singles',
+            'name' => 'The Tropical Escape Room',
+            'slug' => 'tropical-escape',
+            'tag' => 'Double Room',
+            'price_per_night' => 65.00,
+            'capacity' => 2,
+            'bed_type' => 'Double Bed',
             'image_url' => 'assets/images/rooms/family-room.png',
-            'description' => 'Generously sized accommodation perfect for families traveling together, offering safety and comfort.',
-            'amenities' => 'Air Conditioning, Fast Wi-Fi, Full En-suite, Kid-Friendly, Tea & Coffee Station'
+            'description' => "Surrounded by Dickwella's lush coastal greenery, this serene Double Room pairs natural light with clean, comfortable boutique living.",
+            'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping'
         ],
         [
             'id' => 5,
-            'name' => 'Garden Suite',
-            'slug' => 'suite',
-            'tag' => 'Peaceful Outlook',
-            'price_per_night' => 80.00,
+            'name' => 'The Serenity Double Room',
+            'slug' => 'serenity-double',
+            'tag' => 'Double Room',
+            'price_per_night' => 65.00,
             'capacity' => 2,
-            'bed_type' => 'King Bed',
+            'bed_type' => 'Double Bed',
             'image_url' => 'assets/images/rooms/garden-suite.png',
-            'description' => 'Overlooking our lush tropical coastal greenery with a private terrace and refreshing breeze.',
-            'amenities' => 'Tropical Garden Terrace, Air Conditioning, Rain Shower, Wi-Fi, Outdoor Seating'
+            'description' => 'A peaceful Double Room tailored for slow tropical mornings and restorative sleep—your quiet coastal sanctuary near Hiriketiya Beach.',
+            'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
         ]
     ];
 }
 
 $roomImageMap = [
-    'cozy'    => 'assets/images/rooms/cozy-room.jpg',
-    'couples' => 'assets/images/rooms/couples-retreat.png',
-    'friends' => 'assets/images/rooms/friends-stay.png',
-    'family'  => 'assets/images/rooms/family-room.png',
-    'suite'   => 'assets/images/rooms/garden-suite.png'
+    'ocean-breeze'    => 'assets/images/rooms/couples-retreat.png',
+    'coastal-haven'   => 'assets/images/rooms/cozy-room.jpg',
+    'sunset-retreat'  => 'assets/images/rooms/friends-stay.png',
+    'tropical-escape' => 'assets/images/rooms/family-room.png',
+    'serenity-double' => 'assets/images/rooms/garden-suite.png'
 ];
 foreach ($rooms as &$r) {
     if (isset($r['slug'], $roomImageMap[$r['slug']]) && (empty($r['image_url']) || strpos($r['image_url'], 'assets/images/explore') !== false)) {
@@ -100,8 +101,18 @@ unset($r);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'Double Rooms in Hiriketiya, Boutique Accommodation in Dickwella, Coastal Stay in Sri Lanka, Denonbay rooms, Hiriketiya surf accommodation',
+        'canonical'   => 'rooms.php',
+        'robots'      => 'index',
+        'image'       => 'assets/images/rooms/couples-retreat.png',
+        'image_alt'   => 'Boutique Double Rooms at Denonbay near Hiriketiya Beach, Dickwella, Sri Lanka',
+        'schema'      => [seo_graph([seo_lodging_node($pdo), seo_breadcrumb_node([['Home', ''], ['Rooms', 'rooms.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -131,24 +142,22 @@ unset($r);
 
             <div class="section-header text-center mb-5" data-reveal="up">
                 <span class="section-eyebrow-dark"><i class="bi bi-house-door me-1"></i>Accommodations</span>
-                <h1 class="section-heading-dark">Our Coastal Rooms</h1>
-                <p class="section-subtext-dark">Five unique spaces tailored for rest, coastal breezes, and slow mornings in Hiriketiya.</p>
+                <h1 class="section-heading-dark">Our Five Double Rooms</h1>
+                <p class="section-subtext-dark">Five boutique Double Rooms tailored for rest, coastal breezes, and slow mornings in Hiriketiya.</p>
             </div>
 
             <?php foreach ($rooms as $index => $room): ?>
                 <article class="room-full-card" id="<?= e($room['slug']) ?>" data-reveal="up">
                     <div class="row g-0 align-items-center">
                         <div class="col-lg-5">
-                            <img src="<?= e($room['image_url']) ?>"
-                                 alt="<?= e($room['name']) ?>"
-                                 class="room-card-img-side" loading="lazy">
+                            <img src="<?= e($room['image_url']) ?>"<?= seo_img_size($room['image_url']) ?>
+                                 alt="<?= e($room['name']) ?> — Double Room at Denonbay, Hiriketiya, Dickwella, Sri Lanka"
+                                 class="room-card-img-side"<?= $index === 0 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"' ?>>
                         </div>
                         <div class="col-lg-7">
                             <div class="room-card-info">
                                 <div>
-                                    <?php if (!empty($room['tag'])): ?>
-                                        <span class="room-tag"><?= e($room['tag']) ?></span>
-                                    <?php endif; ?>
+                                    <span class="room-tag"><?= e(!empty($room['tag']) ? $room['tag'] : 'Double Room') ?></span>
                                     <h2 class="room-title"><?= e($room['name']) ?></h2>
                                     <p class="room-desc"><?= e($room['description']) ?></p>
 
@@ -181,7 +190,7 @@ unset($r);
                                     </div>
                                     <div class="room-actions">
                                         <a href="room-details.php?id=<?= (int)$room['id'] ?>" class="btn btn-hero-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
-                                            Details <i class="bi bi-arrow-right ms-1"></i>
+                                            View Details <i class="bi bi-arrow-right ms-1"></i>
                                         </a>
                                         <a href="booking.php?room=<?= (int)$room['id'] ?>" class="btn btn-book" style="padding: 10px 22px;">
                                             Book Now

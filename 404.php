@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - 404 Not Found
+ * Denonbay - 404 Not Found
  * -------------------------
  * Error page when a requested URL cannot be found.
  */
@@ -9,9 +9,10 @@ http_response_code(404);
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Page Not Found | Denvonbay Hiriketiya';
-$pageDescription = 'The page you are looking for cannot be found. Return to Denvonbay Hiriketiya.';
+$pageTitle = 'Page Not Found | Denonbay Hiriketiya';
+$pageDescription = 'The page you are looking for cannot be found. Return to Denonbay Hiriketiya.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -19,8 +20,14 @@ $pageDescription = 'The page you are looking for cannot be found. Return to Denv
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'canonical'   => '404.php',
+        'robots'      => 'noindex',
+    ]);
+    ?>
 
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">

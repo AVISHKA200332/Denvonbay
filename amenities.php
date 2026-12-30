@@ -1,15 +1,16 @@
 <?php
 /**
- * Denvonbay - Amenities
+ * Denonbay - Amenities
  * ---------------------
  * Overview of property facilities and guest amenities.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Amenities & Facilities | Denvonbay Hiriketiya';
-$pageDescription = 'Enjoy high-speed Wi-Fi, surfboard storage, outdoor tropical showers, daily breakfast, and relaxed garden spaces at Denvonbay.';
+$pageTitle = 'Amenities & Surf Facilities | Denonbay Hiriketiya';
+$pageDescription = 'Fast Wi-Fi, surfboard storage, outdoor tropical showers, daily breakfast and relaxed garden spaces at Denonbay, your coastal stay in Hiriketiya, Dickwella.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -17,8 +18,18 @@ $pageDescription = 'Enjoy high-speed Wi-Fi, surfboard storage, outdoor tropical 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'Denonbay amenities, Hiriketiya surf accommodation, remote work Wi-Fi Hiriketiya, Dickwella coastal stay',
+        'canonical'   => 'amenities.php',
+        'robots'      => 'index',
+        'image'       => SEO_DEFAULT_IMAGE,
+        'image_alt'   => 'Guest amenities and surf facilities at Denonbay Hiriketiya',
+        'schema'      => [seo_graph([seo_breadcrumb_node([['Home', ''], ['Amenities', 'amenities.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">

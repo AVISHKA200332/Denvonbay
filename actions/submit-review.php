@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Submit Review Action
+ * Denonbay - Submit Review Action
  * --------------------------------
  * Handles guest review submissions.
  */

@@ -10,10 +10,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf_token($_POST['csrf_token'] ?? '');
 
     $fields = [
-        'hotel_name' => trim($_POST['hotel_name'] ?? 'Denvonbay Surf & Stay'),
+        'hotel_name' => trim($_POST['hotel_name'] ?? 'Denonbay Surf & Stay'),
         'hotel_tagline' => trim($_POST['hotel_tagline'] ?? ''),
         'contact_phone' => trim($_POST['contact_phone'] ?? ''),
-        'contact_email' => trim($_POST['contact_email'] ?? ''),
+        'contact_email' => trim($_POST['contact_email'] ?? '') ?: 'hello@denonbay.com',
         'whatsapp_number' => trim($_POST['whatsapp_number'] ?? ''),
         'hotel_address' => trim($_POST['hotel_address'] ?? '') ?: 'Hiriketiya, Dickwella, Sri Lanka',
         'contact_location' => trim($_POST['hotel_address'] ?? '') ?: 'Hiriketiya, Dickwella, Sri Lanka',
@@ -55,7 +55,7 @@ require_once __DIR__ . '/admin-header.php';
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Hotel / Brand Name</label>
-                        <input type="text" name="hotel_name" class="form-control" value="<?= htmlspecialchars($settings['hotel_name'] ?? 'Denvonbay Surf & Stay') ?>" required>
+                        <input type="text" name="hotel_name" class="form-control" value="<?= htmlspecialchars($settings['hotel_name'] ?? 'Denonbay Surf & Stay') ?>" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Tagline</label>
@@ -91,7 +91,7 @@ require_once __DIR__ . '/admin-header.php';
                         <label class="form-label fw-semibold">Contact Email</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                            <input type="email" name="contact_email" class="form-control" value="<?= htmlspecialchars($settings['contact_email'] ?? 'hello@denonbay.com') ?>" placeholder="hello@denonbay.com">
+                            <input type="email" name="contact_email" class="form-control" value="<?= htmlspecialchars((!empty($settings['contact_email']) && $settings['contact_email'] !== 'hello@denvonbay.com') ? $settings['contact_email'] : 'hello@denonbay.com') ?>" placeholder="hello@denonbay.com">
                         </div>
                     </div>
                 </div>

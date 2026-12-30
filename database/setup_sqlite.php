@@ -105,14 +105,14 @@ try {
     $stmt = $db->prepare("INSERT INTO admin_users (username, email, password) VALUES (?, ?, ?)");
     $stmt->execute(['Admin', 'admin@denvonbay.com', '$2y$10$DrWnkYuUZCQYBjUFOnCVburyl4PwJfTJdBSTnWym/gF9XRIg1L.9.']);
 
-    // Insert Rooms
+    // Insert Rooms (5 Boutique Double Rooms)
     $roomStmt = $db->prepare("INSERT INTO rooms (id, name, slug, tag, price_per_night, capacity, bed_type, image_url, description, amenities, is_available) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
     $rooms = [
-        [1, 'The Cozy Room', 'cozy', 'Perfect for Solo', 40.00, 1, 'Single Bed', 'assets/images/explore/Surfboard_logo_detail_macro_shot_202607210209.jpg', 'A thoughtfully designed quiet retreat for the solo traveler who values simplicity and calm.', 'High-Speed Wi-Fi, Ceiling Fan, Work Desk, Private Bathroom, Daily Housekeeping', 1],
-        [2, "The Couple's Retreat", 'couples', 'Most Popular', 65.00, 2, 'Queen Bed', 'assets/images/explore/Woman_posing_in_bikini_2K_202607210231.jpg', 'A romantic coastal escape designed for two - comfortable, private and just steps from the beach.', 'Air Conditioning, High-Speed Wi-Fi, Balcony, Private En-suite, Mini Fridge, Breakfast Included', 1],
-        [3, "The Friends' Stay", 'friends', 'Great for Groups', 90.00, 4, '2 Double Beds', 'assets/images/explore/Friends_walking_on_beach_202607210209.jpg', 'Spacious, social and fun. The ideal base for a group trip to the south coast surf scene.', 'Air Conditioning, High-Speed Wi-Fi, Board Rack, Spacious Lounge, Garden View', 1],
-        [4, 'Family Room', 'family', 'Spacious & Bright', 110.00, 5, '1 King + 2 Singles', 'assets/images/explore/Tote_bag_with_branding_202607210209.jpg', 'Generously sized accommodation perfect for families traveling together, offering safety and comfort.', 'Air Conditioning, Fast Wi-Fi, Full En-suite, Kid-Friendly, Tea & Coffee Station', 1],
-        [5, 'Garden Suite', 'suite', 'Peaceful Outlook', 80.00, 2, 'King Bed', 'assets/images/explore/White_spa_slippers_on_beach_202607210209.jpg', 'Overlooking our lush tropical coastal greenery with a private terrace and refreshing breeze.', 'Tropical Garden Terrace, Air Conditioning, Rain Shower, Wi-Fi, Outdoor Seating', 1]
+        [1, 'The Ocean Breeze Room', 'ocean-breeze', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/couples-retreat.png', 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.', 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping', 1],
+        [2, 'The Coastal Haven Room', 'coastal-haven', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/cozy-room.jpg', 'A calm, thoughtfully appointed Double Room steps from the shoreline—ideal for couples or solo travelers seeking coastal comfort and simplicity.', 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping', 1],
+        [3, 'The Sunset Retreat Room', 'sunset-retreat', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/friends-stay.png', 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surf—offering quiet privacy and effortless south-coast charm.', 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping', 1],
+        [4, 'The Tropical Escape Room', 'tropical-escape', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/family-room.png', "Surrounded by Dickwella's lush coastal greenery, this serene Double Room pairs natural light with clean, comfortable boutique living.", 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping', 1],
+        [5, 'The Serenity Double Room', 'serenity-double', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/garden-suite.png', 'A peaceful Double Room tailored for slow tropical mornings and restorative sleep—your quiet coastal sanctuary near Hiriketiya Beach.', 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping', 1]
     ];
     foreach ($rooms as $r) {
         $roomStmt->execute($r);

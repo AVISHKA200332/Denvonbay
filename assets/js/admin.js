@@ -1,5 +1,5 @@
 /**
- * Denvonbay - Admin JavaScript
+ * Denonbay - Admin JavaScript
  * ----------------------------
  * Handles sidebar toggling, mobile drawer, and confirmation dialogs.
  */

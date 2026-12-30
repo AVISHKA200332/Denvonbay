@@ -1,19 +1,20 @@
 <?php
 /**
- * Denvonbay - Frequently Asked Questions
+ * Denonbay - Frequently Asked Questions
  * --------------------------------------
  * Helpful answers for travelers planning their stay.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'FAQ | Denvonbay Hiriketiya Accommodation';
-$pageDescription = 'Find answers to common questions about staying at Denvonbay, check-in, surf spots, Wi-Fi, and transport in Hiriketiya, Sri Lanka.';
+$pageTitle = 'Hiriketiya Stay FAQ | Denonbay Dickwella';
+$pageDescription = 'Answers to common questions about Denonbay in Hiriketiya, Dickwella: beach distance, check-in, breakfast, fiber Wi-Fi, airport transfers and surf rentals.';
 
 $faqs = [
     [
-        'q' => 'How close is Denvonbay to Hiriketiya Beach?',
+        'q' => 'How close is Denonbay to Hiriketiya Beach?',
         'a' => 'We are located approximately 5 minutes on foot from Hiriketiya Bay (around 450 meters). You can comfortably walk down with your surfboard under your arm without needing a vehicle or tuk-tuk.'
     ],
     [
@@ -48,8 +49,18 @@ $faqs = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'Denonbay FAQ, Hiriketiya accommodation questions, Hiriketiya Beach distance, Colombo airport transfer Hiriketiya, Dickwella stay',
+        'canonical'   => 'faq.php',
+        'robots'      => 'index',
+        'image'       => SEO_DEFAULT_IMAGE,
+        'image_alt'   => 'Frequently asked questions about staying at Denonbay Hiriketiya, Sri Lanka',
+        'schema'      => [seo_faq_schema($faqs), seo_graph([seo_breadcrumb_node([['Home', ''], ['FAQ', 'faq.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -80,7 +91,7 @@ $faqs = [
             <div class="section-header text-center mb-5" data-reveal="up">
                 <span class="section-eyebrow-dark"><i class="bi bi-question-circle me-1"></i>Answers</span>
                 <h1 class="section-heading-dark">Frequently Asked Questions</h1>
-                <p class="section-subtext-dark">Everything you need to know about preparing for your stay at Denvonbay.</p>
+                <p class="section-subtext-dark">Everything you need to know about preparing for your stay at Denonbay.</p>
             </div>
 
             <?php foreach ($faqs as $faq): ?>

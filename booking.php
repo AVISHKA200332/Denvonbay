@@ -1,26 +1,27 @@
 <?php
 /**
- * Denvonbay - Booking Request Form
+ * Denonbay - Booking Request Form
  * --------------------------------
  * Reservation page for rooms and stay packages.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
-$pageTitle = 'Book Your Stay | Denvonbay Hiriketiya';
-$pageDescription = 'Reserve your stay at Denvonbay, Hiriketiya. Direct reservations for couples, solo surfers, and group retreats.';
+$pageTitle = 'Book Your Stay | Denonbay Hiriketiya, Sri Lanka';
+$pageDescription = 'Book your stay at Denonbay in Hiriketiya, Dickwella, Sri Lanka. Direct room reservations near Hiriketiya Beach with zero booking fees and fast confirmation.';
 
 $selectedRoomId = isset($_GET['room']) ? (int)$_GET['room'] : 0;
 $rooms = get_rooms($pdo);
 
 if (empty($rooms)) {
     $rooms = [
-        ['id' => 1, 'name' => 'The Cozy Room', 'price_per_night' => 40.00, 'capacity' => 1],
-        ['id' => 2, 'name' => "The Couple's Retreat", 'price_per_night' => 65.00, 'capacity' => 2],
-        ['id' => 3, 'name' => "The Friends' Stay", 'price_per_night' => 90.00, 'capacity' => 4],
-        ['id' => 4, 'name' => 'Family Room', 'price_per_night' => 110.00, 'capacity' => 5],
-        ['id' => 5, 'name' => 'Garden Suite', 'price_per_night' => 80.00, 'capacity' => 2],
+        ['id' => 1, 'name' => 'The Ocean Breeze Room', 'price_per_night' => 65.00, 'capacity' => 2],
+        ['id' => 2, 'name' => 'The Coastal Haven Room', 'price_per_night' => 65.00, 'capacity' => 2],
+        ['id' => 3, 'name' => 'The Sunset Retreat Room', 'price_per_night' => 65.00, 'capacity' => 2],
+        ['id' => 4, 'name' => 'The Tropical Escape Room', 'price_per_night' => 65.00, 'capacity' => 2],
+        ['id' => 5, 'name' => 'The Serenity Double Room', 'price_per_night' => 65.00, 'capacity' => 2],
     ];
 }
 
@@ -32,8 +33,18 @@ $flash = get_flash();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'keywords'    => 'book Denonbay Hiriketiya, reserve room Hiriketiya Beach, Dickwella accommodation booking, Sri Lanka surf stay',
+        'canonical'   => 'booking.php',
+        'robots'      => 'index',
+        'image'       => SEO_DEFAULT_IMAGE,
+        'image_alt'   => 'Book your coastal stay at Denonbay Hiriketiya, Sri Lanka',
+        'schema'      => [seo_graph([seo_lodging_node($pdo), seo_breadcrumb_node([['Home', ''], ['Book Your Stay', 'booking.php']])])],
+    ]);
+    ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -64,7 +75,7 @@ $flash = get_flash();
 
             <div class="section-header text-center mb-5" data-reveal="up">
                 <span class="section-eyebrow-dark"><i class="bi bi-calendar2-check me-1"></i>Direct Reservation</span>
-                <h1 class="section-heading-dark">Book Your Stay at Denvonbay</h1>
+                <h1 class="section-heading-dark">Book Your Stay at Denonbay</h1>
                 <p class="section-subtext-dark">Secure your room near Hiriketiya beach. Simple, fast, and transparent.</p>
             </div>
 

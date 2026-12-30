@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Add Package
+ * Denonbay - Add Package
  * -----------------------
  * Create a new stay / surf package.
  */

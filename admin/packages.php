@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Admin Packages Management
+ * Denonbay - Admin Packages Management
  * -------------------------------------
  * Manage coastal packages, durations, features, and pricing.
  */

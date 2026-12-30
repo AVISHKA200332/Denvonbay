@@ -1,5 +1,5 @@
 /**
- * Denvonbay - Common JavaScript
+ * Denonbay - Common JavaScript
  * -----------------------------
  * Shared interactive behavior across all pages:
  *   - Smart sticky header with mobile tap protection (hide on deliberate scroll down, reveal on scroll up)
@@ -248,10 +248,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const themeToggleBtn = document.getElementById('themeToggleBtn');
   const mobileThemeToggleBtn = document.getElementById('mobileThemeToggleBtn');
 
-  if (themeToggleBtn && typeof window.toggleDenvonbayTheme === 'function') {
-    themeToggleBtn.onclick = window.toggleDenvonbayTheme;
+  if (themeToggleBtn && typeof window.toggleDenonbayTheme === 'function') {
+    themeToggleBtn.onclick = window.toggleDenonbayTheme;
   }
-  if (mobileThemeToggleBtn && typeof window.toggleDenvonbayTheme === 'function') {
-    mobileThemeToggleBtn.onclick = window.toggleDenvonbayTheme;
+  if (mobileThemeToggleBtn && typeof window.toggleDenonbayTheme === 'function') {
+    mobileThemeToggleBtn.onclick = window.toggleDenonbayTheme;
   }
 });

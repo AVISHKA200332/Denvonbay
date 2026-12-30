@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Submit Booking Action
+ * Denonbay - Submit Booking Action
  * ---------------------------------
  * Handles booking form POST submissions.
  */
@@ -133,7 +133,7 @@ try {
             <div class="header">
                 <span class="badge">New Reservation</span>
                 <h1>' . htmlspecialchars($bookingRef, ENT_QUOTES, 'UTF-8') . '</h1>
-                <p style="margin:4px 0 0; opacity:0.85; font-size:12px; color:#ffffff;">Submitted via Denvonbay booking system</p>
+                <p style="margin:4px 0 0; opacity:0.85; font-size:12px; color:#ffffff;">Submitted via Denonbay booking system</p>
             </div>
             <div class="body">
                 <div class="grid">
@@ -183,7 +183,7 @@ try {
                 </div>' : '') . '
             </div>
             <div class="footer">
-                Review this booking in the Denvonbay Admin Panel or reply directly to ' . htmlspecialchars($guestName, ENT_QUOTES, 'UTF-8') . '.
+                Review this booking in the Denonbay Admin Panel or reply directly to ' . htmlspecialchars($guestName, ENT_QUOTES, 'UTF-8') . '.
             </div>
         </div>
     </body>

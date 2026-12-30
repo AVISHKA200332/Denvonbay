@@ -1,18 +1,19 @@
 <?php
 /**
- * Denvonbay - Booking Confirmation
+ * Denonbay - Booking Confirmation
  * --------------------------------
  * Displayed upon successful booking request submission.
  */
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/seo.php';
 
 $bookingRef = isset($_GET['ref']) ? sanitize($_GET['ref']) : '';
 $lastBooking = $_SESSION['last_booking'] ?? null;
 
-$pageTitle = 'Booking Request Received | Denvonbay';
-$pageDescription = 'Your booking request at Denvonbay Hiriketiya has been successfully submitted.';
+$pageTitle = 'Booking Request Received | Denonbay';
+$pageDescription = 'Your booking request at Denonbay Hiriketiya has been successfully submitted.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -20,8 +21,14 @@ $pageDescription = 'Your booking request at Denvonbay Hiriketiya has been succes
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php
+    seo_render([
+        'title'       => $pageTitle,
+        'description' => $pageDescription,
+        'canonical'   => 'booking-success.php',
+        'robots'      => 'noindex',
+    ]);
+    ?>
 
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
@@ -88,7 +95,7 @@ $pageDescription = 'Your booking request at Denvonbay Hiriketiya has been succes
                 <a href="index.php" class="btn btn-hero-secondary">
                     <i class="bi bi-house me-1"></i> Return Home
                 </a>
-                <a href="https://wa.me/94773011436?text=<?= urlencode('Hi Denvonbay, I just placed booking reference ' . $bookingRef) ?>"
+                <a href="https://wa.me/94773011436?text=<?= urlencode('Hi Denonbay, I just placed booking reference ' . $bookingRef) ?>"
                    target="_blank" rel="noopener" class="btn btn-hero-primary">
                     <i class="bi bi-whatsapp me-1"></i> Chat with Us
                 </a>

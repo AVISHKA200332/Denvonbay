@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Edit Package
+ * Denonbay - Edit Package
  * ------------------------
  * Update package duration, features, badge, and pricing.
  */

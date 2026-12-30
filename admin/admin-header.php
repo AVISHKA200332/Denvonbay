@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Admin Header Component
+ * Denonbay - Admin Header Component
  * ----------------------------------
  * Included by all authenticated admin pages.
  */
@@ -39,7 +39,8 @@ $adminUsername = $_SESSION['admin_username'] ?? 'Administrator';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= isset($adminTitle) ? e($adminTitle) . ' | ' : '' ?>Denvonbay Admin Portal</title>
+    <meta name="robots" content="noindex, nofollow">
+    <title><?= isset($adminTitle) ? e($adminTitle) . ' | ' : '' ?>Denonbay Admin Portal</title>
 
     <!-- Theme Initialization: prevents white flash in dark mode -->
     <script>
@@ -150,7 +151,14 @@ $adminUsername = $_SESSION['admin_username'] ?? 'Administrator';
                 <div class="admin-alert admin-alert-warning" role="alert">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-database-exclamation fs-5"></i>
-                        <span><strong>Database Not Connected:</strong> Please configure <code>config/db_config.php</code> with your live MySQL credentials to manage live bookings, rooms, packages, and messages.</span>
+                        <span>
+                            <strong>Database Not Connected:</strong>
+                            <?php if (empty($dbConfigFound)): ?>
+                                <code>config/db_config.php</code> was not found on this server. Please create it with your live MySQL credentials.
+                            <?php else: ?>
+                                <code>config/db_config.php</code> was found, but MySQL connection failed<?php if (!empty($dbLastError)): ?>: <code><?= e($dbLastError) ?></code><?php endif; ?>.
+                            <?php endif; ?>
+                        </span>
                     </div>
                 </div>
             <?php endif; ?>

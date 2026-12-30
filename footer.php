@@ -3,6 +3,9 @@
 $f_phone = isset($pdo) ? get_setting($pdo, 'contact_phone', '+9477 301 1436') : '+9477 301 1436';
 $f_wa = isset($pdo) ? get_setting($pdo, 'whatsapp_number', '94773011436') : '94773011436';
 $f_email = isset($pdo) ? get_setting($pdo, 'contact_email', 'hello@denonbay.com') : 'hello@denonbay.com';
+if (empty($f_email) || $f_email === 'hello@denvonbay.com') {
+    $f_email = 'hello@denonbay.com';
+}
 $f_address = isset($pdo) ? (get_setting($pdo, 'hotel_address') ?: get_setting($pdo, 'contact_location', 'Hiriketiya, Dickwella, Sri Lanka')) : 'Hiriketiya, Dickwella, Sri Lanka';
 if (empty($f_address)) {
     $f_address = 'Hiriketiya, Dickwella, Sri Lanka';
@@ -13,12 +16,12 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
 ?>
 <?php if (empty($hideFooterCta)): ?>
 <!-- ===== FINAL CTA SECTION (HOME PAGE CTA BANNER) ===== -->
-<section class="final-cta-section" id="final-cta" aria-label="Book your stay at Denvonbay">
+<section class="final-cta-section" id="final-cta" aria-label="Book your stay at Denonbay">
     <div class="container">
         <div class="final-cta-inner" data-reveal="up">
             <p class="final-cta-eyebrow"><i class="bi bi-water me-2"></i>Hiriketiya Awaits</p>
             <h2 class="final-cta-heading">Your Hiriketiya Stay<br><span class="final-cta-accent">Starts Here.</span></h2>
-            <p class="final-cta-text">Choose your room, find the package that suits your trip, and make Denvonbay part of your Sri Lankan adventure.</p>
+            <p class="final-cta-text">Choose your room, find the package that suits your trip, and make Denonbay part of your Sri Lankan adventure.</p>
             <div class="final-cta-buttons">
                 <a href="booking.php" class="btn btn-cta-primary" id="finalCtaCheckBtn"><i class="bi bi-calendar2-check me-2"></i>Check Availability</a>
                 <a href="https://wa.me/<?= $f_wa_digits ?>" target="_blank" rel="noopener" class="btn btn-cta-whatsapp" id="finalCtaWhatsappBtn" aria-label="Book via WhatsApp"><i class="bi bi-whatsapp me-2"></i>Book via WhatsApp</a>
@@ -36,8 +39,8 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
 
                 <!-- Brand + Tagline + Social Links -->
                 <div class="col-lg-4 col-md-6">
-                    <a href="index.php" class="footer-brand" aria-label="Denvonbay Home">
-                        <img src="assets/images/logo/horizontal.png" alt="Denvonbay" class="footer-brand-img">
+                    <a href="index.php" class="footer-brand" aria-label="Denonbay Home">
+                        <img src="assets/images/logo/horizontal.png"<?= function_exists('seo_img_size') ? seo_img_size('assets/images/logo/horizontal.png') : '' ?> alt="Denonbay Hiriketiya Logo" class="footer-brand-img" loading="lazy">
                     </a>
                     <p class="footer-tagline">
                         Affordable stays. Tropical mornings.<br>Hiriketiya at your doorstep.
@@ -67,13 +70,13 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
 
                 <!-- Room Links -->
                 <div class="col-lg-2 col-md-6 col-6">
-                    <h3 class="footer-heading">Rooms</h3>
+                    <h3 class="footer-heading">Double Rooms</h3>
                     <ul class="footer-nav-list">
-                        <li><a href="rooms.php#cozy" class="footer-nav-link">The Cozy Room</a></li>
-                        <li><a href="rooms.php#couples" class="footer-nav-link">The Couple's Retreat</a></li>
-                        <li><a href="rooms.php#friends" class="footer-nav-link">The Friends' Stay</a></li>
-                        <li><a href="rooms.php#family" class="footer-nav-link">Family Room</a></li>
-                        <li><a href="rooms.php#suite" class="footer-nav-link">Garden Suite</a></li>
+                        <li><a href="room-details.php?id=1" class="footer-nav-link">The Ocean Breeze Room</a></li>
+                        <li><a href="room-details.php?id=2" class="footer-nav-link">The Coastal Haven Room</a></li>
+                        <li><a href="room-details.php?id=3" class="footer-nav-link">The Sunset Retreat Room</a></li>
+                        <li><a href="room-details.php?id=4" class="footer-nav-link">The Tropical Escape Room</a></li>
+                        <li><a href="room-details.php?id=5" class="footer-nav-link">The Serenity Double Room</a></li>
                     </ul>
                 </div>
 
@@ -111,7 +114,7 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
     <div class="footer-bottom">
         <div class="container">
             <div class="footer-bottom-inner">
-                <p class="footer-copyright">&copy; <?= date('Y') ?> <strong>Denvonbay</strong>. All rights reserved.</p>
+                <p class="footer-copyright">&copy; <?= date('Y') ?> <strong>Denonbay</strong>. All rights reserved.</p>
                 <p class="footer-sub-text">Designed for slow days by the coast.</p>
             </div>
         </div>

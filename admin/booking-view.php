@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Booking Details View
+ * Denonbay - Booking Details View
  * --------------------------------
  * Comprehensive reservation inspector with status controls & overlap protection.
  */

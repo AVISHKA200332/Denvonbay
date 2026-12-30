@@ -1,5 +1,5 @@
 /**
- * Denvonbay - Home Page JavaScript
+ * Denonbay - Home Page JavaScript
  * ----------------------------------
  * Hero image load animation + subtle parallax effect
  */

@@ -111,16 +111,26 @@ VALUES ('Manager', 'admin@denonbay.com', '$2y$10$tDXb1rNfokTpW1D.FdkNne9RNHxB.EA
 ON DUPLICATE KEY UPDATE `username` = VALUES(`username`), `password` = VALUES(`password`);
 
 -- -----------------------------------------------------
--- Initial Data: Rooms
+-- Initial Data: Rooms (5 Boutique Double Rooms)
 -- -----------------------------------------------------
 INSERT INTO `rooms` (`id`, `name`, `slug`, `tag`, `price_per_night`, `capacity`, `bed_type`, `image_url`, `description`, `amenities`, `is_available`)
 VALUES
-(1, 'The Cozy Room', 'cozy', 'Perfect for Solo', 40.00, 1, 'Single Bed', 'assets/images/rooms/cozy-room.jpg', 'A thoughtfully designed quiet retreat for the solo traveler who values simplicity and calm.', 'High-Speed Wi-Fi, Ceiling Fan, Work Desk, Private Bathroom, Daily Housekeeping', 1),
-(2, 'The Couple\'s Retreat', 'couples', 'Most Popular', 65.00, 2, 'Queen Bed', 'assets/images/rooms/couples-retreat.png', 'A romantic coastal escape designed for two - comfortable, private and just steps from the beach.', 'Air Conditioning, High-Speed Wi-Fi, Balcony, Private En-suite, Mini Fridge, Breakfast Included', 1),
-(3, 'The Friends\' Stay', 'friends', 'Great for Groups', 90.00, 4, '2 Double Beds', 'assets/images/rooms/friends-stay.png', 'Spacious, social and fun. The ideal base for a group trip to the south coast surf scene.', 'Air Conditioning, High-Speed Wi-Fi, Board Rack, Spacious Lounge, Garden View', 1),
-(4, 'Family Room', 'family', 'Spacious & Bright', 110.00, 5, '1 King + 2 Singles', 'assets/images/rooms/family-room.png', 'Generously sized accommodation perfect for families traveling together, offering safety and comfort.', 'Air Conditioning, Fast Wi-Fi, Full En-suite, Kid-Friendly, Tea & Coffee Station', 1),
-(5, 'Garden Suite', 'suite', 'Peaceful Outlook', 80.00, 2, 'King Bed', 'assets/images/rooms/garden-suite.png', 'Overlooking our lush tropical coastal greenery with a private terrace and refreshing breeze.', 'Tropical Garden Terrace, Air Conditioning, Rain Shower, Wi-Fi, Outdoor Seating', 1)
-ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `price_per_night` = VALUES(`price_per_night`), `image_url` = VALUES(`image_url`);
+(1, 'The Ocean Breeze Room', 'ocean-breeze', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/couples-retreat.png', 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.', 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping', 1),
+(2, 'The Coastal Haven Room', 'coastal-haven', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/cozy-room.jpg', 'A calm, thoughtfully appointed Double Room steps from the shoreline—ideal for couples or solo travelers seeking coastal comfort and simplicity.', 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping', 1),
+(3, 'The Sunset Retreat Room', 'sunset-retreat', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/friends-stay.png', 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surf—offering quiet privacy and effortless south-coast charm.', 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping', 1),
+(4, 'The Tropical Escape Room', 'tropical-escape', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/family-room.png', 'Surrounded by Dickwella\'s lush coastal greenery, this serene Double Room pairs natural light with clean, comfortable boutique living.', 'Air Conditioning, High-Speed Wi-Fi, Private Bathroom, Daily Housekeeping', 1),
+(5, 'The Serenity Double Room', 'serenity-double', 'Double Room', 65.00, 2, 'Double Bed', 'assets/images/rooms/garden-suite.png', 'A peaceful Double Room tailored for slow tropical mornings and restorative sleep—your quiet coastal sanctuary near Hiriketiya Beach.', 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping', 1)
+ON DUPLICATE KEY UPDATE
+  `name` = VALUES(`name`),
+  `slug` = VALUES(`slug`),
+  `tag` = VALUES(`tag`),
+  `price_per_night` = VALUES(`price_per_night`),
+  `capacity` = VALUES(`capacity`),
+  `bed_type` = VALUES(`bed_type`),
+  `image_url` = VALUES(`image_url`),
+  `description` = VALUES(`description`),
+  `amenities` = VALUES(`amenities`),
+  `is_available` = VALUES(`is_available`);
 
 -- -----------------------------------------------------
 -- Initial Data: Packages
@@ -157,7 +167,7 @@ CREATE TABLE IF NOT EXISTS `site_settings` (
 -- -----------------------------------------------------
 INSERT INTO `site_settings` (`setting_key`, `setting_value`)
 VALUES
-('site_name', 'Denvonbay'),
+('site_name', 'Denonbay'),
 ('site_tagline', 'Your Relaxed Stay in Hiriketiya, Sri Lanka'),
 ('contact_email', 'hello@denonbay.com'),
 ('contact_phone', '+9477 301 1436'),

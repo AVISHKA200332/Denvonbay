@@ -1,6 +1,6 @@
 <?php
 /**
- * Denvonbay - Admin Bookings Management
+ * Denonbay - Admin Bookings Management
  * -------------------------------------
  * Filter, search, and manage guest reservations with double-booking prevention.
  */
