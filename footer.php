@@ -70,13 +70,13 @@ $f_wa_digits = preg_replace('/[^0-9]/', '', $f_wa);
 
                 <!-- Room Links -->
                 <div class="col-lg-2 col-md-6 col-6">
-                    <h3 class="footer-heading">Rooms</h3>
+                    <h3 class="footer-heading">Double Rooms</h3>
                     <ul class="footer-nav-list">
-                        <li><a href="rooms.php#cozy" class="footer-nav-link">The Cozy Room</a></li>
-                        <li><a href="rooms.php#couples" class="footer-nav-link">The Couple's Retreat</a></li>
-                        <li><a href="rooms.php#friends" class="footer-nav-link">The Friends' Stay</a></li>
-                        <li><a href="rooms.php#family" class="footer-nav-link">Family Room</a></li>
-                        <li><a href="rooms.php#suite" class="footer-nav-link">Garden Suite</a></li>
+                        <li><a href="room-details.php?id=1" class="footer-nav-link">The Ocean Breeze Room</a></li>
+                        <li><a href="room-details.php?id=2" class="footer-nav-link">The Coastal Haven Room</a></li>
+                        <li><a href="room-details.php?id=3" class="footer-nav-link">The Sunset Retreat Room</a></li>
+                        <li><a href="room-details.php?id=4" class="footer-nav-link">The Tropical Escape Room</a></li>
+                        <li><a href="room-details.php?id=5" class="footer-nav-link">The Serenity Double Room</a></li>
                     </ul>
                 </div>
 

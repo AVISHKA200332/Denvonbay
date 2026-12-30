@@ -21,7 +21,7 @@ $featuredReviews = [];
 
 if ($pdo instanceof PDO) {
     try {
-        $stmt = $pdo->query("SELECT * FROM rooms WHERE is_available = 1 ORDER BY id ASC LIMIT 3");
+        $stmt = $pdo->query("SELECT * FROM rooms WHERE is_available = 1 ORDER BY id ASC LIMIT 5");
         $featuredRooms = $stmt ? $stmt->fetchAll() : [];
     } catch (\Throwable $e) {
         $featuredRooms = [];
@@ -36,11 +36,11 @@ if ($pdo instanceof PDO) {
 }
 
 $roomImageMap = [
-    'cozy'    => 'assets/images/rooms/cozy-room.jpg',
-    'couples' => 'assets/images/rooms/couples-retreat.png',
-    'friends' => 'assets/images/rooms/friends-stay.png',
-    'family'  => 'assets/images/rooms/family-room.png',
-    'suite'   => 'assets/images/rooms/garden-suite.png'
+    'ocean-breeze'    => 'assets/images/rooms/couples-retreat.png',
+    'coastal-haven'   => 'assets/images/rooms/cozy-room.jpg',
+    'sunset-retreat'  => 'assets/images/rooms/friends-stay.png',
+    'tropical-escape' => 'assets/images/rooms/family-room.png',
+    'serenity-double' => 'assets/images/rooms/garden-suite.png'
 ];
 if (!empty($featuredRooms)) {
     foreach ($featuredRooms as &$fR) {
@@ -336,103 +336,95 @@ $whatsappNumber = get_setting($pdo, 'whatsapp_number', '94773011436');
     <div class="container">
       <div class="section-header text-center" data-reveal="up">
         <p class="section-eyebrow-dark">Your Space</p>
-        <h2 class="section-heading-dark">Five Rooms. Five Ways to Stay.</h2>
-        <p class="section-subtext-dark">Choose a room that matches your travel style.</p>
+        <h2 class="section-heading-dark">Five Boutique Double Rooms</h2>
+        <p class="section-subtext-dark">Five thoughtfully appointed Double Rooms in Hiriketiya, steps from the beach.</p>
       </div>
-      <div class="row gy-4 rooms-grid">
-        <?php if (!empty($featuredRooms)): ?>
-          <?php foreach ($featuredRooms as $idx => $fRoom): 
-            $delay = $idx * 150;
-            $isPopular = ($idx === 1);
-            $cardClass = $isPopular ? "room-card room-card--featured" : "room-card";
-            $badgeClass = $isPopular ? "room-card-badge room-card-badge--blue" : "room-card-badge";
-            $btnClass = $isPopular ? "btn btn-room-view btn-room-view--primary" : "btn btn-room-view";
-            $roomTag = $fRoom['tag'] ?? ($fRoom['capacity'] == 1 ? 'Perfect for Solo' : ($fRoom['capacity'] == 2 ? 'Most Popular' : 'Great for Groups'));
-          ?>
-            <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="<?= $delay ?>">
-              <article class="<?= $cardClass ?>" id="room-<?= e($fRoom['slug']) ?>">
-                <div class="room-card-image-wrap">
-                  <img src="<?= e($fRoom['image_url']) ?>"<?= seo_img_size($fRoom['image_url']) ?>
-                       alt="<?= e($fRoom['name']) ?> at Denonbay" class="room-card-img" loading="lazy">
-                  <div class="<?= $badgeClass ?>"><?= e($roomTag) ?></div>
-                </div>
-                <div class="room-card-body">
-                  <h3 class="room-card-title"><?= e($fRoom['name']) ?></h3>
-                  <p class="room-card-desc"><?= e($fRoom['description']) ?></p>
-                  <div class="room-card-meta">
-                    <span class="room-meta-item"><i class="bi bi-person-fill me-1"></i><?= (int)$fRoom['capacity'] ?> Guest<?= $fRoom['capacity'] > 1 ? 's' : '' ?></span>
-                    <span class="room-meta-item"><i class="bi bi-wifi me-1"></i>Wi-Fi</span>
-                    <span class="room-meta-item"><i class="bi bi-geo-alt me-1"></i>Near Beach</span>
-                  </div>
-                  <a href="rooms.php#<?= e($fRoom['slug']) ?>" class="<?= $btnClass ?>">View Room <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
-              </article>
-            </div>
-          <?php endforeach; ?>
-        <?php else: ?>
-          <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="0">
-            <article class="room-card" id="room-cozy">
+      <div class="row gy-4 justify-content-center rooms-grid">
+        <?php
+        $displayRooms = !empty($featuredRooms) ? $featuredRooms : [
+            [
+                'id' => 1,
+                'name' => 'The Ocean Breeze Room',
+                'slug' => 'ocean-breeze',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/couples-retreat.png',
+                'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.'
+            ],
+            [
+                'id' => 2,
+                'name' => 'The Coastal Haven Room',
+                'slug' => 'coastal-haven',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/cozy-room.jpg',
+                'description' => 'A calm, thoughtfully appointed Double Room steps from the shoreline—ideal for couples or solo travelers seeking coastal comfort and simplicity.'
+            ],
+            [
+                'id' => 3,
+                'name' => 'The Sunset Retreat Room',
+                'slug' => 'sunset-retreat',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/friends-stay.png',
+                'description' => 'A warm, inviting Double Room crafted for unhurried evenings after a day in the surf—offering quiet privacy and effortless south-coast charm.'
+            ],
+            [
+                'id' => 4,
+                'name' => 'The Tropical Escape Room',
+                'slug' => 'tropical-escape',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/family-room.png',
+                'description' => "Surrounded by Dickwella's lush coastal greenery, this serene Double Room pairs natural light with clean, comfortable boutique living."
+            ],
+            [
+                'id' => 5,
+                'name' => 'The Serenity Double Room',
+                'slug' => 'serenity-double',
+                'tag' => 'Double Room',
+                'capacity' => 2,
+                'bed_type' => 'Double Bed',
+                'image_url' => 'assets/images/rooms/garden-suite.png',
+                'description' => 'A peaceful Double Room tailored for slow tropical mornings and restorative sleep—your quiet coastal sanctuary near Hiriketiya Beach.'
+            ]
+        ];
+        foreach ($displayRooms as $idx => $fRoom):
+          $delay = ($idx % 3) * 150;
+          $isPopular = ($idx === 1);
+          $cardClass = $isPopular ? "room-card room-card--featured" : "room-card";
+          $badgeClass = $isPopular ? "room-card-badge room-card-badge--blue" : "room-card-badge";
+          $btnClass = $isPopular ? "btn btn-room-view btn-room-view--primary" : "btn btn-room-view";
+          $roomTag = !empty($fRoom['tag']) ? $fRoom['tag'] : 'Double Room';
+          $bedType = !empty($fRoom['bed_type']) ? $fRoom['bed_type'] : 'Double Bed';
+        ?>
+          <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="<?= $delay ?>">
+            <article class="<?= $cardClass ?>" id="room-<?= e($fRoom['slug']) ?>">
               <div class="room-card-image-wrap">
-                <img src="assets/images/rooms/cozy-room.jpg?v=<?= file_exists('assets/images/rooms/cozy-room.jpg') ? filemtime('assets/images/rooms/cozy-room.jpg') : '1.0' ?>"<?= seo_img_size('assets/images/rooms/cozy-room.jpg') ?>
-                     alt="The Cozy Room - comfortable single room at Denonbay" class="room-card-img" loading="lazy">
-                <div class="room-card-badge">Perfect for Solo</div>
+                <img src="<?= e($fRoom['image_url']) ?>"<?= seo_img_size($fRoom['image_url']) ?>
+                     alt="<?= e($fRoom['name']) ?> — Double Room at Denonbay Hiriketiya, Sri Lanka" class="room-card-img" loading="lazy">
+                <div class="<?= $badgeClass ?>"><?= e($roomTag) ?></div>
               </div>
               <div class="room-card-body">
-                <h3 class="room-card-title">The Cozy Room</h3>
-                <p class="room-card-desc">A thoughtfully designed quiet retreat for the solo traveler who values simplicity and calm.</p>
+                <h3 class="room-card-title"><?= e($fRoom['name']) ?></h3>
+                <p class="room-card-desc"><?= e($fRoom['description']) ?></p>
                 <div class="room-card-meta">
-                  <span class="room-meta-item"><i class="bi bi-person-fill me-1"></i>1 Guest</span>
-                  <span class="room-meta-item"><i class="bi bi-wifi me-1"></i>Wi-Fi</span>
-                  <span class="room-meta-item"><i class="bi bi-moon-stars me-1"></i>Peaceful</span>
+                  <span class="room-meta-item"><i class="bi bi-door-closed-fill me-1"></i><?= e($bedType) ?></span>
+                  <span class="room-meta-item"><i class="bi bi-people-fill me-1"></i><?= (int)$fRoom['capacity'] ?> Guests</span>
+                  <span class="room-meta-item"><i class="bi bi-geo-alt me-1"></i>Near Beach</span>
                 </div>
-                <a href="rooms.php#cozy" class="btn btn-room-view" id="viewCozyRoomBtn">View Room <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="room-details.php?id=<?= (int)$fRoom['id'] ?>" class="<?= $btnClass ?>">View Details <i class="bi bi-arrow-right ms-1"></i></a>
               </div>
             </article>
           </div>
-
-          <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="150">
-            <article class="room-card room-card--featured" id="room-couples">
-              <div class="room-card-image-wrap">
-                <img src="assets/images/rooms/couples-retreat.png?v=<?= file_exists('assets/images/rooms/couples-retreat.png') ? filemtime('assets/images/rooms/couples-retreat.png') : '1.0' ?>"<?= seo_img_size('assets/images/rooms/couples-retreat.png') ?>
-                     alt="The Couple's Retreat room at Denonbay" class="room-card-img" loading="lazy">
-                <div class="room-card-badge room-card-badge--blue">Most Popular</div>
-              </div>
-              <div class="room-card-body">
-                <h3 class="room-card-title">The Couple's Retreat</h3>
-                <p class="room-card-desc">A romantic coastal escape designed for two - comfortable, private and just steps from the beach.</p>
-                <div class="room-card-meta">
-                  <span class="room-meta-item"><i class="bi bi-people-fill me-1"></i>2 Guests</span>
-                  <span class="room-meta-item"><i class="bi bi-wifi me-1"></i>Wi-Fi</span>
-                  <span class="room-meta-item"><i class="bi bi-heart me-1"></i>Romantic</span>
-                </div>
-                <a href="rooms.php#couples" class="btn btn-room-view btn-room-view--primary" id="viewCouplesRoomBtn">View Room <i class="bi bi-arrow-right ms-1"></i></a>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6" data-reveal="up" data-reveal-delay="300">
-            <article class="room-card" id="room-friends">
-              <div class="room-card-image-wrap">
-                <img src="assets/images/rooms/friends-stay.png?v=<?= file_exists('assets/images/rooms/friends-stay.png') ? filemtime('assets/images/rooms/friends-stay.png') : '1.0' ?>"<?= seo_img_size('assets/images/rooms/friends-stay.png') ?>
-                     alt="The Friends' Stay room at Denonbay" class="room-card-img" loading="lazy">
-                <div class="room-card-badge">Great for Groups</div>
-              </div>
-              <div class="room-card-body">
-                <h3 class="room-card-title">The Friends' Stay</h3>
-                <p class="room-card-desc">Spacious, social and fun. The ideal base for a group trip to the south coast surf scene.</p>
-                <div class="room-card-meta">
-                  <span class="room-meta-item"><i class="bi bi-people-fill me-1"></i>3-4 Guests</span>
-                  <span class="room-meta-item"><i class="bi bi-wifi me-1"></i>Wi-Fi</span>
-                  <span class="room-meta-item"><i class="bi bi-sun me-1"></i>Lively</span>
-                </div>
-                <a href="rooms.php#friends" class="btn btn-room-view" id="viewFriendsRoomBtn">View Room <i class="bi bi-arrow-right ms-1"></i></a>
-              </div>
-            </article>
-          </div>
-        <?php endif; ?>
+        <?php endforeach; ?>
       </div>
       <div class="text-center mt-5" data-reveal="up">
-        <a href="rooms.php" class="btn btn-view-all" id="viewAllRoomsBtn">View All Rooms <i class="bi bi-arrow-right ms-2"></i></a>
+        <a href="rooms.php" class="btn btn-view-all" id="viewAllRoomsBtn">View All Double Rooms <i class="bi bi-arrow-right ms-2"></i></a>
       </div>
     </div>
   </section>

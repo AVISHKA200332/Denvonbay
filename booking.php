@@ -17,11 +17,11 @@ $rooms = get_rooms($pdo);
 
 if (empty($rooms)) {
     $rooms = [
-        ['id' => 1, 'name' => 'The Cozy Room', 'price_per_night' => 40.00, 'capacity' => 1],
-        ['id' => 2, 'name' => "The Couple's Retreat", 'price_per_night' => 65.00, 'capacity' => 2],
-        ['id' => 3, 'name' => "The Friends' Stay", 'price_per_night' => 90.00, 'capacity' => 4],
-        ['id' => 4, 'name' => 'Family Room', 'price_per_night' => 110.00, 'capacity' => 5],
-        ['id' => 5, 'name' => 'Garden Suite', 'price_per_night' => 80.00, 'capacity' => 2],
+        ['id' => 1, 'name' => 'The Ocean Breeze Room', 'price_per_night' => 65.00, 'capacity' => 2],
+        ['id' => 2, 'name' => 'The Coastal Haven Room', 'price_per_night' => 65.00, 'capacity' => 2],
+        ['id' => 3, 'name' => 'The Sunset Retreat Room', 'price_per_night' => 65.00, 'capacity' => 2],
+        ['id' => 4, 'name' => 'The Tropical Escape Room', 'price_per_night' => 65.00, 'capacity' => 2],
+        ['id' => 5, 'name' => 'The Serenity Double Room', 'price_per_night' => 65.00, 'capacity' => 2],
     ];
 }
 

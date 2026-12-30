@@ -38,24 +38,24 @@ if ($pdo instanceof PDO) {
 if (!$room) {
     $room = [
         'id' => 1,
-        'name' => 'The Cozy Room',
-        'slug' => 'cozy',
-        'tag' => 'Perfect for Solo',
-        'price_per_night' => 40.00,
-        'capacity' => 1,
-        'bed_type' => 'Single Bed',
-        'image_url' => 'assets/images/rooms/cozy-room.jpg',
-        'description' => 'A thoughtfully designed quiet retreat for the solo traveler who values simplicity and calm.',
-        'amenities' => 'High-Speed Wi-Fi, Ceiling Fan, Work Desk, Private Bathroom, Daily Housekeeping'
+        'name' => 'The Ocean Breeze Room',
+        'slug' => 'ocean-breeze',
+        'tag' => 'Double Room',
+        'price_per_night' => 65.00,
+        'capacity' => 2,
+        'bed_type' => 'Double Bed',
+        'image_url' => 'assets/images/rooms/couples-retreat.png',
+        'description' => 'A bright, airy Double Room welcoming gentle coastal breezes from Hiriketiya Bay—designed for restful mornings and relaxed island stays.',
+        'amenities' => 'Air Conditioning, High-Speed Wi-Fi, Private En-suite, Daily Housekeeping'
     ];
 }
 
 $roomImageMap = [
-    'cozy'    => 'assets/images/rooms/cozy-room.jpg',
-    'couples' => 'assets/images/rooms/couples-retreat.png',
-    'friends' => 'assets/images/rooms/friends-stay.png',
-    'family'  => 'assets/images/rooms/family-room.png',
-    'suite'   => 'assets/images/rooms/garden-suite.png'
+    'ocean-breeze'    => 'assets/images/rooms/couples-retreat.png',
+    'coastal-haven'   => 'assets/images/rooms/cozy-room.jpg',
+    'sunset-retreat'  => 'assets/images/rooms/friends-stay.png',
+    'tropical-escape' => 'assets/images/rooms/family-room.png',
+    'serenity-double' => 'assets/images/rooms/garden-suite.png'
 ];
 if ($room && isset($room['slug'], $roomImageMap[$room['slug']]) && (empty($room['image_url']) || strpos($room['image_url'], 'assets/images/explore') !== false)) {
     $room['image_url'] = $roomImageMap[$room['slug']];
@@ -77,11 +77,11 @@ $pageDescription = seo_description($room['description'] ?? '', 'Stay near Hirike
     seo_render([
         'title'       => $pageTitle,
         'description' => $pageDescription,
-        'keywords'    => $room['name'] . ', Hiriketiya accommodation, Denonbay Hiriketiya, Dickwella coastal stay, Sri Lanka surf retreat',
+        'keywords'    => $room['name'] . ', Double Rooms in Hiriketiya, Boutique Accommodation in Dickwella, Coastal Stay in Sri Lanka, Denonbay Hiriketiya',
         'canonical'   => $roomCanonical,
         'robots'      => 'index',
         'image'       => $room['image_url'] ?? '',
-        'image_alt'   => $room['name'] . ' at Denonbay, Hiriketiya, Dickwella, Sri Lanka',
+        'image_alt'   => $room['name'] . ' — Double Room at Denonbay, Hiriketiya, Dickwella, Sri Lanka',
         'schema'      => [seo_room_schema($room, $roomCanonical, $pdo)],
     ]);
     ?>
@@ -113,9 +113,7 @@ $pageDescription = seo_description($room['description'] ?? '', 'Stay near Hirike
         <div class="container">
 
             <div class="section-header text-center mb-5" data-reveal="up">
-                <?php if (!empty($room['tag'])): ?>
-                    <span class="section-eyebrow-dark"><i class="bi bi-tag me-1"></i><?= e($room['tag']) ?></span>
-                <?php endif; ?>
+                <span class="section-eyebrow-dark"><i class="bi bi-tag me-1"></i><?= e(!empty($room['tag']) ? $room['tag'] : 'Double Room') ?></span>
                 <h1 class="section-heading-dark"><?= e($room['name']) ?></h1>
                 <p class="section-subtext-dark">Experience thoughtful coastal hospitality at Denonbay.</p>
             </div>
@@ -124,7 +122,7 @@ $pageDescription = seo_description($room['description'] ?? '', 'Stay near Hirike
                 <!-- Left Column: Media & Overview -->
                 <div class="col-lg-8" data-reveal="left">
                     <img src="<?= e($room['image_url']) ?>"<?= seo_img_size($room['image_url']) ?>
-                         alt="<?= e($room['name']) ?> — coastal room at Denonbay Hiriketiya, Sri Lanka"
+                         alt="<?= e($room['name']) ?> — Double Room at Denonbay Hiriketiya, Dickwella, Sri Lanka"
                          class="room-detail-hero-img" loading="eager" fetchpriority="high">
 
                     <h2 class="section-heading-dark" style="font-size: 1.75rem; margin-top: 12px;">Room Overview</h2>
